@@ -1,0 +1,10 @@
+{
+  "name": "fuerza-app",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2",
+    "web-push": "^3.6.7"
+  }
+}
