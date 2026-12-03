@@ -536,6 +536,35 @@ body.h-todo #todo,body.h-wo #today-wo,body.h-wo .sech,body.h-wa #wac,body.h-cd #
 .lxi{padding:8px 0}.lxi .bico{height:80px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 .lxfo .bico{height:54px;margin-bottom:4px}
 .lxnv .bico{height:56px;flex:0 0 auto}
+#rx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.rxg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rxc{display:grid;gap:3px;text-align:left;padding:0 0 12px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.rxc>b{padding:6px 12px 0;font-size:14px;line-height:1.25}.rxc small{padding:0 12px;color:var(--mute);font-size:12px}
+.rxi{height:110px;display:grid;place-items:center;position:relative;background:radial-gradient(60% 55% at 50% 55%,rgba(255,255,255,.95) 0 58%,rgba(255,255,255,.0) 60%),radial-gradient(120% 120% at 30% 10%,color-mix(in srgb,var(--rb) 70%,#fff),var(--rb));overflow:hidden}
+.rxi::after{content:'';position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(0,0,0,.18),transparent)}
+.rxa{font-size:52px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));position:relative;z-index:1}
+.rxb{position:absolute;right:12px;bottom:8px;font-size:26px;z-index:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.rxi.big{height:190px;border-radius:22px}.rxi.big .rxa{font-size:92px}.rxi.big .rxb{font-size:40px;right:20px;bottom:14px}
+.rxtab{flex:0 0 auto}
+.petx{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.petp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.petp button{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute);font:inherit;cursor:pointer}
+.petp button svg{width:100%;max-width:46px;height:auto;aspect-ratio:1}
+.petp button small{font-size:10px}
+.petp button[aria-pressed=true]{border-color:rgba(var(--acr),.8);background:rgba(var(--acr),.12);color:var(--ink)}
+.acx label{margin-top:0}
+.acrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);margin-top:10px}
+.acrow b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acx .fdet{margin-top:6px}.acx .fdet input{margin-top:8px}
+.pvlv{display:flex;gap:16px;align-items:center;background:radial-gradient(120% 140% at 0% 0%,rgba(var(--acr),.22),transparent 60%),var(--card)!important}
+.pvlv h3{font-size:26px;margin:2px 0 0;letter-spacing:-.02em}.pvlv>div:last-child{flex:1;min-width:0}
+.pvring .rg{width:84px;height:84px}.pvring .rg text{font-size:10px}.pvring .rg circle{stroke-width:2.6}
+.pvg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pvt{padding:12px;border-radius:16px;background:rgba(255,255,255,.035);display:grid;gap:2px}
+.pvt small{color:var(--mute);font-size:12px}.pvt b{font-size:24px;letter-spacing:-.02em}.pvt b em{font-style:normal;font-size:13px;color:var(--mute);font-weight:500}
+.pvt span{font-size:11px}.pvt .up{color:var(--grn)}.pvt .dn{color:#ff8a7a}.pvt .eq{color:var(--mute)}
+.pvm{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;margin:8px 0}.pvm span{font-size:14px}.pvm b{text-align:right;font-size:14px}.pvm .bar{height:10px}
+.pvw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pvw b{display:block;font-size:20px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -573,7 +602,8 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <button data-q="photo" class="ai gone"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Foto de comida</button>
   <button data-q="train"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4M5 7v10M19 7v10M22 10v4M5 12h14"/></svg></span>Entrenar hoy</button>
   <button data-q="water"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span>Sumar un vaso de agua</button>
-  <button data-q="coach" class="ai"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>Hablar con el Coach IA</button>
+  <button data-q="acct"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Mi cuenta</button>
+  <button data-q="coach" class="ai gone"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>Hablar con el Coach IA</button>
   <button data-q="close" class="qx">Cerrar</button></div></div>
 <div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-label="Configuración inicial"><div class="onbin">
   <div class="onbtop"><button class="btn ghost" id="onb-back" aria-label="Atrás">‹</button><div class="dots" id="onb-dots"></div><button class="btn ghost" id="onb-skip">Saltar</button></div>
@@ -583,15 +613,16 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
 <div class="sheet" id="shr" hidden><div class="sheetc" role="dialog" aria-label="Compartir progreso"><h3 style="margin:4px">Tu progreso</h3><img id="shr-img" alt="Imagen con tu progreso del mes" style="width:100%;border-radius:16px"><p class="status" style="margin:0">Mantené apretada la imagen para guardarla o mandarla.</p><button class="btn red" id="shr-go" style="justify-content:center">Compartir</button><button data-shx="1" class="qx">Cerrar</button></div></div>
 <div class="sheet" id="prof" hidden><div class="profc" role="dialog" aria-label="Tu perfil">
   <div class="phead"><button class="avatar big" id="pf-av" type="button" aria-label="Cambiar foto de perfil"></button><div><h3 id="pf-name">Tu perfil</h3><small class="status" id="pf-sub"></small></div><button class="qx pfx" data-pfx="1" aria-label="Cerrar">✕</button></div>
+  <div class="card noai-only" id="acct" hidden></div>
   <div class="pgrid"><button class="pbtn" id="pf-lvl" type="button"><small>Nivel</small><b id="pf-lvlv"></b></button><button class="pbtn" id="pf-cal" type="button"><small>Objetivo diario</small><b id="pf-kc"></b></button><button class="pbtn" id="pf-diet" type="button"><small>Alimentación</small><b id="pf-dt"></b></button><button class="pbtn" id="pf-photo" type="button"><small>Foto</small><b>Cambiar</b></button></div>
   <div class="card" id="pf-pers"><h3>Personalizar</h3><p class="sub" style="margin:6px 0 10px">Color de la app</p><div class="sw" id="pf-sw"></div><h4 class="cat" style="margin:16px 0 4px">Qué ver en Hoy</h4><div id="pf-tg"></div></div>
   <div class="card"><label class="tgl" style="border:0;padding:0"><span><b style="font-size:17px">Notificación fija</b><br><small class="status">Tu resumen del día siempre a mano en el celular (Android). La sacás deslizándola.</small></span><input type="checkbox" id="pf-ntf"></label><p class="status" id="pf-ntst" style="margin:8px 0 0"></p></div>
-  <div class="card noai-only" id="acct" hidden></div>
   <div class="card noai-only" id="pu" hidden><h3>Avisos al celular</h3><p class="sub">Te llegan aunque la app esté cerrada. Elegí cuáles querés.</p><div id="pu-body"></div><p class="status" id="pu-st"></p></div>
   <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
     <div class="chips"><button class="btn red" id="bk-dl">Descargar copia</button><label class="btn ghost" for="bk-in" style="cursor:pointer">Restaurar copia</label><input id="bk-in" type="file" accept=".json,application/json" hidden></div><p class="status" id="bk-st"></p></div>
 </div></div>
 <div class="sheet" id="exs" hidden><div class="profc" id="exs-b" role="dialog" aria-label="Ejercicio"></div></div>
+<div class="sheet" id="rxs" hidden><div class="profc" id="rxs-b" role="dialog" aria-label="Receta"></div></div>
 <main>
 <!-- HOY -->
 <section id="v-hoy">
@@ -754,7 +785,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
       <p class="status">Los macros se ajustan a tu tipo de alimentación (lo elegís más arriba). Ajustá cada 2 o 3 semanas según cómo cambie tu peso.</p>
     </div>
   </div></details>
-  <details class="card fold" id="rx" style="margin-top:28px"><summary><span><h2>Recetas</h2><small class="status">20 recetas fáciles: desayuno, almuerzo, merienda y cena</small></span></summary>
+  <details class="card fold" id="rx" style="margin-top:28px"><summary><span><h2>Recetas</h2><small class="status">50 recetas: desayuno, almuerzo, merienda, cena y snacks</small></span></summary>
     <div class="chips" id="rx-tabs"></div><div id="rx-list"></div></details>
   <details class="card fold" id="mp" style="margin-top:28px"><summary><span><h2>Plan de la semana</h2><small class="status">7 días de comidas con las recetas, ajustado a tus calorías</small></span></summary>
     <p class="status" id="mp-sub"></p><div id="mp-list"></div><button class="btn ghost" id="mp-new" style="margin-top:12px;width:100%">Armar otro plan</button></details>
@@ -773,6 +804,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <h2 class="vt">Progreso</h2>
   <div class="seg" id="pt-seg" role="tablist"><button data-pt="res" aria-selected="true">Resumen</button><button data-pt="cal">Calendario</button><button data-pt="fza">Fuerza</button><button data-pt="cpo">Cuerpo</button><button data-pt="log">Logros</button></div>
   <div class="ptab" data-ptab2="res">
+  <div id="pv"></div>
   <div class="card" id="sum30"></div>
   <div class="row mhead">
     <h3 id="m-title">Progreso</h3>
@@ -1373,7 +1405,8 @@ const VIEWS=['hoy','entreno','comida','progreso','coach'];
 function show(v){if(v==='foto'||v==='calc')v='comida';if(v==='coach'&&NOSAMPLE)v='hoy';if(!VIEWS.includes(v))v='hoy';document.querySelector('.hero').hidden=v!=='hoy';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='progreso')renderProgreso()}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='plus'){$('sheet').hidden=false;return}location.hash=b.dataset.v};
 $('sheet').onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===$('sheet')||b)$('sheet').hidden=true;if(!b)return;const q=b.dataset.q;
-  if(q==='food'){location.hash='hoy';setTimeout(()=>{$('f-txt').scrollIntoView({behavior:'smooth',block:'center'});$('f-txt').focus({preventScroll:true})},60)}
+  if(q==='food'){location.hash='hoy';setTimeout(()=>{const t=$('f-txt').offsetParent?$('f-txt'):$('fs-in');t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})},60)}
+  else if(q==='acct'){pfOpen()}
   else if(q==='photo'){location.hash='comida';setTimeout(()=>$('ph-in').click(),60)}
   else if(q==='train'){location.hash='entreno';setTimeout(()=>startGuide(),60)}
   else if(q==='water'){const d=day(S.sel);d.agua=(d.agua||0)+1;saveDay(S.sel);renderHoy()}
@@ -2618,6 +2651,128 @@ $('week').addEventListener('click',e=>{const r=e.target.closest('[data-rmex]');i
   const a=e.target.closest('[data-addex]');if(a){e.stopPropagation();LIB.target=a.dataset.addex;LIB.g=null;LIB.q='';LIB.f='rec';setTab('lib');window.scrollTo({top:0,behavior:'smooth'})}},true);
 
 $('g-start').addEventListener('click',()=>setTab('sem'),true);
+
+/* ===== v21: 50 recetas con imagen ===== */
+(function(){const R=(n,t,k,p,c,g,i,s,e,b)=>({n,t,k,p,c,g,i:i.split(';').map(x=>x.split(':')),s:s.split('|'),e,b});
+RX.desayuno.push(
+R('Omelette de claras con espinaca y queso','10 min',300,28,8,16,'Claras:4;Huevo:1;Espinaca:1 taza;Queso port salut light:30 g','Batí las claras con el huevo.|Saltéa la espinaca 1 minuto.|Sumá el huevo, poné el queso y doblá a la mitad.','🍳🥬','#5b8c3a'),
+R('Licuado de banana, avena y proteína','5 min',390,30,52,7,'Leche descremada:300 ml;Banana:1;Avena:30 g;Proteína en polvo:1 medida','Poné todo en la licuadora.|Licuá 30 segundos.|Tomalo frío.','🍌🥤','#c99a2e'),
+R('Tostadas de ricota con miel y nueces','5 min',340,17,42,12,'Pan integral:2 rebanadas;Ricota descremada:80 g;Miel:1 cdita;Nueces:3','Tostá el pan.|Untá la ricota.|Terminá con miel y nueces picadas.','🍞🍯','#b9773a'),
+R('Huevos revueltos con tomate y pan árabe','10 min',380,22,36,16,'Huevos:2;Tomate:1;Pan árabe integral:1;Orégano:a gusto','Picá el tomate y saltealo 2 minutos.|Sumá los huevos batidos y revolvé.|Serví con el pan árabe tibio.','🍅🥚','#c0452f'),
+R('Avena de la noche con cacao','5 min',400,20,55,11,'Avena:50 g;Yogur natural:150 g;Leche:100 ml;Cacao amargo:1 cda;Banana:1/2','Mezclá todo en un frasco menos la banana.|Dejalo en la heladera toda la noche.|A la mañana sumá la banana en rodajas.','🥣🍫','#6b4430'));
+RX.almuerzo.push(
+R('Bife con ensalada mixta y papa al horno','30 min',620,45,48,24,'Bife de cuadril:180 g;Papa:1 mediana;Lechuga y tomate:1 plato;Aceite de oliva:1 cdita','Cortá la papa en gajos y hornealá 25 minutos a 200 °C.|Hacé el bife a la plancha a tu punto.|Serví con la ensalada condimentada.','🥩🥗','#8a3b2e'),
+R('Wok de pollo con verduras y arroz','25 min',560,42,62,14,'Pechuga:150 g;Arroz:60 g crudo;Morrón, zanahoria y brócoli:2 tazas;Salsa de soja:1 cda','Hervé el arroz.|Saltéa el pollo en tiras a fuego fuerte.|Sumá las verduras y la soja, y serví con el arroz.','🥘🍗','#b5651d'),
+R('Hamburguesa casera al plato','20 min',590,40,45,26,'Carne picada magra:150 g;Pan de hamburguesa:1;Lechuga, tomate y cebolla:a gusto;Queso:1 feta','Formá la hamburguesa y cocinala 4 minutos por lado.|Poné el queso al final para que se derrita.|Armala con las verduras.','🍔🥬','#a0522d'),
+R('Ensalada César con pollo grillado','15 min',480,40,22,24,'Pechuga:150 g;Lechuga romana:2 tazas;Queso rallado:1 cda;Croutons:20 g;Aderezo César light:1 cda','Grillá el pollo y cortalo en tiras.|Mezclá la lechuga con el aderezo.|Sumá el pollo, los croutons y el queso.','🥗🍗','#6a8f3c'),
+R('Tarta de atún y tomate (porción)','40 min',470,30,40,20,'Masa integral:1/4;Atún al natural:1 lata;Tomate:1;Huevo:1;Cebolla:1/2','Rehogá la cebolla.|Mezclá con el atún, el tomate y el huevo.|Rellená la masa y horneá 30 minutos a 200 °C.','🥧🐟','#c28a3a'));
+RX.merienda.push(
+R('Licuado de frutilla y yogur','5 min',260,16,38,4,'Yogur natural:200 g;Frutillas:8;Leche:100 ml;Miel:1 cdita','Licuá todo.|Serví con hielo.','🍓🥤','#d0465f'),
+R('Budín de avena y banana (porción)','40 min',280,10,42,8,'Avena:2 tazas;Bananas maduras:3;Huevos:2;Polvo de hornear:1 cdita;Nueces:a gusto','Pisá las bananas y mezclá con los huevos.|Sumá la avena y el polvo de hornear.|Horneá 35 minutos a 180 °C. Rinde 8 porciones.','🍌🍰','#b08040'),
+R('Mate con tostadas y queso untable','5 min',250,12,34,7,'Pan integral:2 rebanadas;Queso untable light:2 cdas;Mate:a gusto','Tostá el pan.|Untá el queso.|Acompañá con mate.','🧉🍞','#5e7a3a'),
+R('Manzana con mantequilla de maní','2 min',270,7,28,16,'Manzana:1;Mantequilla de maní:1 cda;Canela:a gusto','Cortá la manzana en gajos.|Untá o mojá en la mantequilla de maní.|Espolvoreá canela.','🍎🥜','#b93a32'),
+R('Chipá de queso (4 unidades)','25 min',300,12,30,14,'Fécula de mandioca:1 taza;Queso rallado:80 g;Huevo:1;Leche:3 cdas','Mezclá todo hasta formar una masa.|Hacé bolitas.|Horneá 15 minutos a 200 °C.','🧀🥖','#d4a03a'));
+RX.cena.push(
+R('Salmón con puré de calabaza','25 min',560,38,35,28,'Salmón:150 g;Calabaza:250 g;Limón:1/2;Sal y pimienta:a gusto','Hervé la calabaza y hacé puré.|Cociná el salmón en sartén 4 minutos por lado.|Serví con limón.','🐟🎃','#d0703a'),
+R('Tortilla de papa y verduras (porción)','30 min',450,22,40,20,'Papas:2;Huevos:3;Cebolla:1/2;Morrón:1/2','Cociná las papas en cubos hasta que estén tiernas.|Mezclá con los huevos y las verduras.|Cuajala de los dos lados. Rinde 2 porciones.','🥔🍳','#c8a03a'),
+R('Milanesa de pollo al horno con ensalada','30 min',520,45,38,18,'Milanesa de pollo:2 chicas;Lechuga, tomate y zanahoria:1 plato;Limón:1/2','Horneá las milanesas 20 minutos a 200 °C, dándolas vuelta a la mitad.|Prepará la ensalada.|Serví con limón.','🍗🥗','#a87a3a'),
+R('Tarta de zapallitos (porción)','40 min',420,20,35,21,'Masa integral:1/4;Zapallitos:3;Huevos:2;Queso:50 g;Cebolla:1/2','Rehogá cebolla y zapallitos rallados.|Mezclá con huevos y queso.|Rellená y horneá 30 minutos.','🥧🥒','#6f8f3a'),
+R('Pollo al curry con arroz','30 min',560,42,58,15,'Pechuga:150 g;Arroz:60 g crudo;Leche de coco light:100 ml;Curry:1 cdita;Cebolla:1/2','Hervé el arroz.|Dorá el pollo en cubos con la cebolla.|Sumá curry y leche de coco, cociná 10 minutos.','🍛🍗','#c98a20'));
+RX.snack=[
+R('Yogur con frutos secos','2 min',220,15,14,12,'Yogur griego:150 g;Nueces y almendras:15 g','Serví el yogur.|Sumá los frutos secos picados.','🥛🌰','#8a6a4a'),
+R('Huevo duro y una mandarina','10 min',150,7,15,5,'Huevo:1;Mandarina:1','Hervé el huevo 10 minutos.|Pelalo y comelo con la fruta.','🥚🍊','#e08a2a'),
+R('Barrita casera de avena y maní','20 min',210,8,24,9,'Avena:1 taza;Mantequilla de maní:3 cdas;Miel:2 cdas;Pasas:2 cdas','Mezclá todo.|Aplastá en una fuente.|Enfriá 1 hora y cortá en 6 barras.','🥜🌾','#b58a3a'),
+R('Zanahoria con hummus','5 min',180,6,20,8,'Zanahorias:2;Hummus:3 cdas','Cortá las zanahorias en bastones.|Mojalos en el hummus.','🥕🫘','#e07a2a'),
+R('Banana con canela','1 min',110,1,27,0,'Banana:1;Canela:a gusto','Cortá la banana.|Espolvoreá canela.','🍌✨','#d8b030'),
+R('Queso fresco con membrillo','2 min',230,10,22,11,'Queso fresco light:50 g;Dulce de membrillo:30 g','Cortá en cubos y comelos juntos.','🧀🍑','#c8603a'),
+R('Puñado de almendras','0 min',170,6,6,15,'Almendras:25 g (unas 20)','Contalas para no pasarte.','🌰','#9a6a3a'),
+R('Licuado proteico con leche','3 min',230,30,14,5,'Leche descremada:250 ml;Proteína en polvo:1 medida;Hielo:a gusto','Licuá o batí en un shaker.','🥤💪','#5a6a9a'),
+R('Galletas de arroz con palta','3 min',190,4,20,11,'Galletas de arroz:3;Palta:1/4;Sal y limón:a gusto','Pisá la palta con sal y limón.|Untá las galletas.','🍘🥑','#6a8a3a'),
+R('Gelatina light con frutillas','5 min',60,2,10,0,'Gelatina light:1 porción;Frutillas:5','Prepará la gelatina el día antes.|Serví con frutillas cortadas.','🍮🍓','#c0405a')];
+const EM={desayuno:[['🥣🍌','#b08a4a'],['🍞🥑','#6a8a3a'],['🥛🍓','#c0506a'],['🥞🍌','#c89a3a'],['🥪🍎','#a8703a']],almuerzo:[['🍗🍚','#b8903a'],['🥩🎃','#c0703a'],['🍝🐟','#c05a3a'],['🌯🍅','#a8803a'],['🍲🫘','#8a5a3a']],merienda:[['🍌🥤','#c8a03a'],['🥛🌰','#8a6a4a'],['🍘🧀','#b8a07a'],['🧁🍎','#a8703a'],['🥚🍊','#e08a2a']],cena:[['🐟🥦','#4a7a8a'],['🍳🥬','#5b8c3a'],['🥘🍗','#b5651d'],['🍔🥗','#a0522d'],['🥒🧀','#6f8f3a']]};
+for(const m in EM)EM[m].forEach(([e,b],i)=>{if(RX[m][i]&&!RX[m][i].e){RX[m][i].e=e;RX[m][i].b=b}});
+RXN.snack='Snacks';})();
+function rxImg(r,big){const [a,...rest]=[...(r.e||'🍽️')].filter(c=>c.trim()&&c!=='️');return `<div class="rxi${big?' big':''}" style="--rb:${r.b||'#6a5a4a'}"><span class="rxa">${a}</span>${rest.length?`<span class="rxb">${rest.join('')}</span>`:''}</div>`}
+renderRx=function(){
+  $('rx-tabs').innerHTML=Object.keys(RX).map(k=>`<button class="btn ghost rxtab${k===rxTab?' on':''}" data-rxt="${k}">${RXN[k]}</button>`).join('');
+  $('rx-list').innerHTML=`<div class="rxg">${RX[rxTab].map((r,i)=>`<button class="rxc" data-rxo="${i}">${rxImg(r)}<b>${esc(r.n)}</b><small>${r.t} · <b class="burn">${fmt(r.k)} kcal</b></small><small>P ${r.p} · C ${r.c} · G ${r.g}</small></button>`).join('')}</div>`};
+function openRx(i){const r=RX[rxTab][i];$('rxs-b').innerHTML=`${rxImg(r,true)}<div class="phead"><div><h3>${esc(r.n)}</h3><small class="status">${r.t} · ${fmt(r.k)} kcal · P ${r.p} g · C ${r.c} g · G ${r.g} g</small></div><button class="pfx" data-rxx="1" aria-label="Cerrar">✕</button></div>
+  <h4 class="cat" style="margin:0">Ingredientes</h4><ul class="ing">${r.i.map(x=>`<li>${esc(x[0])} <small class="status">${esc(x[1]||'')}</small></li>`).join('')}</ul>
+  <h4 class="cat" style="margin:0">Preparación</h4><ol class="steps">${r.s.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>
+  <button class="btn red xl" data-rxadd2="${i}" style="justify-content:center">Sumar a hoy</button>`;$('rxs').hidden=false}
+$('rx-list').onclick=e=>{const b=e.target.closest('[data-rxo]');if(b)openRx(+b.dataset.rxo)};
+$('rxs').onclick=e=>{if(e.target.id==='rxs'||e.target.closest('[data-rxx]')){$('rxs').hidden=true;return}const a=e.target.closest('[data-rxadd2]');if(a){const r=RX[rxTab][+a.dataset.rxadd2];addFoods([{n:r.n,kcal:r.k,p:r.p,c:r.c,g:r.g}]);toast(r.n+' sumada a hoy ✓');$('rxs').hidden=true}};
+renderRx();
+
+/* ===== v21: mascotas y aviso fijo del ayuno ===== */
+var PETS=[['tito','Tito','#ff6f6f'],['gato','Gatito','#f4b26b'],['perro','Perrito','#c8946a'],['panda','Panda','#f2f2f2'],['pollito','Pollito','#ffd23f'],['conejo','Conejo','#eadff2']];
+function petFace(st,eyeC){const k=eyeC||'#1b1b20',hl=eyeC?'#1d1d22':'#fff';const eyes=st==='focus'?`<path d="M44 60h12M72 60h12" stroke="${k}" stroke-width="5" stroke-linecap="round"/>`:st==='proud'?`<path d="M43 62q7-9 14 0M71 62q7-9 14 0" fill="none" stroke="${k}" stroke-width="5" stroke-linecap="round"/>`:`<ellipse cx="50" cy="60" rx="6" ry="7.5" fill="${k}"/><ellipse cx="78" cy="60" rx="6" ry="7.5" fill="${k}"/><circle cx="52" cy="57" r="2.2" fill="${hl}"/><circle cx="80" cy="57" r="2.2" fill="${hl}"/>`;
+  const mouth=st==='strong'?`<path d="M58 80h12" stroke="#1b1b20" stroke-width="4" stroke-linecap="round"/>`:`<path d="M57 77q7 8 14 0" fill="#7a1f2b" stroke="#1b1b20" stroke-width="3" stroke-linejoin="round"/>`;
+  return eyes+mouth+'<circle cx="40" cy="72" r="6" fill="#ff9a9a" opacity=".55"/><circle cx="88" cy="72" r="6" fill="#ff9a9a" opacity=".55"/>'}
+function petAlt(k,st,lv){const crown=lv>=6?'<path d="M50 8l7 10 7-12 7 12 7-10 3 16H47z" fill="#ffd166" stroke="#e0a83a" stroke-width="2"/>':'',sh='<ellipse cx="64" cy="120" rx="34" ry="6" fill="rgba(0,0,0,.35)"/>',hi='<ellipse cx="46" cy="44" rx="10" ry="5" fill="rgba(255,255,255,.35)" transform="rotate(-25 46 44)"/>';
+  const arms=st==='strong'||st==='proud';let b='';
+  if(k==='gato')b=`<path d="M100 96q22 0 18-26" fill="none" stroke="#e39a4f" stroke-width="9" stroke-linecap="round"/><path d="M30 44 26 12l26 18zM98 44l4-32-26 18z" fill="#f4b26b"/><path d="M33 38l-3-17 13 10zM95 38l3-17-13 10z" fill="#ffc9d2"/><ellipse cx="64" cy="74" rx="44" ry="42" fill="#f4b26b"/><path d="M56 34q8 6 16 0M52 42q12 7 24 0" stroke="#e39a4f" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="64" cy="92" rx="22" ry="16" fill="#ffe2c2"/><path d="M60 70l4 3 4-3z" fill="#ff8aa0"/><path d="M30 70h-16M30 76l-14 4M98 70h16M98 76l14 4" stroke="#8a5a3a" stroke-width="2" stroke-linecap="round"/>`;
+  if(k==='perro')b=`<ellipse cx="64" cy="74" rx="44" ry="42" fill="#d6a274"/><path d="M24 40q-14 6-8 40 10 4 16-6z" fill="#8a5a3a"/><path d="M104 40q14 6 8 40-10 4-16-6z" fill="#8a5a3a"/><ellipse cx="64" cy="88" rx="22" ry="17" fill="#f3dcc2"/><ellipse cx="64" cy="72" rx="7" ry="5" fill="#2a1d18"/><circle cx="82" cy="48" r="9" fill="#b8835a" opacity=".7"/>`;
+  if(k==='panda')b=`<circle cx="30" cy="34" r="14" fill="#1d1d22"/><circle cx="98" cy="34" r="14" fill="#1d1d22"/><ellipse cx="64" cy="74" rx="44" ry="42" fill="#f6f6f8"/><ellipse cx="49" cy="60" rx="12" ry="14" fill="#1d1d22" transform="rotate(20 49 60)"/><ellipse cx="79" cy="60" rx="12" ry="14" fill="#1d1d22" transform="rotate(-20 79 60)"/><ellipse cx="64" cy="72" rx="6" ry="4" fill="#1d1d22"/>`;
+  if(k==='pollito')b=`<path d="M60 26q4-14 10-2M64 26q8-12 10 2" fill="none" stroke="#f5b800" stroke-width="4" stroke-linecap="round"/><ellipse cx="64" cy="74" rx="44" ry="44" fill="#ffd23f"/><path d="M22 84q-10-4-6-18 8 2 12 10z" fill="#f5b800"/><path d="M106 84q10-4 6-18-8 2-12 10z" fill="#f5b800"/><path d="M56 68l8 8 8-8z" fill="#ff8a1e"/><path d="M50 116l-4 6M78 116l4 6" stroke="#ff8a1e" stroke-width="4" stroke-linecap="round"/>`;
+  if(k==='conejo')b=`<ellipse cx="46" cy="22" rx="9" ry="26" fill="#eadff2"/><ellipse cx="82" cy="22" rx="9" ry="26" fill="#eadff2"/><ellipse cx="46" cy="24" rx="4" ry="18" fill="#ffc9d9"/><ellipse cx="82" cy="24" rx="4" ry="18" fill="#ffc9d9"/><ellipse cx="64" cy="78" rx="42" ry="40" fill="#eadff2"/><ellipse cx="64" cy="94" rx="20" ry="14" fill="#fff"/><path d="M60 72l4 3 4-3z" fill="#ff8aa0"/>`;
+  const ar=arms?`<path d="M22 84q-14-10-6-26" fill="none" stroke="${PETS.find(p=>p[0]===k)[2]}" stroke-width="10" stroke-linecap="round"/><path d="M106 84q14-10 6-26" fill="none" stroke="${PETS.find(p=>p[0]===k)[2]}" stroke-width="10" stroke-linecap="round"/>`:'';
+  return `<svg viewBox="0 0 128 128" width="100%" height="100%" aria-hidden="true">${sh}${ar}${b}${hi}${crown}${petFace(st,k==='panda'?'#fff':null)}</svg>`}
+{const _ps=petSVG;petSVG=function(st,lv){const k=S.prefs.pet;return !k||k==='tito'?_ps(st,lv):petAlt(k,st,lv)}}
+function fastNtfBody(){const f=S.prefs.ayuno||{};if(!f.start)return null;const goal=f.goal||16,h=(Date.now()-f.start)/36e5,p=Math.min(1,h/goal),n=Math.round(p*12),end=new Date(f.start+goal*36e5);
+  return {title:`Ayuno ${goal}:${24-goal} · ${Math.floor(h)} h ${pad(Math.floor((h%1)*60))} min de ${goal} h`,body:`${'▰'.repeat(n)}${'▱'.repeat(12-n)} ${Math.round(p*100)}%\n${p>=1?'¡Meta cumplida! Ya podés comer.':'Termina a las '+pad(end.getHours())+':'+pad(end.getMinutes())+' · faltan '+fdur(Math.max(0,goal*36e5-(Date.now()-f.start)))}`}}
+async function fastNotify(){try{if(!S.prefs.fntf||DEMO||!('Notification' in window)||Notification.permission!=='granted'||!navigator.serviceWorker)return;let reg=await navigator.serviceWorker.getRegistration();if(!reg&&!window.claude?.use){reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}if(!reg)return;
+  const x=fastNtfBody();if(!x){(await reg.getNotifications({tag:'fz-ayuno'})).forEach(n=>n.close());return}
+  await reg.showNotification(x.title,{body:x.body,tag:'fz-ayuno',renotify:false,silent:true,requireInteraction:true,icon:'icon-192.png',badge:'icon-192.png',data:{url:'./#hoy'}})}catch(e){}}
+{const _rf2=renderFast;renderFast=function(){_rf2();const el=$('fast');if(!el||el.classList.contains('foff'))return;const cur=S.prefs.pet||'tito';
+  el.insertAdjacentHTML('beforeend',`<div class="petx"><h4 class="cat" style="margin:0 0 8px">Elegí tu compañero</h4><div class="petp">${PETS.map(([k,n])=>`<button type="button" data-pet="${k}" aria-pressed="${k===cur}" aria-label="${n}">${k==='tito'?_petTito():petAlt(k,'happy',1)}<small>${n}</small></button>`).join('')}</div>
+  <label class="tgl" style="margin-top:10px"><span><b>Aviso fijo del ayuno</b><br><small class="status">Una barrita con las horas en tus notificaciones (Android).</small></span><input type="checkbox" data-fntf="1" ${S.prefs.fntf?'checked':''}></label></div>`);fastNotify()}}
+function _petTito(){const k=S.prefs.pet;S.prefs.pet='tito';const r=petSVG('happy',1);S.prefs.pet=k;return r}
+$('fast').addEventListener('click',e=>{const b=e.target.closest('[data-pet]');if(!b)return;S.prefs.pet=b.dataset.pet;savePrefs();renderFast()});
+$('fast').addEventListener('change',async e=>{if(!e.target.dataset.fntf)return;if(e.target.checked){if(!('Notification' in window)){e.target.checked=false;toast('Este celular no permite notificaciones desde la web.');return}let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();if(p!=='granted'){e.target.checked=false;toast('Necesitás permitir las notificaciones.');return}S.prefs.fntf=1;savePrefs();await fastNotify();toast(fastNtfBody()?'Listo: tenés el ayuno en tus notificaciones.':'Listo: cuando empieces un ayuno, aparece en tus notificaciones.')}else{S.prefs.fntf=0;savePrefs();try{const reg=await navigator.serviceWorker.getRegistration();(await reg.getNotifications({tag:'fz-ayuno'})).forEach(n=>n.close())}catch(x){}}});
+setInterval(()=>{if(document.visibilityState==='visible'&&S.prefs.fntf&&(S.prefs.ayuno||{}).start)fastNotify()},60000);
+
+/* ===== v21: cuenta completa en el perfil ===== */
+{const _ra2=renderAcct;renderAcct=function(){_ra2();const el=$('acct');if(!el||window.claude?.use||(sbS&&sbRecovery))return;
+  const nm=esc(S.profile?.nombre||'');
+  const nameRow=`<label for="ac-nm">Nombre</label><div class="row" style="flex-wrap:nowrap"><input id="ac-nm" value="${nm}" maxlength="30" placeholder="Tu nombre"><button class="btn ghost" id="ac-nm-ok" style="flex:0 0 auto">Guardar</button></div>`;
+  if(sbS){el.querySelector('h3').textContent='Mi cuenta';el.insertAdjacentHTML('beforeend',`<div class="acx">${nameRow}
+    <div class="acrow"><span class="status">Email</span><b>${esc(sbS.user.email)}</b></div>
+    <details class="fdet"><summary>Cambiar contraseña</summary><input id="ac-np2" type="password" autocomplete="new-password" placeholder="Nueva contraseña (mínimo 6)"><button class="btn red" id="ac-np2-ok" style="margin-top:8px">Guardar contraseña</button></details>
+    <details class="fdet"><summary>Cambiar email</summary><input id="ac-ne" type="email" autocomplete="email" placeholder="nuevo@email.com"><button class="btn red" id="ac-ne-ok" style="margin-top:8px">Cambiar email</button><p class="status" style="margin:6px 0 0">Si te llega un mail de confirmación, abrilo para terminar el cambio.</p></details>
+    <p class="status" id="ac-st2"></p></div>`);
+    $('ac-np2-ok').onclick=()=>acUpd({password:$('ac-np2').value},'Contraseña cambiada ✓');
+    $('ac-ne-ok').onclick=()=>acUpd({email:$('ac-ne').value.trim()},'Listo. Revisá tu correo si te pide confirmar.')}
+  else{el.insertAdjacentHTML('afterbegin',`<div class="acx" style="margin-bottom:14px">${nameRow}</div>`);el.querySelector('h3')?.insertAdjacentHTML('beforebegin','')}
+  $('ac-nm-ok').onclick=()=>{const v=$('ac-nm').value.trim();if(!v)return;S.profile={...(S.profile||{}),nombre:v};persist('profile',S.profile);renderAll();toast('Nombre guardado ✓')}}}
+async function acUpd(body,ok){const st=$('ac-st2');if(body.password!=null&&body.password.length<6){st.textContent='La contraseña tiene que tener al menos 6 caracteres.';return}if(body.email!=null&&!/^\S+@\S+\.\S+$/.test(body.email)){st.textContent='Revisá el email.';return}
+  st.textContent='Guardando…';try{const t=await sbToken();const r=await fetch(SB.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SB.key,Authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'Error '+r.status);
+    if(j.email&&sbS){sbS.user.email=j.email;sbSave(sbS)}st.textContent=ok;toast(ok)}catch(e){st.textContent=/same/i.test(e.message)?'Esa ya es tu contraseña actual.':/rate|limit/i.test(e.message)?'Demasiados intentos. Probá en un rato.':'No se pudo: '+e.message}}
+
+/* ===== v21: Progreso con más vida ===== */
+var LVNAMES=['Novato','En marcha','Constante','Atleta','Máquina','Bestia','Leyenda'];
+function athlete(){let xp=0;for(const k in S.days){if(k>TODAY)continue;const x=dayTasks(k);xp+=x.n*10+(S.days[k].sets||[]).reduce((a,s)=>a+(+s.sets||1),0)*2}
+  let lv=1,need=100,acc=0;while(xp>=acc+need){acc+=need;lv++;need=Math.round(need*1.35)}return {xp,lv,cur:xp-acc,need,name:LVNAMES[Math.min(LVNAMES.length-1,Math.floor((lv-1)/2))]}}
+function wkStats(off){const t=new Date(TODAY+'T12:00'),dow=(t.getDay()+6)%7,r={tr:0,sets:0,kc:0,kd:0,wa:0,sl:0,sd:0,tk:0};
+  for(let i=0;i<7;i++){const dt=new Date(t);dt.setDate(t.getDate()-dow+i-7*off);const k=kOf(dt);if(k>TODAY)continue;const d=S.days[k];if(!d)continue;
+    const st=(d.sets||[]).reduce((a,s)=>a+(+s.sets||1),0);if(st)r.tr++;r.sets+=st;const e=d.foods.reduce((a,f)=>a+(+f.kcal||0),0);if(e){r.kc+=e;r.kd++}r.wa+=d.agua||0;if(d.sueno){r.sl+=+d.sueno.h||0;r.sd++}r.tk+=dayTasks(k).n}
+  return r}
+function renderPV(){const el=$('pv');if(!el)return;const a=athlete(),w0=wkStats(0),w1=wkStats(1);
+  const tile=(lab,v,p,u,inv)=>{const dv=v-p,up=dv>0,eq=Math.abs(dv)<1e-9;return `<div class="pvt"><small>${lab}</small><b>${fmt(Math.round(v*10)/10)}<em>${u}</em></b><span class="${eq?'eq':(up!==!!inv)?'up':'dn'}">${eq?'= igual':(up?'▲ ':'▼ ')+fmt(Math.abs(Math.round(dv*10)/10))+' vs semana pasada'}</span></div>`};
+  const mus={};const lim=new Date(TODAY+'T12:00');lim.setDate(lim.getDate()-30);const lk=kOf(lim);
+  for(const k in S.days){if(k<lk||k>TODAY)continue;for(const s of S.days[k].sets||[]){V3.musOf(s.ex).forEach((g,i)=>mus[g]=(mus[g]||0)+(+s.sets||1)*(i?.5:1))}}
+  const ms=Object.entries(mus).sort((x,y)=>y[1]-x[1]).slice(0,6),mx=ms.length?ms[0][1]:1;
+  const ws=Object.keys(S.days).filter(k=>S.days[k].w&&k<=TODAY).sort(),wNow=ws.length?+S.days[ws.at(-1)].w:+(S.profile?.w||0),wIni=ws.length?+S.days[ws[0]].w:wNow,g=+S.prefs.wgoal||0;
+  const prog=g&&wIni!==g?Math.max(0,Math.min(1,(wIni-wNow)/(wIni-g))):0;
+  el.innerHTML=`<div class="card pvlv"><div class="pvring">${ringSvg(a.cur,a.need,a.lv)}</div><div><small class="status">Nivel de atleta</small><h3>${a.name}</h3><div class="bar" style="margin:8px 0 4px"><i style="width:${a.cur/a.need*100}%;background:var(--og)"></i></div><small class="status">${fmt(a.cur)} / ${fmt(a.need)} puntos para el nivel ${a.lv+1} · ganás puntos con cada tarea y cada serie</small></div></div>
+  <div class="card"><div class="hrow"><h3>Esta semana</h3><small class="status">${w0.tk} tareas cumplidas</small></div><div class="pvg">${tile('Entrenos',w0.tr,w1.tr,' días')}${tile('Series',w0.sets,w1.sets,'')}${tile('Calorías promedio',w0.kd?Math.round(w0.kc/w0.kd):0,w1.kd?Math.round(w1.kc/w1.kd):0,' kcal',true)}${tile('Agua',w0.wa,w1.wa,' vasos')}</div></div>
+  <div class="card"><h3>Lo que más entrenaste</h3><p class="status" style="margin:4px 0 10px">Series por músculo en los últimos 30 días</p>${ms.length?ms.map(([k,v])=>`<div class="pvm"><span>${V3.MN[k]||k}</span><div class="bar"><i style="width:${v/mx*100}%;background:var(--og)"></i></div><b>${fmt(Math.round(v))}</b></div>`).join(''):'<p class="empty">Todavía no registraste series. Usá "Entrenar hoy".</p>'}</div>
+  <div class="card"><div class="hrow"><h3>Meta de peso</h3>${g?`<b style="color:var(--ac)">${Math.round(prog*100)}%</b>`:''}</div>
+   ${g?`<div class="pvw"><div><small class="status">Empezaste</small><b>${fmt(wIni)} kg</b></div><div><small class="status">Ahora</small><b>${fmt(wNow)} kg</b></div><div><small class="status">Meta</small><b>${fmt(g)} kg</b></div></div><div class="bar" style="margin:10px 0 6px;height:10px"><i style="width:${prog*100}%;background:var(--og)"></i></div><p class="status" style="margin:0">${Math.abs(wNow-g)<.15?'¡Llegaste a tu meta! 🎉':'Te faltan '+fmt(Math.round(Math.abs(wNow-g)*10)/10)+' kg.'} <button class="linkb" id="pvw-x">Cambiar meta</button></p>`
+   :`<p class="status" style="margin:6px 0 10px">Poné el peso al que querés llegar y seguí tu avance.</p><div class="row" style="flex-wrap:nowrap"><input id="pvw-in" type="number" step="0.5" inputmode="decimal" placeholder="Ej: ${fmt(Math.round((wNow||75)-5))}"><button class="btn red" id="pvw-ok" style="flex:0 0 auto">Guardar meta</button></div>`}</div>`;
+  const ok=$('pvw-ok');if(ok)ok.onclick=()=>{const v=+$('pvw-in').value;if(!(v>30&&v<300)){toast('Poné un peso válido.');return}S.prefs.wgoal=v;savePrefs();renderPV()};
+  const x=$('pvw-x');if(x)x.onclick=()=>{delete S.prefs.wgoal;savePrefs();renderPV()}}
+{const _rpg2=renderProgreso;renderProgreso=function(){_rpg2();renderPV()}}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
