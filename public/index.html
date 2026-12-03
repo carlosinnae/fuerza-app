@@ -296,6 +296,8 @@ a{color:#ff8a6a}
 .fbig{font:800 40px/1 Inter,sans-serif;margin:6px 0}.fbig small{font-size:16px;color:var(--mute);font-weight:600}
 .fsel .btn{min-height:42px;font-size:14px}
 
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}.fold>summary::-webkit-details-marker{display:none}.fold>summary h2{margin:0 0 2px}.fold>summary::after{content:'＋';font-size:24px;font-weight:700;color:#ff7a6e;flex:0 0 auto}.fold[open]>summary::after{content:'－'}.fold[open]>summary{margin-bottom:14px}.fold .card{box-shadow:none;border:1px solid var(--line);padding:16px}
+#rx-tabs{flex-wrap:nowrap;gap:6px}.rxtab{flex:1 1 0;min-width:0;min-height:38px;padding:6px 4px;font-size:13px}.rxtab.on{background:var(--og,var(--red));color:#fff;border-color:transparent}
 .adbox{margin-top:14px;padding:14px;border-radius:18px;background:#202027}
 .rcard{background:#202027;border-radius:18px;padding:14px 16px;margin-top:12px}
 .rcard summary{cursor:pointer;display:flex;flex-direction:column;gap:4px;list-style:none}.rcard summary::-webkit-details-marker{display:none}.rcard summary>b{font-size:17px}
@@ -450,8 +452,8 @@ ul.ing{margin:6px 0 0;padding-left:18px}
 
 <!-- COMIDA -->
 <section id="v-comida" hidden>
-  <div class="card" style="margin-bottom:24px"><h2>¿Cómo comés?</h2><p class="sub">Elegí tu tipo de alimentación. Cambia tus macros, lo que te recomienda el coach, la lista del súper y te avisa si algo que anotás no encaja.</p>
-    <div class="dlist" id="diet-list"></div><div class="chips" id="diet-mac" style="margin-top:14px"></div></div>
+  <details class="card fold" style="margin-bottom:24px"><summary><span><h2>¿Qué comés?</h2><small class="status" id="diet-cur"></small></span></summary><p class="sub">Elegí tu tipo de alimentación. Cambia tus macros, lo que te recomienda la app y te avisa si algo que anotás no encaja.</p>
+    <div class="dlist" id="diet-list"></div><div class="chips" id="diet-mac" style="margin-top:14px"></div></details>
   <div class="grid ai">
     <div class="card">
       <h2>Foto de comida</h2>
@@ -465,10 +467,10 @@ ul.ing{margin:6px 0 0;padding-left:18px}
     </div>
     <div class="card"><h3>Resultado</h3><div id="ph-res"><p class="empty">Todavía no analizaste ninguna foto.</p></div></div>
   </div>
-  <div style="height:28px"></div>
+  <div class="ai" style="height:28px"></div>
+  <details class="card fold"><summary><span><h2>¿Cuántas calorías necesito?</h2><small class="status" id="cal-cur"></small></span></summary>
   <div class="grid">
     <div class="card">
-      <h2>¿Cuántas calorías necesito?</h2>
       <p class="sub">Fórmula Mifflin-St Jeor, la más precisa para la mayoría de la gente. Tus datos quedan guardados y fijan tu objetivo diario.</p>
       <div class="row">
         <div><label for="c-name">Tu nombre</label><input id="c-name" placeholder="Carlos" autocomplete="given-name"></div>
@@ -500,7 +502,9 @@ ul.ing{margin:6px 0 0;padding-left:18px}
       <table style="margin-top:16px"><tbody id="c-tab"></tbody></table>
       <p class="status">Los macros se ajustan a tu tipo de alimentación (lo elegís más arriba). Ajustá cada 2 o 3 semanas según cómo cambie tu peso.</p>
     </div>
-  </div>
+  </div></details>
+  <details class="card fold" id="rx" style="margin-top:28px"><summary><span><h2>Recetas</h2><small class="status">20 recetas fáciles: desayuno, almuerzo, merienda y cena</small></span></summary>
+    <div class="chips" id="rx-tabs"></div><div id="rx-list"></div></details>
   <div class="card ai" style="margin-top:28px"><h2>Recetas fit para vos</h2><p class="sub">Según tu tipo de alimentación y las calorías que te quedan hoy.</p>
     <label for="rc-have">¿Qué tenés en la heladera? (opcional)</label><input id="rc-have" placeholder="Ej: pollo, huevos, espinaca">
     <div class="chips" id="rc-btns" style="margin-top:12px"><button class="btn red" data-rc="desayuno">Desayuno</button><button class="btn red" data-rc="almuerzo">Almuerzo</button><button class="btn red" data-rc="merienda">Merienda</button><button class="btn red" data-rc="cena">Cena</button><button class="btn ghost" data-rc="snack">Snack</button></div>
@@ -509,11 +513,6 @@ ul.ing{margin:6px 0 0;padding-left:18px}
     <div class="chips" id="out-chips"></div>
     <label for="out-carta">¿Qué hay en la carta? (opcional)</label><input id="out-carta" placeholder="Ej: vacío, entraña, provoleta, papas fritas, ensaladas">
     <button class="btn red" id="out-go" style="margin-top:12px;width:100%">¿Qué pido?</button><p class="status" id="out-st"></p><div id="out-list"></div></div>
-  <div class="card" style="margin-top:28px"><div class="row" style="align-items:center"><h2>Lista del súper</h2><span class="status" id="su-n" style="flex:0 0 auto"></span></div>
-    <div class="row" style="margin-top:12px"><input id="su-in" placeholder="Agregar algo, ej: avena" aria-label="Agregar producto"><button class="btn" id="su-add" style="flex:0 0 auto">Agregar</button></div>
-    <div id="su-list"></div>
-    <div class="chips" style="margin-top:14px"><button class="btn blue" id="su-copy">Copiar lista</button><button class="btn ghost" id="su-clear">Borrar lo comprado</button><button class="btn ghost ai" data-go="coach">Pedir plan de comidas al Coach</button></div>
-    <p class="status" id="su-st"></p></div>
 </section>
 
 <!-- PROGRESO -->
@@ -562,7 +561,7 @@ ul.ing{margin:6px 0 0;padding-left:18px}
     <div class="chips" id="presets" style="margin-bottom:12px">
       <button class="btn ghost">Armame un plan de comidas para hoy</button>
       <button class="btn ghost">Plan de alimentación semanal barato</button>
-      <button class="btn ghost">Armame un plan de comidas y la lista del súper</button>
+      <button class="btn ghost">Armame un plan de comidas para la semana</button>
       <button class="btn ghost">¿Qué ceno con lo que me queda de calorías?</button>
       <button class="btn ghost">Armame un plan de entrenamiento semanal realista</button>
       <button class="btn ghost">¿Qué ejercicios hago hoy y cómo se hacen?</button>
@@ -640,7 +639,7 @@ function calc(p){
 const readCalc=()=>({nombre:$('c-name').value.trim(),sex:$('c-sex').value,age:+$('c-age').value||25,w:+$('c-w').value||70,h:+$('c-h').value||170,act:+$('c-act').value,goal:+$('c-goal').value});
 function renderCalc(){
   const p=readCalc(),r=calc(p);
-  const at=S.profile&&adaptedTarget();$('c-res').textContent=fmt(at||r.target)+' kcal';
+  const at=S.profile&&adaptedTarget();$('c-res').textContent=fmt(at||r.target)+' kcal';$('cal-cur').textContent=S.profile?'Tu objetivo: '+fmt(at||r.target)+' kcal por día':'Calculá tu objetivo diario';
   $('c-tab').innerHTML=[['Metabolismo basal',fmt(r.bmr)+' kcal'],['Gasto diario total',fmt(r.tdee)+' kcal'],['Proteína',r.prot+' g'],['Carbohidratos',r.carb+' g'],['Grasas',r.fat+' g']].map(([a,b])=>`<tr><td>${a}</td><td class="r">${b}</td></tr>`).join('');
 }
 function loadCalc(){const p=S.profile;if(!p)return;$('c-name').value=p.nombre||'';$('c-sex').value=p.sex;$('c-age').value=p.age;$('c-w').value=p.w;$('c-h').value=p.h;$('c-act').value=String(p.act);$('c-goal').value=String(p.goal)}
@@ -1088,7 +1087,7 @@ async function ask(q){
   q=q.trim();if(!q||busy)return;const s=await getSample();if(!s){$('c-ai-st').textContent='La IA no está disponible acá.';return}
   busy=true;bubble('u',q);hist.push({role:'user',content:q});const b=bubble('a','Pensando…');
   const msgs=hist.slice(-12);msgs[0]={role:'user',content:ctx()+'\n\n'+msgs[0].content};
-  try{const r=await s(msgs,{cache:false,modelTier:'default',onText:({text})=>{b.textContent=text;$('chat').scrollTop=1e9}});b.textContent=r.text;hist.push({role:'assistant',content:r.text});speakAnswer(r.text);if(/lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo/i.test(r.text)&&/\d\s*[x×]\s*\d/i.test(r.text)){const w=document.createElement('div');w.className='chips';const sb=document.createElement('button');sb.className='btn red';sb.textContent='Guardar en Entreno';sb.onclick=()=>savePlanFrom(r.text,sb);w.append(sb);$('chat').append(w);$('chat').scrollTop=1e9}if(/desayuno|almuerzo|cena|merienda|colaci/i.test(r.text)){const w=document.createElement('div');w.className='chips';const sb=document.createElement('button');sb.className='btn blue';sb.textContent='Armar lista del súper';sb.onclick=()=>superFrom(r.text,sb);w.append(sb);$('chat').append(w);$('chat').scrollTop=1e9}$('c-ai-st').textContent=''}
+  try{const r=await s(msgs,{cache:false,modelTier:'default',onText:({text})=>{b.textContent=text;$('chat').scrollTop=1e9}});b.textContent=r.text;hist.push({role:'assistant',content:r.text});speakAnswer(r.text);if(/lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo/i.test(r.text)&&/\d\s*[x×]\s*\d/i.test(r.text)){const w=document.createElement('div');w.className='chips';const sb=document.createElement('button');sb.className='btn red';sb.textContent='Guardar en Entreno';sb.onclick=()=>savePlanFrom(r.text,sb);w.append(sb);$('chat').append(w);$('chat').scrollTop=1e9}$('c-ai-st').textContent=''}
   catch(e){b.remove();hist.pop();$('c-ai-st').textContent=aiErr(e)}finally{busy=false}
 }
 $('c-form').onsubmit=e=>{e.preventDefault();const v=$('c-in').value;$('c-in').value='';ask(v)};
@@ -1220,17 +1219,8 @@ $('ph-gal').onclick=e=>{const b=e.target.closest('[data-fdel]');if(!b)return;del
 
 /* 6. shopping list */
 const CATS=['Verdulería','Carnicería y pescadería','Lácteos y huevos','Almacén','Congelados','Otros'];
-function renderSuper(){
-  const L=S.sup;$('su-n').textContent=L.length?`${L.filter(i=>!i.ok).length} por comprar`:'';
-  $('su-list').innerHTML=L.length?CATS.map(c=>{const it=L.map((x,i)=>({...x,i})).filter(x=>(CATS.includes(x.cat)?x.cat:'Otros')===c);return it.length?`<h4 class="cat">${c}</h4><ul class="list">${it.map(x=>`<li class="${x.ok?'done':''}"><input type="checkbox" data-si="${x.i}" ${x.ok?'checked':''} aria-label="Comprado" class="ck"><span class="n">${esc(x.n)}${x.cant?` <small class="status">${esc(x.cant)}</small>`:''}</span><button class="x" data-sdel="${x.i}" aria-label="Borrar">×</button></li>`).join('')}</ul>`:''}).join(''):'<p class="empty">'+(window.claude?.use?'Pedile al Coach IA un plan de comidas y tocá "Armar lista del súper", o agregá cosas a mano.':'Agregá lo que tenés que comprar.')+'</p>';
-}
+function renderSuper(){}
 function addSuper(items){for(const it of items){const k=norm(it.n);if(!k)continue;const ex=S.sup.find(x=>norm(x.n)===k);if(ex){ex.ok=false;if(it.cant)ex.cant=it.cant}else S.sup.push({n:String(it.n),cant:String(it.cant||''),cat:CATS.includes(it.cat)?it.cat:'Otros',ok:false})}saveList('super');renderSuper()}
-$('su-add').onclick=()=>{const v=$('su-in').value.trim();if(!v)return;addSuper([{n:v,cat:'Otros'}]);$('su-in').value=''};
-$('su-in').onkeydown=e=>{if(e.key==='Enter')$('su-add').click()};
-$('su-list').onchange=e=>{const c=e.target.closest('[data-si]');if(!c)return;S.sup[+c.dataset.si].ok=c.checked;saveList('super');renderSuper()};
-$('su-list').onclick=e=>{const b=e.target.closest('[data-sdel]');if(!b)return;S.sup.splice(+b.dataset.sdel,1);saveList('super');renderSuper()};
-$('su-clear').onclick=()=>{S.sup=S.sup.filter(x=>!x.ok);saveList('super');renderSuper()};
-$('su-copy').onclick=async()=>{const t=CATS.map(c=>{const it=S.sup.filter(x=>!x.ok&&(CATS.includes(x.cat)?x.cat:'Otros')===c);return it.length?c+':\n'+it.map(x=>'- '+x.n+(x.cant?' ('+x.cant+')':'')).join('\n'):''}).filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(t);$('su-st').textContent='Lista copiada. Pegala en WhatsApp o en tus notas.'}catch(e){$('su-st').textContent='No se pudo copiar desde acá.'}};
 async function superFrom(text,btn){
   const s=await getSample();if(!s)return;btn.disabled=true;btn.textContent='Armando la lista…';
   try{const r=await s('Armá la lista del súper para este plan de comidas (alimentación '+DIETS[diet()].n+'), juntando ingredientes repetidos y con cantidades aproximadas para todo el plan. Respondé SOLO con JSON válido: {"items":[{"n":"ingrediente","cant":"cantidad, ej 1 kg","cat":"'+CATS.join('|')+'"}]}\n\nPlan:\n'+text,{modelTier:'quick'});
@@ -1338,7 +1328,7 @@ async function speakAnswer(t){if(!S.prefs.voz)return;const tts=await getTTS();if
 /* ---------- diet types ---------- */
 function renderDiet(){
   const cur=diet();
-  $('diet-list').innerHTML=Object.entries(DIETS).map(([k,v])=>`<button class="dcard${k===cur?' on':''}" data-diet="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('');
+  $('diet-cur').textContent='Ahora: '+DIETS[cur].n;$('diet-list').innerHTML=Object.entries(DIETS).map(([k,v])=>`<button class="dcard${k===cur?' on':''}" data-diet="${k}"><b>${v.n}</b><small>${v.d}</small></button>`).join('');
   const r=S.profile?calc(S.profile):calc({w:75,h:175,age:25,sex:'m',act:1.55,goal:0});
   $('diet-mac').innerHTML=`<span class="mchip2">Proteína ${r.prot} g</span><span class="mchip2">${cur==='keto'?'Carbos netos':'Carbohidratos'} ${r.carb} g</span><span class="mchip2">Grasas ${r.fat} g</span>`+(DIETS[cur].tip?`<p class="status" style="width:100%;margin:8px 0 0">${DIETS[cur].tip}</p>`:'');
 }
@@ -1495,12 +1485,51 @@ function renderRecipes(){
   $('rc-list').innerHTML=recs.map((r,i)=>`<details class="rcard"${i?'':' open'}><summary><b>${esc(r.nombre)}</b><span class="status">${esc(r.tiempo||'')} · <b class="burn">${fmt(r.kcal)} kcal</b> · P ${fmt(r.prot)} g · C ${fmt(r.carb)} g · G ${fmt(r.grasa)} g</span></summary>
   <h4 class="cat">Ingredientes</h4><ul class="ing">${(r.ingredientes||[]).map(x=>typeof x==='string'?{n:x}:x||{}).map(x=>`<li>${esc(x.n)}${x.cant?` <small class="status">${esc(x.cant)}</small>`:''}</li>`).join('')}</ul>
   <h4 class="cat">Preparación</h4><ol class="steps">${(r.pasos||[]).map(p=>`<li><span>${esc(p)}</span></li>`).join('')}</ol>
-  <div class="chips" style="margin-top:12px"><button class="btn red" data-radd="${i}">Sumar a hoy</button><button class="btn ghost" data-rsup="${i}">Ingredientes al súper</button></div></details>`).join('');
+  <div class="chips" style="margin-top:12px"><button class="btn red" data-radd="${i}">Sumar a hoy</button></div></details>`).join('');
 }
 $('rc-btns').onclick=e=>{const b=e.target.closest('[data-rc]');if(b)getRecipes(b.dataset.rc)};
 $('rc-list').onclick=e=>{const a=e.target.closest('[data-radd]'),u=e.target.closest('[data-rsup]');
   if(a){const r=recs[+a.dataset.radd];addFoods([{n:String(r.nombre),kcal:Math.round(+r.kcal||0),p:Math.round(+r.prot||0),c:Math.round(+r.carb||0),g:Math.round(+r.grasa||0)}]);a.textContent='Sumada ✓';a.disabled=true}
   if(u){const r=recs[+u.dataset.rsup];addSuper((r.ingredientes||[]).map(x=>typeof x==='string'?{n:x}:x||{}).map(x=>({n:String(x.n||''),cant:String(x.cant||''),cat:'Otros'})));u.textContent='Agregados ✓';u.disabled=true}};
+
+/* ---------- recetas fijas (sin IA) ---------- */
+const RX={
+desayuno:[
+{n:'Avena cocida con banana y maní',t:'10 min',k:420,p:18,c:58,g:13,i:[['Avena','50 g'],['Leche descremada','250 ml'],['Banana','1'],['Mantequilla de maní','1 cda'],['Canela','a gusto']],s:['Poné la avena con la leche en una olla a fuego bajo.','Revolvé 5 minutos hasta que espese.','Serví con la banana en rodajas, la mantequilla de maní y canela.']},
+{n:'Tostadas con huevos revueltos y palta',t:'10 min',k:450,p:24,c:34,g:24,i:[['Pan integral','2 rebanadas'],['Huevos','2'],['Palta','1/2'],['Sal y pimienta','a gusto']],s:['Tostá el pan.','Batí los huevos y revolvelos en sartén con apenas de aceite.','Pisá la palta sobre las tostadas y poné los huevos arriba.']},
+{n:'Yogur griego con granola y frutillas',t:'5 min',k:330,p:22,c:40,g:9,i:[['Yogur griego natural','200 g'],['Granola sin azúcar','30 g'],['Frutillas','6'],['Miel','1 cdita']],s:['Poné el yogur en un bowl.','Sumá la granola y las frutillas cortadas.','Terminá con un hilo de miel.']},
+{n:'Panqueques de avena y banana',t:'15 min',k:380,p:24,c:48,g:10,i:[['Avena','40 g'],['Banana','1'],['Huevo','1'],['Claras','2'],['Polvo de hornear','1/2 cdita']],s:['Licuá todo hasta que quede una pasta.','Cociná cucharadas en sartén antiadherente, 2 minutos por lado.','Servilos con fruta o un poco de miel.']},
+{n:'Tostado de jamón y queso con fruta',t:'5 min',k:360,p:26,c:42,g:9,i:[['Pan integral','2 rebanadas'],['Jamón cocido magro','2 fetas'],['Queso light','2 fetas'],['Manzana o naranja','1']],s:['Armá el sándwich con el jamón y el queso.','Tostalo en sandwichera o sartén hasta que se derrita.','Acompañá con la fruta.']}],
+almuerzo:[
+{n:'Pollo a la plancha con arroz integral',t:'25 min',k:560,p:45,c:60,g:14,i:[['Pechuga de pollo','150 g'],['Arroz integral cocido','1 taza'],['Lechuga, tomate y zanahoria','1 plato'],['Aceite de oliva','1 cdita'],['Limón','1/2']],s:['Cociná el arroz según el paquete.','Condimentá la pechuga y hacela a la plancha 5 a 6 minutos por lado.','Serví con la ensalada, aceite de oliva y limón.']},
+{n:'Bife de nalga con puré de calabaza',t:'25 min',k:510,p:44,c:38,g:20,i:[['Bife de nalga','180 g'],['Calabaza','300 g'],['Leche descremada','50 ml'],['Nuez moscada','a gusto']],s:['Hervé la calabaza en cubos 15 minutos.','Pisala con la leche, sal y nuez moscada.','Hacé el bife a la plancha a tu punto y serví.']},
+{n:'Fideos integrales con atún y tomate',t:'20 min',k:570,p:38,c:76,g:12,i:[['Fideos integrales','80 g (crudos)'],['Atún al natural','1 lata'],['Tomate triturado','200 g'],['Cebolla y ajo','1/2 y 1 diente'],['Aceite de oliva','1 cdita']],s:['Hervé los fideos.','Rehogá cebolla y ajo con el aceite, sumá el tomate y cociná 8 minutos.','Agregá el atún escurrido y mezclá con los fideos.']},
+{n:'Wrap de pollo, lechuga y tomate',t:'15 min',k:480,p:36,c:46,g:16,i:[['Tortilla de trigo integral','2'],['Pollo cocido desmenuzado','120 g'],['Lechuga y tomate','a gusto'],['Queso crema light','2 cdas']],s:['Calentá las tortillas en sartén.','Untalas con el queso crema.','Rellená con pollo, lechuga y tomate y enrollá.']},
+{n:'Guiso de lentejas con carne magra',t:'40 min',k:530,p:38,c:62,g:14,i:[['Lentejas secas','70 g'],['Carne magra en cubos','100 g'],['Zanahoria, cebolla y morrón','1 de cada uno'],['Tomate triturado','150 g'],['Pimentón','1 cdita']],s:['Dorá la carne en una olla.','Sumá las verduras picadas y rehogá 5 minutos.','Agregá lentejas, tomate, pimentón y agua; cociná 30 minutos.']}],
+merienda:[
+{n:'Licuado de banana con avena',t:'5 min',k:300,p:16,c:48,g:5,i:[['Leche descremada','300 ml'],['Banana','1'],['Avena','20 g'],['Hielo','a gusto']],s:['Poné todo en la licuadora.','Licuá 1 minuto y tomalo frío.']},
+{n:'Yogur con frutos secos',t:'2 min',k:250,p:14,c:16,g:14,i:[['Yogur natural descremado','200 g'],['Nueces o almendras','20 g'],['Canela','a gusto']],s:['Serví el yogur.','Sumá los frutos secos picados y canela.']},
+{n:'Galletas de arroz con queso y pavita',t:'5 min',k:220,p:16,c:22,g:7,i:[['Galletas de arroz','3'],['Queso untable light','2 cdas'],['Fiambre de pavita','3 fetas'],['Tomate','rodajas']],s:['Untá las galletas con el queso.','Poné la pavita y el tomate arriba.']},
+{n:'Muffin de avena y manzana (microondas)',t:'5 min',k:260,p:13,c:36,g:7,i:[['Avena','30 g'],['Huevo','1'],['Manzana rallada','1/2'],['Leche','2 cdas'],['Canela y polvo de hornear','1 pizca']],s:['Mezclá todo en una taza grande.','Cociná 2 minutos en el microondas a máxima potencia.','Dejá enfriar 1 minuto y desmoldá.']},
+{n:'Huevos duros con fruta',t:'12 min',k:225,p:13,c:20,g:10,i:[['Huevos','2'],['Fruta de estación','1']],s:['Hervé los huevos 10 minutos.','Pasalos por agua fría, pelalos y comelos con la fruta.']}],
+cena:[
+{n:'Merluza al horno con verduras',t:'30 min',k:370,p:36,c:22,g:15,i:[['Filet de merluza','200 g'],['Zapallito, cebolla y morrón','1 de cada uno'],['Aceite de oliva','1 cda'],['Limón y perejil','a gusto']],s:['Cortá las verduras y ponelas en una fuente con el aceite.','Horneá 10 minutos a 200 °C.','Sumá la merluza con limón y perejil y horneá 12 minutos más.']},
+{n:'Omelette de espinaca y queso',t:'10 min',k:390,p:28,c:8,g:27,i:[['Huevos','3'],['Espinaca','1 taza'],['Queso mozzarella','30 g'],['Ensalada verde','1 plato']],s:['Saltá la espinaca 1 minuto.','Batí los huevos, volcalos en la sartén y sumá espinaca y queso.','Doblá al medio y serví con la ensalada.']},
+{n:'Salteado de pollo con verduras',t:'20 min',k:420,p:40,c:24,g:18,i:[['Pechuga de pollo en tiras','150 g'],['Brócoli, zanahoria y morrón','2 tazas'],['Salsa de soja','2 cdas'],['Aceite','1 cda'],['Jengibre o ajo','a gusto']],s:['Dorá el pollo a fuego fuerte con el aceite.','Sumá las verduras cortadas finas y saltá 5 minutos.','Agregá la soja y el ajo o jengibre y mezclá.']},
+{n:'Hamburguesas caseras con ensalada',t:'20 min',k:455,p:38,c:12,g:28,i:[['Carne picada especial','180 g'],['Huevo','1/2'],['Cebolla rallada','1/4'],['Ensalada de tomate y rúcula','1 plato']],s:['Mezclá la carne con huevo, cebolla, sal y pimienta.','Formá 2 hamburguesas y cocinalas a la plancha 4 minutos por lado.','Serví con la ensalada (sin pan, o con 1 pan integral si te entra).']},
+{n:'Zapallitos rellenos de carne y queso',t:'35 min',k:410,p:34,c:18,g:22,i:[['Zapallitos redondos','3'],['Carne picada magra','120 g'],['Cebolla','1/2'],['Queso rallado','2 cdas'],['Tomate triturado','3 cdas']],s:['Hervé los zapallitos 5 minutos y vaciálos.','Rehogá cebolla, carne, la pulpa picada y el tomate.','Rellená, poné queso arriba y gratiná 15 minutos a 200 °C.']}]};
+const RXN={desayuno:'Desayuno',almuerzo:'Almuerzo',merienda:'Merienda',cena:'Cena'};
+let rxTab=(()=>{const h=new Date().getHours();return h<11?'desayuno':h<16?'almuerzo':h<20?'merienda':'cena'})();
+function renderRx(){
+  $('rx-tabs').innerHTML=Object.keys(RX).map(k=>`<button class="btn ghost rxtab${k===rxTab?' on':''}" data-rxt="${k}">${RXN[k]}</button>`).join('');
+  $('rx-list').innerHTML=RX[rxTab].map((r,i)=>`<details class="rcard"><summary><b>${esc(r.n)}</b><span class="status">${r.t} · <b class="burn">${fmt(r.k)} kcal</b> · P ${r.p} g · C ${r.c} g · G ${r.g} g</span></summary>
+  <h4 class="cat">Ingredientes</h4><ul class="ing">${r.i.map(x=>`<li>${esc(x[0])} <small class="status">${esc(x[1])}</small></li>`).join('')}</ul>
+  <h4 class="cat">Preparación</h4><ol class="steps">${r.s.map(x=>`<li><span>${esc(x)}</span></li>`).join('')}</ol>
+  <div class="chips" style="margin-top:12px"><button class="btn red" data-rxadd="${i}">Sumar a hoy</button></div></details>`).join('');
+}
+$('rx-tabs').onclick=e=>{const b=e.target.closest('[data-rxt]');if(!b)return;rxTab=b.dataset.rxt;renderRx()};
+$('rx-list').onclick=e=>{const a=e.target.closest('[data-rxadd]');if(!a)return;const r=RX[rxTab][+a.dataset.rxadd];addFoods([{n:r.n,kcal:r.k,p:r.p,c:r.c,g:r.g}]);toast(r.n+' sumada a hoy ✓')};
+renderRx();
 
 /* ---------- muscle recovery map ---------- */
 function recovery(){
