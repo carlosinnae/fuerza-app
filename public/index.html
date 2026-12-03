@@ -1102,7 +1102,7 @@ function exPanel(e){
 }
 function renderWeek(){
   const p=plan();let ci=0;
-  $('wk-sub').textContent=p.ejemplo?'Este es un plan de ejemplo. Pedile al Coach IA uno hecho a tu medida y tocá "Guardar en Entreno". Tocá un día para ver sus ejercicios.':(p.nombre?p.nombre+'. ':'')+'Tocá un día para ver sus ejercicios.';
+  $('wk-sub').textContent=p.ejemplo?(NOSAMPLE?'Este es tu plan de la semana, armado según tu nivel. Tocá un día para ver sus ejercicios.':'Este es un plan de ejemplo. Pedile al Coach IA uno hecho a tu medida y tocá "Guardar en Entreno". Tocá un día para ver sus ejercicios.'):(p.nombre?p.nombre+'. ':'')+'Tocá un día para ver sus ejercicios.';
   $('week').innerHTML=DIAS.map(dn=>{
     const d=pday(dn),rest=isRest(d),col=rest?'var(--line)':COLS[ci++%4],op=openDay===dn;
     const body=!op?'':`<div class="dayb">${d.ejercicios.length?d.ejercicios.map((e,i)=>{const k=dn+'|'+i,on=panel?.k===k;return `<div class="exr"><div class="top"><b>${esc(e.n)}</b><span>${esc(e.s)} × ${esc(e.r)}</span></div><div class="status"><b class="burn">≈ ${exCost(e).kcal} kcal</b> · ${e.d&&e.d!=='-'?'Descanso '+esc(e.d)+'. ':''}${esc(e.nota)}</div><div class="acts"><button class="btn ${on&&panel.tab!=='tec'?'':'red'}" data-pan="${k}|video">${on&&panel.tab!=='tec'?'Cerrar video':'▶ Ver video 3D'}</button><button class="btn ghost" data-pan="${k}|tec">${on&&panel.tab==='tec'?'Cerrar explicación':'Cómo se hace'}</button></div>${on?exPanel(e):''}</div>`}).join(''):'<p class="empty">Día de descanso. Dormí bien y comé tus proteínas.</p>'}${rest?'':`<div class="row hrow"><label for="h-${dn}">Hora de entreno</label><input type="time" id="h-${dn}" data-hora="${dn}" value="${hora(dn)}"></div>`}<button class="btn blue" data-ask="${dn}" style="margin-top:10px">Preguntarle al coach por el ${dn.toLowerCase()}</button></div>`;
@@ -1997,7 +1997,7 @@ function renderAcct(){
 async function checkWebAI(){
   if(window.claude?.use||!sbS){setWebAI(false);return}
   try{const t=await sbToken();const r=await fetch(SB.url+'/functions/v1/coach',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({ping:true})});const j=await r.json().catch(()=>({}));if(!r.ok&&r.status>=500&&localStorage.getItem('fuerza-ai')==='1')return;const on=!!(r.ok&&j.ai);try{localStorage.setItem('fuerza-ai',on?'1':'0')}catch(x){}setWebAI(on)}catch(e){}}
-function setWebAI(on){if(window.claude?.use)return;webAI=on;NOSAMPLE=!on;sampleP=null;document.body.classList.toggle('webai',on);if(!on&&location.hash==='#coach')location.hash='hoy';renderAcct();coreLabel()}
+function setWebAI(on){if(window.claude?.use)return;webAI=on;NOSAMPLE=!on;sampleP=null;document.body.classList.toggle('webai',on);if(!on&&location.hash==='#coach')location.hash='hoy';renderAcct();coreLabel();try{renderWeek()}catch(e){}}
 async function blobB64(b){const u=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});const m=/^data:([^;]+);base64,(.*)$/.exec(u);return {media_type:m[1],data:m[2]}}
 async function sbSample(input,o={}){
   const t=await sbToken();if(!t)throw {code:'login'};
