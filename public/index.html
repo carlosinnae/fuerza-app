@@ -565,6 +565,8 @@ body.h-todo #todo,body.h-wo #today-wo,body.h-wo .sech,body.h-wa #wac,body.h-cd #
 .pvt span{font-size:11px}.pvt .up{color:var(--grn)}.pvt .dn{color:#ff8a7a}.pvt .eq{color:var(--mute)}
 .pvm{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;margin:8px 0}.pvm span{font-size:14px}.pvm b{text-align:right;font-size:14px}.pvm .bar{height:10px}
 .pvw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pvw b{display:block;font-size:20px}
+#rx.rxtop{margin:0 0 24px}
+#rx-tabs{margin-top:12px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -602,6 +604,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <button data-q="photo" class="ai gone"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Foto de comida</button>
   <button data-q="train"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4M5 7v10M19 7v10M22 10v4M5 12h14"/></svg></span>Entrenar hoy</button>
   <button data-q="water"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span>Sumar un vaso de agua</button>
+  <button data-q="rx"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0zM7 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M17 8c0-2 2-2 2-4"/></svg></span>Recetas</button>
   <button data-q="acct"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Mi cuenta</button>
   <button data-q="coach" class="ai gone"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>Hablar con el Coach IA</button>
   <button data-q="close" class="qx">Cerrar</button></div></div>
@@ -734,7 +737,9 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
 
 <!-- COMIDA -->
 <section id="v-comida" hidden>
-  <details class="card fold" style="margin-bottom:24px"><summary><span><h2>¿Qué comés?</h2><small class="status" id="diet-cur"></small></span></summary><p class="sub">Elegí tu tipo de alimentación. Cambia tus macros, lo que te recomienda la app y te avisa si algo que anotás no encaja.</p>
+  <div class="card rxtop" id="rx"><div class="hrow"><h2 style="margin:0">Recetas</h2><small class="status">50 recetas</small></div><p class="sub" style="margin:4px 0 0">Elegí la comida del día y tocá una receta.</p>
+    <div class="chips" id="rx-tabs"></div><div id="rx-list"></div></div>
+    <details class="card fold" style="margin-bottom:24px"><summary><span><h2>¿Qué comés?</h2><small class="status" id="diet-cur"></small></span></summary><p class="sub">Elegí tu tipo de alimentación. Cambia tus macros, lo que te recomienda la app y te avisa si algo que anotás no encaja.</p>
     <div class="dlist" id="diet-list"></div><div class="chips" id="diet-mac" style="margin-top:14px"></div></details>
   <div class="grid ai gone">
     <div class="card">
@@ -785,8 +790,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
       <p class="status">Los macros se ajustan a tu tipo de alimentación (lo elegís más arriba). Ajustá cada 2 o 3 semanas según cómo cambie tu peso.</p>
     </div>
   </div></details>
-  <details class="card fold" id="rx" style="margin-top:28px"><summary><span><h2>Recetas</h2><small class="status">50 recetas: desayuno, almuerzo, merienda, cena y snacks</small></span></summary>
-    <div class="chips" id="rx-tabs"></div><div id="rx-list"></div></details>
+  
   <details class="card fold" id="mp" style="margin-top:28px"><summary><span><h2>Plan de la semana</h2><small class="status">7 días de comidas con las recetas, ajustado a tus calorías</small></span></summary>
     <p class="status" id="mp-sub"></p><div id="mp-list"></div><button class="btn ghost" id="mp-new" style="margin-top:12px;width:100%">Armar otro plan</button></details>
   <div class="card ai gone" style="margin-top:28px"><h2>Recetas fit para vos</h2><p class="sub">Según tu tipo de alimentación y las calorías que te quedan hoy.</p>
@@ -1407,6 +1411,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id===
 $('sheet').onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===$('sheet')||b)$('sheet').hidden=true;if(!b)return;const q=b.dataset.q;
   if(q==='food'){location.hash='hoy';setTimeout(()=>{const t=$('f-txt').offsetParent?$('f-txt'):$('fs-in');t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})},60)}
   else if(q==='acct'){pfOpen()}
+  else if(q==='rx'){location.hash='comida';setTimeout(()=>{window.scrollTo({top:0,behavior:'smooth'})},60)}
   else if(q==='photo'){location.hash='comida';setTimeout(()=>$('ph-in').click(),60)}
   else if(q==='train'){location.hash='entreno';setTimeout(()=>startGuide(),60)}
   else if(q==='water'){const d=day(S.sel);d.agua=(d.agua||0)+1;saveDay(S.sel);renderHoy()}
