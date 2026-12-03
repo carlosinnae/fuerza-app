@@ -681,13 +681,26 @@ html[data-th=claro] .tgl input:checked{background:var(--og)}
 html[data-th=claro] .mth.on,html[data-th=claro] .gnums span.on,html[data-th=claro] .str.cur .pl{background:rgba(0,0,0,.09)}
 .tgl input{min-height:0!important;height:28px!important;align-self:center}
 html[data-nav=left] main{padding-left:72px;padding-right:12px;padding-bottom:40px}html[data-nav=left] header{padding-left:72px;padding-right:12px}
+html[data-nav=left] nav{transition:transform .32s cubic-bezier(.3,.8,.3,1)}
+html[data-nav=left] main,html[data-nav=left] header{transition:padding .32s ease}
+html[data-nav=left].nav-hid nav{transform:translate(calc(-100% - 20px),-50%)}
+html[data-nav=left].nav-hid main,html[data-nav=left].nav-hid header{padding-left:16px}
+#navh{display:none;position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:61;width:22px;height:76px;border:0;border-radius:0 14px 14px 0;background:rgba(var(--acr),.9);color:var(--acink);font:700 16px Inter,sans-serif;padding:0;cursor:pointer;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+html[data-nav=left].nav-hid #navh{display:block}
+nav .navx{display:none}
+html[data-nav=left] nav .navx{display:flex;min-height:30px!important;min-width:52px;padding:0!important;font-size:15px!important;color:var(--mute)!important}
+html[data-nav=top] nav{top:max(10px,env(safe-area-inset-top));bottom:auto}
+html[data-nav=top] nav .plus{margin-top:0;width:56px;height:56px;min-width:56px}
+html[data-nav=top] header{padding-top:96px}
+html[data-nav=top] main{padding-bottom:40px}
+.navp{grid-template-columns:repeat(3,1fr)}
 html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spw"><canvas id="sp-c" width="440" height="320"></canvas><b>FUERZA</b><small>cargando</small></div></div>
-<script>(function(){try{var p=(JSON.parse(localStorage.getItem('fuerza')||'{}')||{}).prefs||{};var D=document.documentElement;if(p.ac&&p.ac!=='naranja')D.dataset.ac=p.ac;D.dataset.th=p.th||'grafito';D.dataset.nav=p.nav||'left'}catch(e){}
+<script>(function(){try{var p=(JSON.parse(localStorage.getItem('fuerza')||'{}')||{}).prefs||{};var D=document.documentElement;if(p.ac&&p.ac!=='naranja')D.dataset.ac=p.ac;D.dataset.th=p.th||'grafito';D.dataset.nav=p.nav||'left';if(p.navHid)D.classList.add('nav-hid')}catch(e){}
 var sp=document.getElementById('splash'),c=document.getElementById('sp-c'),x=c.getContext('2d'),t0=performance.now(),N=46,run=true,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(t){var s=(t-t0)/1000,tilt=.3+Math.sin(s*1.7)*.24,roll=Math.sin(s*1.15)*.32,spin=s*2.4,P=[];x.clearRect(0,0,440,320);
 for(var i=0;i<N;i++){var a=i/N*6.2832+spin,X=Math.cos(a)*150,Z=Math.sin(a)*150,y1=-Z*Math.sin(tilt),z1=Z*Math.cos(tilt),x2=X*Math.cos(roll)-y1*Math.sin(roll),y2=X*Math.sin(roll)+y1*Math.cos(roll),k=420/(420+z1);P.push([220+x2*k,160+y2*k,z1,k,i/N])}
@@ -708,8 +721,10 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
     <button class="plus" id="plus" aria-label="Agregar"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <button data-v="comida"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 7c-1-3-4-3-4-3s1 2 3 3c-4-1-7 2-7 6 0 4 3 8 6 8 1 0 1.5-.5 2-.5s1 .5 2 .5c3 0 6-4 6-8 0-4-3-7-7-6z"/></svg><span>Comida</span></button>
     <button data-v="progreso"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg><span>Progreso</span></button>
+    <button class="navx" id="navx" type="button" aria-label="Ocultar menú">‹</button>
   </nav>
 </header>
+<button id="navh" type="button" aria-label="Mostrar menú">›</button>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="sheet" id="slp" hidden><div class="sheetc" role="dialog" aria-label="Sueño"><h3 style="margin:4px">¿Cuánto dormiste?</h3><label for="sl-h">Horas</label><input id="sl-h" type="number" step="0.5" min="0" max="16" inputmode="decimal" placeholder="7.5"><label for="sl-q">¿Cómo dormiste?</label><select id="sl-q"><option value="1">Muy mal</option><option value="2">Mal</option><option value="3" selected>Normal</option><option value="4">Bien</option><option value="5">Excelente</option></select><button id="sl-ok" class="btn red">Guardar</button><button data-slx="1" class="qx">Cancelar</button></div></div>
 <div class="sheet" id="petn" hidden><div class="sheetc" role="dialog" aria-label="Nombre de tu mascota"><h3 style="margin:4px">¿Cómo se llama tu compañero?</h3><input id="pet-name" maxlength="16" placeholder="Tito"><button id="petn-ok" class="btn red">Guardar</button><button data-pnx="1" class="qx">Cancelar</button></div></div>
@@ -2573,16 +2588,16 @@ function fastSum(){const el=$('fast-sum');if(!el)return;const f=syncFast(),g=f.g
 var ACS=[['naranja','#ff7a6e'],['lima','#c6f432'],['azul','#5b9bff'],['violeta','#b18cff'],['blanco','#f2f2f4']];
 var THS=[['negro','Negro','#060607'],['grafito','Grafito','linear-gradient(135deg,#2a2b31,#1b1c21)'],['claro','Claro','#ecebe8 url(fondo-claro.webp) center/cover']];
 var HSEC=[['wk','Semana'],['todo','Para hoy'],['wo','Entrenos de hoy'],['wa','Agua y peso'],['cd','Cardio y pasos'],['fa','Ayuno']];
-function applyPers(){const p=S.prefs||{};document.documentElement.dataset.th=p.th||'grafito';document.documentElement.dataset.nav=p.nav||'left';{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=p.th==='claro'?'#ecebe8':p.th==='negro'?'#060607':'#1b1c21'}document.documentElement.dataset.ac=p.ac&&p.ac!=='naranja'?p.ac:'';if(!document.documentElement.dataset.ac)delete document.documentElement.dataset.ac;const h=p.hsec||{};HSEC.forEach(([k])=>document.body.classList.toggle('h-'+k,!!h[k]))}
+function applyPers(){const p=S.prefs||{};document.documentElement.dataset.th=p.th||'grafito';document.documentElement.dataset.nav=p.nav||'left';document.documentElement.classList.toggle('nav-hid',!!p.navHid&&(p.nav||'left')==='left');{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=p.th==='claro'?'#ecebe8':p.th==='negro'?'#060607':'#1b1c21'}document.documentElement.dataset.ac=p.ac&&p.ac!=='naranja'?p.ac:'';if(!document.documentElement.dataset.ac)delete document.documentElement.dataset.ac;const h=p.hsec||{};HSEC.forEach(([k])=>document.body.classList.toggle('h-'+k,!!h[k]))}
 function renderPers(){const sw=$('pf-sw');if(!sw)return;const cur=S.prefs.ac||'naranja',h=S.prefs.hsec||{};
   sw.innerHTML=ACS.map(([k,c])=>`<button type="button" data-ac="${k}" aria-pressed="${k===cur}" aria-label="Color ${k}" style="background:${c}"></button>`).join('');
   $('pf-th').innerHTML=THS.map(([k,n,bg])=>`<button type="button" data-th="${k}" aria-pressed="${k===(S.prefs.th||'grafito')}"><i style="background:${bg}"></i>${n}</button>`).join('');
-  $('pf-nav').innerHTML=[['left','A la izquierda'],['bottom','Abajo']].map(([k,n])=>`<button type="button" data-nv="${k}" aria-pressed="${k===(S.prefs.nav||'left')}">${n}</button>`).join('');
+  $('pf-nav').innerHTML=[['left','Izquierda'],['top','Arriba'],['bottom','Abajo']].map(([k,n])=>`<button type="button" data-nv="${k}" aria-pressed="${k===(S.prefs.nav||'left')}">${n}</button>`).join('');
   $('pf-tg').innerHTML=HSEC.map(([k,n])=>`<label class="tgl"><span>${n}</span><input type="checkbox" data-hs="${k}" ${h[k]?'':'checked'}></label>`).join('');
   const nt=$('pf-ntf');if(nt){nt.checked=!!S.prefs.ntf;$('pf-ntst').textContent=!('Notification' in window)?'Este celular no permite notificaciones desde la web. En iPhone, primero agregá la app a la pantalla de inicio.':Notification.permission==='denied'?'Las notificaciones están bloqueadas. Activalas en los ajustes del navegador.':S.prefs.ntf?'Activa. Se actualiza cada vez que anotás algo. Deslizala para sacarla.':''}}
 $('pf-sw').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;S.prefs.ac=b.dataset.ac;savePrefs();applyPers();renderPers()};
 $('pf-th').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.prefs.th=b.dataset.th;savePrefs();applyPers();renderPers()};
-$('pf-nav').onclick=e=>{const b=e.target.closest('[data-nv]');if(!b)return;S.prefs.nav=b.dataset.nv;savePrefs();applyPers();renderPers()};
+$('pf-nav').onclick=e=>{const b=e.target.closest('[data-nv]');if(!b)return;S.prefs.nav=b.dataset.nv;S.prefs.navHid=0;savePrefs();applyPers();renderPers()};
 $('pf-tg').onchange=e=>{const k=e.target.dataset.hs;if(!k)return;S.prefs.hsec=S.prefs.hsec||{};if(e.target.checked)delete S.prefs.hsec[k];else S.prefs.hsec[k]=1;savePrefs();applyPers()};
 {const _rp=renderProf;renderProf=function(){_rp();renderPers()}}
 
@@ -2898,6 +2913,15 @@ function renderPV(){const el=$('pv');if(!el)return;const a=athlete(),w0=wkStats(
   const ok=$('pvw-ok');if(ok)ok.onclick=()=>{const v=+$('pvw-in').value;if(!(v>30&&v<300)){toast('Poné un peso válido.');return}S.prefs.wgoal=v;savePrefs();renderPV()};
   const x=$('pvw-x');if(x)x.onclick=()=>{delete S.prefs.wgoal;savePrefs();renderPV()}}
 {const _rpg2=renderProgreso;renderProgreso=function(){_rpg2();renderPV()}}
+
+/* v22b: barra izquierda deslizable */
+function navHide(h){if((S.prefs.nav||'left')!=='left')return;S.prefs.navHid=h?1:0;savePrefs();document.documentElement.classList.toggle('nav-hid',!!h)}
+$('navx').onclick=e=>{e.stopPropagation();navHide(1)};
+$('navh').onclick=()=>navHide(0);
+{let x0=null,y0=0,src=null;
+ document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;src=e.target.closest('nav')?'nav':t.clientX<28?'edge':null},{passive:true});
+ document.addEventListener('touchend',e=>{if(x0==null||!src)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);
+  if(dy<60){if(src==='nav'&&dx<-35)navHide(1);else if(src==='edge'&&dx>35)navHide(0)}x0=null},{passive:true})}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
