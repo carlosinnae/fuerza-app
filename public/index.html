@@ -589,7 +589,18 @@ body.h-todo #todo,body.h-wo #today-wo,body.h-wo .sech,body.h-wa #wac,body.h-cd #
 .mpk{display:grid;gap:5px;margin:0 0 10px;max-height:260px;overflow:auto}
 .mpk button{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:rgba(127,127,127,.07);color:var(--ink);border-radius:12px;padding:9px 12px;font:500 13px Inter,sans-serif;cursor:pointer}
 .mpk button small{color:var(--mute);flex:0 0 auto}.mpk button[aria-pressed=true]{border-color:var(--ac)}
-.mpf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.mpf .btn{min-height:42px;font-size:13px;padding:6px 8px}
+.mpf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mpv{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+.mpseg{display:flex;background:rgba(127,127,127,.12);border-radius:999px;padding:3px}.mpseg button{border:0;background:none;color:var(--mute);font:600 13px Inter,sans-serif;padding:7px 12px;white-space:nowrap;border-radius:999px;cursor:pointer}.mpseg button[aria-pressed=true]{background:var(--og);color:var(--acink)}
+.mpnav{display:flex;align-items:center;gap:4px}.mpnav b{font-size:13px;min-width:92px;text-align:center}.mpnav button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(127,127,127,.12);color:var(--ink);font:700 17px Inter,sans-serif;cursor:pointer}
+.mpd button{padding:7px 0 6px}.mpd button b{font-size:16px}
+.mpe{font-size:11px;line-height:1.15;display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:2px 0}.mpe i{font-style:normal}
+.mpm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 6px}.mpm i{font-style:normal;text-align:center;font-size:11px;color:var(--mute)}
+.mpm button{border:1px solid var(--line);background:rgba(127,127,127,.07);color:var(--ink);border-radius:11px;padding:4px 0 3px;display:grid;justify-items:center;gap:1px;cursor:pointer;font:600 12px Inter,sans-serif;min-height:50px}
+.mpm button[data-past]{opacity:.45}.mpm button.td{border-color:rgba(var(--acr),.6)}.mpm button[aria-pressed=true]{background:var(--og);color:var(--acink);border-color:transparent;opacity:1}
+.mpm .mpe{font-size:9.5px}
+.mpf{grid-template-columns:1fr 1fr}
+.mpf .btn{min-height:42px;font-size:13px;padding:6px 8px}
 html[data-th=claro] header{color:var(--ink)}
 html[data-th=claro] nav button{color:var(--ink)}
 html[data-th=claro] .btn.blue{color:var(--ink)}
@@ -892,8 +903,8 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
 <section id="v-comida" hidden>
   <div class="card rxtop" id="rx"><div class="hrow"><h2 style="margin:0">Recetas</h2><small class="status">50 recetas</small></div><p class="sub" style="margin:4px 0 0">Elegí la comida del día y tocá una receta.</p>
     <div class="chips" id="rx-tabs"></div><div id="rx-list"></div></div>
-    <div class="card" id="mp"><div class="mph"><div><h2>Plan de la semana</h2><small class="status" id="mp-sub"></small></div><button class="btn ghost" id="mp-new" type="button">Mezclar</button></div>
-    <div class="mpd" id="mp-days"></div><div id="mp-list"></div></div>
+    <div class="card" id="mp"><div class="mph"><div><h2>Calendario de comidas</h2><small class="status" id="mp-sub"></small></div><button class="btn ghost" id="mp-new" type="button">Mezclar</button></div>
+    <div class="mpv"><div class="mpseg" id="mp-seg"><button type="button" data-mpv="sem" aria-pressed="true">Semana</button><button type="button" data-mpv="mes" aria-pressed="false">Mes</button></div><div class="mpnav"><button type="button" data-mpn="-1" aria-label="Anterior">‹</button><b id="mp-rng"></b><button type="button" data-mpn="1" aria-label="Siguiente">›</button></div></div><div id="mp-days"></div><div id="mp-list"></div></div>
     <details class="card fold" style="margin-bottom:24px"><summary><span><h2>¿Qué comés?</h2><small class="status" id="diet-cur"></small></span></summary><p class="sub">Elegí tu tipo de alimentación. Cambia tus macros, lo que te recomienda la app y te avisa si algo que anotás no encaja.</p>
     <div class="dlist" id="diet-list"></div><div class="chips" id="diet-mac" style="margin-top:14px"></div></details>
   <div class="grid ai gone">
@@ -2564,18 +2575,33 @@ function tecStatic(n){const k=norm(n);for(const [re,p] of TEC_KEYS)if(re.test(k)
 
 /* ================= Plan de comidas de la semana ================= */
 const MPM=['desayuno','almuerzo','merienda','cena'],MPD=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
-var mpSel=(new Date().getDay()+6)%7,mpPick=null;
+var mpView='sem',mpPick=null,mpDate=new Date(),mpCur=new Date();mpDate.setHours(12,0,0,0);mpCur.setHours(12,0,0,0);
+function mpWd(dt){return (dt.getDay()+6)%7}
 function mpIdx(di,m,mi){const c=(S.prefs.mpc||{})[di+'|'+m];if(c!=null&&RX[m][c])return c;const seed=S.prefs.mpSeed||1;return (seed*7+di*(mi+2)+mi*3)%RX[m].length}
-function mealPlan(){const goal=target();return MPD.map((dn,di)=>{const ms=MPM.map((m,mi)=>{const i=mpIdx(di,m,mi);return {m,i,r:RX[m][i]}});const base=ms.reduce((a,x)=>a+x.r.k,0),f=Math.min(2,Math.max(.75,Math.round(goal/base*4)/4));return {dn,f,ms,k:Math.round(base*f)}})}
+function mpDay(dt){const k=kOf(dt),di=mpWd(dt),ov=(S.prefs.mpx||{})[k]||{},goal=target();const ms=MPM.map((m,mi)=>{const i=ov[m]!=null&&RX[m][ov[m]]?ov[m]:mpIdx(di,m,mi);return {m,i,r:RX[m][i],own:ov[m]!=null}});const base=ms.reduce((a,x)=>a+x.r.k,0),f=Math.min(2,Math.max(.75,Math.round(goal/base*4)/4));return {k,di,dn:MPD[di],f,ms,kc:Math.round(base*f)}}
+function mealPlan(){const t=new Date();t.setHours(12,0,0,0);const mon=new Date(t);mon.setDate(t.getDate()-mpWd(t));return MPD.map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const x=mpDay(d);return {dn:x.dn,f:x.f,ms:x.ms,k:x.kc}})}
+function mpSetDate(dt,m,i){S.prefs.mpx=S.prefs.mpx||{};const k=kOf(dt);(S.prefs.mpx[k]=S.prefs.mpx[k]||{})[m]=i;savePrefs()}
 function mpSet(di,m,i){S.prefs.mpc=S.prefs.mpc||{};S.prefs.mpc[di+'|'+m]=i;savePrefs()}
-function renderMP(){const el=$('mp-list');if(!el)return;const P=mealPlan(),td=(new Date().getDay()+6)%7,d=diet(),warn=['vegetariana','vegana','keto','singluten'].includes(d),goal=target();
+var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function mpEm(r){return [...(r.e||'🍽️')].filter(c=>c.trim()&&c!=='️')[0]}
+function renderMP(){const el=$('mp-list');if(!el)return;const d=diet(),warn=['vegetariana','vegana','keto','singluten'].includes(d),goal=target(),tk=kOf(new Date());
   $('mp-sub').textContent='Objetivo '+fmt(goal)+' kcal por día'+(warn?' · revisá que encaje con tu dieta '+DIETS[d].n.toLowerCase():'');
-  $('mp-days').innerHTML=P.map((x,di)=>`<button type="button" data-mpd="${di}" aria-pressed="${di===mpSel}"${di===td?' class="td"':''}><b>${x.dn.slice(0,3)}</b><small>${fmt(x.k)}</small></button>`).join('');
-  const x=P[mpSel];
-  el.innerHTML=`<p class="mpt"><b>${x.dn}${mpSel===td?' <span class="tag">Hoy</span>':''}</b><span>${fmt(x.k)} kcal${x.f!==1?'<br>porciones ×'+String(x.f).replace('.',','):''}</span></p>`+
-  x.ms.map(y=>`<div class="mpr">${rxImg(y.r)}<div class="mpn"><small>${RXN[y.m]}</small><b>${esc(y.r.n)}</b><small>${fmt(y.r.k*x.f)} kcal · P ${Math.round(y.r.p*x.f)} g</small></div><div class="mpb"><button type="button" data-mps="${y.m}" aria-label="Cambiar por otra">⟳</button><button type="button" data-mpe="${y.m}" aria-label="Elegir receta"${mpPick===y.m?' aria-pressed="true"':''}>☰</button><button type="button" data-mpa="${mpSel}|${y.m}" aria-label="Sumar a hoy">+</button></div></div>`+
-   (mpPick===y.m?`<div class="mpk">${RX[y.m].map((r,i)=>`<button type="button" data-mpk="${y.m}|${i}"${i===y.i?' aria-pressed="true"':''}><span>${esc(r.n)}</span><small>${fmt(r.k)} kcal</small></button>`).join('')}</div>`:'')).join('')+
-  `<div class="mpf"><button class="btn red" type="button" id="mp-all">Sumar todo a hoy</button><button class="btn ghost" type="button" id="mp-cp">Copiar a toda la semana</button></div>`}
+  $('mp-seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mpv===mpView));
+  const sk=kOf(mpDate);let h='';
+  if(mpView==='sem'){const mon=new Date(mpCur);mon.setDate(mpCur.getDate()-mpWd(mpCur));const ds=MPD.map((_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return x});
+    $('mp-rng').textContent=ds[0].getDate()+' '+MESES[ds[0].getMonth()].slice(0,3)+' – '+ds[6].getDate()+' '+MESES[ds[6].getMonth()].slice(0,3);
+    h='<div class="mpd">'+ds.map(x=>{const y=mpDay(x);return `<button type="button" data-mpk2="${y.k}" aria-pressed="${y.k===sk}"${y.k===tk?' class="td"':''}><small>${y.dn.slice(0,3)}</small><b>${x.getDate()}</b><span class="mpe">${y.ms.map(z=>'<i>'+mpEm(z.r)+'</i>').join('')}</span><small>${fmt(y.kc)}</small></button>`}).join('')+'</div>'}
+  else{const y0=mpCur.getFullYear(),m0=mpCur.getMonth(),first=new Date(y0,m0,1,12),n=new Date(y0,m0+1,0).getDate(),pre=mpWd(first);
+    $('mp-rng').textContent=MESES[m0][0].toUpperCase()+MESES[m0].slice(1)+' '+y0;
+    let c='<div class="mpm">'+['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('');for(let i=0;i<pre;i++)c+='<span></span>';
+    for(let dd=1;dd<=n;dd++){const x=new Date(y0,m0,dd,12),y=mpDay(x);c+=`<button type="button" data-mpk2="${y.k}" aria-pressed="${y.k===sk}"${y.k===tk?' class="td"':''}${y.k<tk?' data-past="1"':''}><b>${dd}</b><span class="mpe">${y.ms.map(z=>'<i>'+mpEm(z.r)+'</i>').join('')}</span></button>`}
+    h=c+'</div>'}
+  $('mp-days').innerHTML=h;
+  const x=mpDay(mpDate),own=x.ms.some(z=>z.own);
+  el.innerHTML=`<p class="mpt"><b>${x.dn} ${mpDate.getDate()} de ${MESES[mpDate.getMonth()]}${x.k===tk?' <span class="tag">Hoy</span>':''}</b><span>${fmt(x.kc)} kcal${x.f!==1?'<br>porciones ×'+String(x.f).replace('.',','):''}</span></p>`+
+  x.ms.map(y=>`<div class="mpr">${rxImg(y.r)}<div class="mpn"><small>${RXN[y.m]}${y.own?' · solo este día':''}</small><b>${esc(y.r.n)}</b><small>${fmt(y.r.k*x.f)} kcal · P ${Math.round(y.r.p*x.f)} g</small></div><div class="mpb"><button type="button" data-mps="${y.m}" aria-label="Cambiar por otra">⟳</button><button type="button" data-mpe="${y.m}" aria-label="Elegir receta"${mpPick===y.m?' aria-pressed="true"':''}>☰</button><button type="button" data-mpa="${y.m}" aria-label="Sumar a hoy">+</button></div></div>`+
+   (mpPick===y.m?`<div class="mpk">${RX[y.m].map((r,i)=>`<button type="button" data-mpk="${y.m}|${i}"${i===y.i?' aria-pressed="true"':''}><span>${mpEm(r)} ${esc(r.n)}</span><small>${fmt(r.k)} kcal</small></button>`).join('')}</div>`:'')).join('')+
+  `<div class="mpf"><button class="btn red" type="button" id="mp-all">Sumar todo a hoy</button><button class="btn ghost" type="button" id="mp-rep">Repetir todos los ${x.dn.toLowerCase()}</button>${own?'<button class="btn ghost" type="button" id="mp-rst">Volver al plan</button>':''}<button class="btn ghost" type="button" id="mp-cp">Copiar a toda la semana</button></div>`}
 
 /* ================= Cardio y pasos ================= */
 const CARD=[['Caminar',3.5],['Caminar rápido',5],['Trotar',7],['Correr',9.8],['Bici',7.5],['Bici fija',6.8],['Elíptico',5],['Natación',7],['Fútbol',7],['Básquet',6.5],['Pádel o tenis',7],['Saltar la soga',11],['Baile',5],['Funcional / HIIT',8]];
@@ -2590,15 +2616,20 @@ $('fs-in').oninput=renderFS;$('fs-res').onclick=e=>{const b=e.target.closest('[d
 $('bc-go').onclick=bcOpen;$('bc-x').onclick=bcClose;$('bc-find').onclick=()=>{bcStop();bcLookup($('bc-num').value)};$('bc-num').onkeydown=e=>{if(e.key==='Enter')$('bc-find').click()};$('bcm').onclick=e=>{if(e.target===$('bcm'))bcClose()};
 $('cd-t').innerHTML=CARD.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');$('cd-add').onclick=cdAdd;
 $('cd-list').onclick=e=>{const b=e.target.closest('[data-cdx]');if(!b)return;const d=day(S.sel);d.cardio.splice(+b.dataset.cdx,1);saveDay(S.sel);renderAll()};
-$('mp-new').onclick=()=>{S.prefs.mpSeed=(S.prefs.mpSeed||1)+1;S.prefs.mpc={};savePrefs();renderMP();toast('Plan nuevo armado ✓')};
-$('mp-days').onclick=e=>{const b=e.target.closest('[data-mpd]');if(!b)return;mpSel=+b.dataset.mpd;mpPick=null;renderMP()};
-$('mp-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const P=mealPlan(),x=P[mpSel],add=(y,f)=>({n:y.r.n+(f!==1?' (×'+String(f).replace('.',',')+')':''),kcal:Math.round(y.r.k*f),p:Math.round(y.r.p*f),c:Math.round(y.r.c*f),g:Math.round(y.r.g*f)});
-  if(b.dataset.mps){const m=b.dataset.mps,y=x.ms.find(z=>z.m===m);mpSet(mpSel,m,(y.i+1)%RX[m].length);renderMP()}
+$('mp-new').onclick=()=>{S.prefs.mpSeed=(S.prefs.mpSeed||1)+1;S.prefs.mpc={};S.prefs.mpx={};savePrefs();renderMP();toast('Plan nuevo armado ✓')};
+$('mp-seg').onclick=e=>{const b=e.target.closest('[data-mpv]');if(!b)return;mpView=b.dataset.mpv;mpCur=new Date(mpDate);renderMP()};
+$('mp').querySelector('.mpnav').onclick=e=>{const b=e.target.closest('[data-mpn]');if(!b)return;const n=+b.dataset.mpn;if(mpView==='sem')mpCur.setDate(mpCur.getDate()+7*n);else{mpCur.setDate(1);mpCur.setMonth(mpCur.getMonth()+n)}renderMP()};
+$('mp-days').onclick=e=>{const b=e.target.closest('[data-mpk2]');if(!b)return;const [y,m,d]=b.dataset.mpk2.split('-').map(Number);mpDate=new Date(y,m-1,d,12);mpPick=null;renderMP();setTimeout(()=>$('mp-list').scrollIntoView({behavior:'smooth',block:'nearest'}),50)};
+$('mp-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=mpDay(mpDate),add=(y,f)=>({n:y.r.n+(f!==1?' (×'+String(f).replace('.',',')+')':''),kcal:Math.round(y.r.k*f),p:Math.round(y.r.p*f),c:Math.round(y.r.c*f),g:Math.round(y.r.g*f)});
+  if(b.dataset.mps){const m=b.dataset.mps,y=x.ms.find(z=>z.m===m);mpSetDate(mpDate,m,(y.i+1)%RX[m].length);renderMP()}
   else if(b.dataset.mpe){mpPick=mpPick===b.dataset.mpe?null:b.dataset.mpe;renderMP()}
-  else if(b.dataset.mpk){const [m,i]=b.dataset.mpk.split('|');mpSet(mpSel,m,+i);mpPick=null;renderMP()}
-  else if(b.dataset.mpa){const m=b.dataset.mpa.split('|')[1],y=x.ms.find(z=>z.m===m);addFoods([add(y,x.f)]);toast(y.r.n+' sumada a hoy ✓')}
-  else if(b.id==='mp-all'){addFoods(x.ms.map(y=>add(y,x.f)));toast('Comidas del '+x.dn.toLowerCase()+' sumadas a hoy ✓')}
-  else if(b.id==='mp-cp'){MPD.forEach((_,di)=>x.ms.forEach(y=>mpSet(di,y.m,y.i)));renderMP();toast('Toda la semana igual al '+x.dn.toLowerCase()+' ✓')}};
+  else if(b.dataset.mpk){const [m,i]=b.dataset.mpk.split('|');mpSetDate(mpDate,m,+i);mpPick=null;renderMP()}
+  else if(b.dataset.mpa){const y=x.ms.find(z=>z.m===b.dataset.mpa);addFoods([add(y,x.f)]);toast(y.r.n+' sumada a hoy ✓')}
+  else if(b.id==='mp-all'){addFoods(x.ms.map(y=>add(y,x.f)));toast('Comidas sumadas a hoy ✓')}
+  else if(b.id==='mp-rep'){x.ms.forEach(y=>mpSet(x.di,y.m,y.i));mpClr(z=>mpWd(z)===x.di);renderMP();toast('Listo: todos los '+x.dn.toLowerCase()+' comés esto ✓')}
+  else if(b.id==='mp-rst'){mpClr(z=>kOf(z)===x.k);renderMP()}
+  else if(b.id==='mp-cp'){MPD.forEach((_,di)=>x.ms.forEach(y=>mpSet(di,y.m,y.i)));S.prefs.mpx={};savePrefs();renderMP();toast('Toda la semana igual al '+x.dn.toLowerCase()+' ✓')}};
+function mpClr(fn){const o=S.prefs.mpx||{};for(const k in o){const [y,m,d]=k.split('-').map(Number);if(fn(new Date(y,m-1,d,12)))delete o[k]}S.prefs.mpx=o;savePrefs()}
 CORE.mount();coreLabel();
 if(sbS&&!window.claude?.use){if(localStorage.getItem('fuerza-ai')==='1')setWebAI(true);sbPull().catch(()=>{});checkWebAI();sbFlush()}
 
