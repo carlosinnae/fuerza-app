@@ -332,6 +332,68 @@ ul.ing{margin:6px 0 0;padding-left:18px}
 .bodies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bodym{width:100%;height:auto}
 .leg span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}.leg i{width:12px;height:12px;border-radius:50%;display:inline-block}
 @media(prefers-reduced-motion:no-preference){#arc{transition:stroke-dasharray .6s ease}}
+
+/* v19: interfaz ordenada */
+.sech{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}
+.sech h3{font-size:22px;margin:0}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.hrow h3{margin:0}
+.hrow input[type=date]{flex:0 1 150px;width:auto;min-height:40px;padding:6px 10px;font-size:14px}
+.hgrid{margin-top:16px}
+.hgrid>.card{margin-top:0}
+.actx{text-align:center;margin:8px 0 0;font-size:12px}
+.stats{grid-template-columns:1fr 1fr}
+.stat{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;position:relative;min-width:0}
+.stat .si{flex:0 0 auto;width:38px;height:38px}
+.stat .si svg{width:20px;height:20px}
+.stat .chev{position:absolute;top:10px;right:14px;font-size:20px}
+.stat .sv{min-width:0;width:100%}
+.stat .sv b{font-size:26px}
+.stat .sv small{font-size:12px}
+.stat.wide{grid-column:1/-1;flex-direction:row;align-items:center}
+.stat.wide .chev{position:static}
+#foodc #macros{margin:12px 0 4px}
+#foods li .n{min-width:0;flex:1}
+.addf{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+#wac .glasses{display:grid;grid-template-columns:repeat(auto-fill,22px);gap:8px;margin:12px 0 4px}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin-top:8px}
+.wrow .status{margin:0}
+.fold>summary h3{margin:0 0 2px}
+details.fold.card{margin-top:16px}
+.vt{margin:0 0 12px}
+.seg{display:flex;gap:4px;background:#1b1b21;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mute);font:600 14px Inter,system-ui,sans-serif;padding:10px 2px;border-radius:10px;cursor:pointer;min-height:42px}
+.seg button[aria-selected=true]{background:var(--og);color:#fff}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;margin:24px 0 0}
+.mhead h3{font-size:22px;margin:0}
+.mhead .btn,.ib{min-width:44px;min-height:40px;padding:6px 10px;justify-content:center}
+#sum30 .hrow{margin-bottom:4px}
+.acctb{padding:14px 16px}
+.acctb b{font-size:15px}
+.profc{background:#1b1b21;border-radius:26px 26px 0 0;padding:18px 16px max(20px,env(safe-area-inset-bottom));width:min(560px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto;overscroll-behavior:contain}
+.phead{display:flex;align-items:center;gap:14px}
+.phead>div{flex:1;min-width:0}
+.phead h3{margin:0;font-size:22px}
+.phead small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar.big{width:64px;height:64px;flex:0 0 64px}
+.pfx{width:44px;height:44px;flex:0 0 44px;border:0;border-radius:50%;background:#24242b;color:var(--ink);font-size:18px;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:#24242b;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}
+.pbtn small{color:var(--mute);font-size:12px}
+.pbtn b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.profc .card{margin-top:0;background:#222228;box-shadow:none}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat:not(.wide) .chev{display:none}
+.stat:not(.wide){padding:12px}
+.stat:not(.wide) .sv b{font-size:24px}
+#wac .glasses{display:flex;flex-wrap:nowrap;gap:5px}
+#wac .glass{flex:1 1 0;min-width:0;max-width:26px}
+#foods li{gap:6px}
+#foods .x{min-width:34px}
+#foods .k{font-size:15px}
+.sech>*,.hrow>*,.mhead>*,.wrow>*{flex:0 0 auto}
+.hrow>h3,.mhead>h3,.wrow>.status{flex:1 1 auto}
+#ph-gal>p,#ph-gal>.empty{grid-column:1/-1}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -361,7 +423,6 @@ ul.ing{margin:6px 0 0;padding-left:18px}
   <button data-q="train"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4M5 7v10M19 7v10M22 10v4M5 12h14"/></svg></span>Entrenar hoy</button>
   <button data-q="water"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span>Sumar un vaso de agua</button>
   <button data-q="coach" class="ai"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>Hablar con el Coach IA</button>
-  <button data-q="demo"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Simular un mes de uso</button>
   <button data-q="close" class="qx">Cerrar</button></div></div>
 <div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-label="Configuración inicial"><div class="onbin">
   <div class="onbtop"><button class="btn ghost" id="onb-back" aria-label="Atrás">‹</button><div class="dots" id="onb-dots"></div><button class="btn ghost" id="onb-skip">Saltar</button></div>
@@ -369,6 +430,14 @@ ul.ing{margin:6px 0 0;padding-left:18px}
   <button class="btn red xl" id="onb-next">Empezar</button><button class="btn ghost" id="onb-demo" style="width:100%;margin-top:10px">Primero quiero ver un mes de ejemplo</button>
 </div></div>
 <div class="sheet" id="shr" hidden><div class="sheetc" role="dialog" aria-label="Compartir progreso"><h3 style="margin:4px">Tu progreso</h3><img id="shr-img" alt="Imagen con tu progreso del mes" style="width:100%;border-radius:16px"><p class="status" style="margin:0">Mantené apretada la imagen para guardarla o mandarla.</p><button class="btn red" id="shr-go" style="justify-content:center">Compartir</button><button data-shx="1" class="qx">Cerrar</button></div></div>
+<div class="sheet" id="prof" hidden><div class="profc" role="dialog" aria-label="Tu perfil">
+  <div class="phead"><button class="avatar big" id="pf-av" type="button" aria-label="Cambiar foto de perfil"></button><div><h3 id="pf-name">Tu perfil</h3><small class="status" id="pf-sub"></small></div><button class="qx pfx" data-pfx="1" aria-label="Cerrar">✕</button></div>
+  <div class="pgrid"><button class="pbtn" id="pf-lvl" type="button"><small>Nivel</small><b id="pf-lvlv"></b></button><button class="pbtn" id="pf-cal" type="button"><small>Objetivo diario</small><b id="pf-kc"></b></button><button class="pbtn" id="pf-diet" type="button"><small>Alimentación</small><b id="pf-dt"></b></button><button class="pbtn" id="pf-photo" type="button"><small>Foto</small><b>Cambiar</b></button></div>
+  <div class="card noai-only" id="acct" hidden></div>
+  <div class="card noai-only" id="pu" hidden><h3>Avisos al celular</h3><p class="sub">Te llegan aunque la app esté cerrada. Elegí cuáles querés.</p><div id="pu-body"></div><p class="status" id="pu-st"></p></div>
+  <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
+    <div class="chips"><button class="btn red" id="bk-dl">Descargar copia</button><label class="btn ghost" for="bk-in" style="cursor:pointer">Restaurar copia</label><input id="bk-in" type="file" accept=".json,application/json" hidden></div><p class="status" id="bk-st"></p></div>
+</div></div>
 <main>
 <!-- HOY -->
 <section id="v-hoy">
@@ -379,7 +448,7 @@ ul.ing{margin:6px 0 0;padding-left:18px}
   <p class="nextb" id="nextb" hidden></p>
   <div class="card todoc" id="todo" hidden></div>
   <div class="act">
-    <div class="card actc"><div class="row" style="align-items:center;justify-content:space-between"><h3>Actividad del día</h3><span class="pill">Hoy</span></div>
+    <div class="card actc">
       <div class="plate"><svg viewBox="0 0 200 200" aria-label="Calorías y agua del día">
         <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f6d"/><stop offset="1" stop-color="#ff9a5a"/></linearGradient><linearGradient id="g2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a7f"/><stop offset="1" stop-color="#ffb36b"/></linearGradient></defs>
         <circle cx="100" cy="100" r="84" fill="none" stroke="#26262d" stroke-width="15"/>
@@ -390,34 +459,25 @@ ul.ing{margin:6px 0 0;padding-left:18px}
         <text id="pl-num" x="100" y="109" text-anchor="middle" fill="#fff" font-family="Inter" font-weight="800" font-size="30">0</text>
         <text id="pl-sub" x="100" y="127" text-anchor="middle" fill="#a3a3ad" font-family="Inter" font-size="10">de 0</text>
       </svg></div>
-      <p style="text-align:center;margin:0"><span class="scl" id="sc-lab">Arrancando</span></p><p class="status" style="text-align:center;margin:8px 0 0">Suma comida (350), entreno (350), agua (150) y sueño (150). Anillo de afuera: calorías. Adentro: agua.</p>
+      <p style="text-align:center;margin:0"><span class="scl" id="sc-lab">Arrancando</span></p><p class="status actx">Puntaje del día: comida, entreno, agua y sueño. Afuera: calorías. Adentro: agua.</p>
     </div>
     <div class="stats">
-      <a class="stat" href="#comida"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 2 0-2 0-3 0-5z"/></svg></span><span class="sv"><small>Calorías</small><b id="k-eat">0</b><small>/ <span id="k-goal">0</span> kcal · <span id="k-left"></span></small></span><span class="chev">›</span></a>
-      <button class="stat" id="st-water" type="button"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sv"><small>Agua</small><b id="k-wa">0</b><small>/ <span id="k-wag">0</span> vasos · tocá para sumar</small></span><span class="chev">+</span></button>
-      <button class="stat" id="st-sleep" type="button"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 1 1-10-10 6.5 6.5 0 0 0 10 10z"/></svg></span><span class="sv"><small>Sueño</small><b id="k-sl">–</b><small id="k-slq">tocá para cargar cuánto dormiste</small></span><span class="chev">+</span></button>
-      <a class="stat" href="#entreno"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="sv"><small>Minutos activos</small><b id="k-min">0</b><small>/ 60 min</small></span><span class="chev">›</span></a>
-      <a class="stat" href="#entreno"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="sv"><small>Quemadas entrenando</small><b id="k-wo">0</b><small>kcal</small></span><span class="chev">›</span></a>
+      <a class="stat wide" href="#comida"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 1 1 2 2 3 2 0-2 0-3 0-5z"/></svg></span><span class="sv"><small>Calorías</small><b id="k-eat">0</b><small>/ <span id="k-goal">0</span> kcal · <span id="k-left"></span></small></span><span class="chev">›</span></a>
+      <button class="stat" id="st-water" type="button"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><span class="sv"><small>Agua</small><b id="k-wa">0</b><small>/ <span id="k-wag">0</span> vasos</small></span><span class="chev">+</span></button>
+      <button class="stat" id="st-sleep" type="button"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14a8 8 0 1 1-10-10 6.5 6.5 0 0 0 10 10z"/></svg></span><span class="sv"><small>Sueño</small><b id="k-sl">–</b><small id="k-slq">tocá para cargar</small></span><span class="chev">+</span></button>
+      <a class="stat" href="#entreno"><span class="si"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span class="sv"><small>Activo</small><b id="k-min">0</b><small>/ 60 min</small><small><span id="k-wo">0</span> kcal</small></span><span class="chev">›</span></a>
     </div>
   </div>
-  <div class="row" style="align-items:center;justify-content:space-between;margin:26px 0 10px"><h3 style="font-size:22px">Ayuno intermitente</h3></div>
-  <div class="card" id="fast"></div>
-  <div class="row" style="align-items:center;justify-content:space-between;margin:26px 0 10px"><h3 style="font-size:22px">Entrenos de hoy</h3><a href="#entreno" class="seeall">Ver todo</a></div>
+  <div class="row sech"><h3>Entrenos de hoy</h3><a href="#entreno" class="seeall">Ver todo</a></div>
   <div id="today-wo"></div>
-  <div class="grid" style="margin-top:24px">
-    <div class="card">
-      <h3>Macros y agua</h3>
-      <div id="macros" style="margin-top:14px"></div>
-      <div class="ws">
-        <h3>Agua</h3>
-        <div class="row" style="align-items:center"><div class="glasses" id="wa-g"></div><div class="chips" style="flex:0 0 auto"><button class="btn ghost" id="wa-m" aria-label="Sacar un vaso">−</button><button class="btn blue" id="wa-p">+ Vaso</button></div></div>
-        <p class="status" id="wa-n"></p>
-      </div>
-    </div>
-    <div>
-      <div class="card">
-        <h3>Anotar comida</h3>
-        <p class="sub"><span class="ai">Escribí qué comiste y la IA estima las calorías, o cargalas a mano.</span><span class="noai-only noweb">Buscá la comida, escaneá el código del paquete o cargala a mano.</span></p>
+  <div class="grid hgrid">
+    <div class="card" id="foodc">
+      <div class="row hrow"><h3>Comidas</h3><input id="day" type="date" aria-label="Día"></div>
+      <div id="macros"></div>
+      <ul class="list" id="foods"></ul>
+      <div class="addf">
+        <h4 class="cat">Agregar comida</h4>
+        <p class="sub"><span class="ai">Escribí qué comiste y la IA estima las calorías, o cargalas a mano.</span><span class="noai-only noweb">Buscala, escaneá el código del paquete o cargala a mano.</span></p>
         <div class="fs"><label for="fs-in">Buscar comida</label><div class="row"><input id="fs-in" type="search" placeholder="Ej: milanesa, empanada, banana" autocomplete="off"><button type="button" class="btn ghost" id="bc-go" style="flex:0 0 auto">📷 Código</button></div><div id="fs-res"></div></div>
         <label for="f-txt" class="ai">¿Qué comiste?</label>
         <div class="row ai"><input id="f-txt" placeholder="Ej: 2 empanadas de carne y una manzana"><button type="button" class="mic" id="f-mic" aria-label="Decir qué comiste" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="btn red" id="f-ai" style="flex:0 0 auto">Estimar con IA</button></div><p class="status" id="f-mic-tip" style="margin:6px 0 0" hidden>Tocá el micrófono y decí, por ejemplo: "comí dos empanadas y una coca".</p>
@@ -429,20 +489,22 @@ ul.ing{margin:6px 0 0;padding-left:18px}
         </div>
         <div id="fav"></div>
       </div>
-      <div class="card">
-        <div class="row" style="align-items:center"><h3>Comidas de hoy</h3><input id="day" type="date" style="flex:0 1 170px" aria-label="Día"></div>
-        <ul class="list" id="foods"></ul>
-        <div class="row" style="margin-top:12px"><div><label for="w-in">Peso del día (kg)</label><input id="w-in" type="number" step="0.1" inputmode="decimal"></div><button class="btn ghost" id="w-save" style="flex:0 0 auto">Guardar peso</button></div>
-      </div>
+    </div>
+    <div class="card" id="wac">
+      <h3>Agua</h3>
+      <div class="glasses" id="wa-g"></div>
+      <div class="row wrow"><p class="status" id="wa-n"></p><div class="chips" style="flex:0 0 auto"><button class="btn ghost" id="wa-m" aria-label="Sacar un vaso">−</button><button class="btn blue" id="wa-p">+ Vaso</button></div></div>
+      <div class="ws"><h3>Peso de hoy</h3><div class="row"><input id="w-in" type="number" step="0.1" inputmode="decimal" placeholder="kg" aria-label="Peso del día en kg"><button class="btn ghost" id="w-save" style="flex:0 0 auto">Guardar peso</button></div></div>
     </div>
   </div>
-
-  <div class="card" id="cardio" style="margin-top:24px"><h3>Cardio y pasos</h3><p class="sub">Sumá caminatas, bici, fútbol o lo que hagas. Calculamos las calorías con tu peso.</p>
+  <details class="card fold" id="cardio"><summary><span><h3>Cardio y pasos</h3><small class="status" id="cd-sum">Caminatas, bici, fútbol y pasos</small></span></summary>
     <div class="cdrow"><div><label for="cd-t">Actividad</label><select id="cd-t"></select></div><div><label for="cd-min">Minutos</label><input id="cd-min" type="number" inputmode="numeric" min="1" max="600" placeholder="30"></div><div><label for="cd-i">Intensidad</label><select id="cd-i"><option value="0">Suave</option><option value="1" selected>Media</option><option value="2">Fuerte</option></select></div><button class="btn red" id="cd-add">Sumar</button></div>
     <p class="status" id="cd-st"></p><ul class="list" id="cd-list"></ul>
     <h3 style="margin-top:16px">Pasos</h3>
         <div class="row"><input id="st-in" type="number" inputmode="numeric" placeholder="Pasos de hoy" aria-label="Pasos de hoy"><button class="btn ghost" id="st-save" style="flex:0 0 auto">Guardar pasos</button></div>
-        <div class="bar" style="margin-top:10px"><i id="st-bar" style="background:var(--grn)"></i></div><p class="status" id="st-n"></p>    <p class="status" id="cd-tot" style="margin-top:10px"></p></div>
+        <div class="bar" style="margin-top:10px"><i id="st-bar" style="background:var(--grn)"></i></div><p class="status" id="st-n"></p>    <p class="status" id="cd-tot" style="margin-top:10px"></p>
+  </details>
+  <details class="card fold" id="fastf"><summary><span><h3>Ayuno intermitente</h3><small class="status" id="fast-sum"></small></span></summary><div id="fast"></div></details>
 </section>
 
 
@@ -451,8 +513,8 @@ ul.ing{margin:6px 0 0;padding-left:18px}
   <div class="row" style="align-items:center;margin-bottom:4px"><h2 id="pl-name">Mi semana</h2><div class="chips" style="flex:0 0 auto"><button class="btn red" id="g-start">▶ Entrenar hoy</button><button class="btn ghost" data-go="coach">Crear plan con el Coach IA</button></div></div>
   <p class="sub" id="wk-sub"></p>
   <div class="card guide" id="guide" hidden></div>
-  <div class="card" style="margin-bottom:16px"><h3>Recuperación muscular</h3><div class="recm" id="rec"></div></div>
   <div class="week" id="week"></div>
+  <details class="card fold" id="recf"><summary><span><h3>Recuperación muscular</h3><small class="status" id="rec-sum">Qué músculos están listos para entrenar</small></span></summary><div class="recm" id="rec"></div></details>
   <div class="grid" style="margin-top:28px" id="log-area" hidden>
     <div>
       <div class="card big-ui">
@@ -549,10 +611,13 @@ ul.ing{margin:6px 0 0;padding-left:18px}
 
 <!-- PROGRESO -->
 <section id="v-progreso" hidden>
+  <h2 class="vt">Progreso</h2>
+  <div class="seg" id="pt-seg" role="tablist"><button data-pt="res" aria-selected="true">Resumen</button><button data-pt="fza">Fuerza</button><button data-pt="cpo">Cuerpo</button><button data-pt="log">Logros</button></div>
+  <div class="ptab" data-ptab2="res">
   <div class="card" id="sum30"></div>
-  <div class="row" style="align-items:center;margin-bottom:14px">
-    <h2 id="m-title">Progreso</h2>
-    <div class="chips" style="flex:0 0 auto"><button class="btn ghost" id="m-prev" aria-label="Mes anterior">‹ Anterior</button><button class="btn ghost" id="m-next" aria-label="Mes siguiente">Siguiente ›</button></div>
+  <div class="row mhead">
+    <h3 id="m-title">Progreso</h3>
+    <div class="chips" style="flex:0 0 auto"><button class="btn ghost" id="m-prev" aria-label="Mes anterior">‹</button><button class="btn ghost" id="m-next" aria-label="Mes siguiente">›</button></div>
   </div>
   <div class="card">
     <div class="kpis" id="m-kpis" style="margin:0 0 12px"></div>
@@ -560,13 +625,19 @@ ul.ing{margin:6px 0 0;padding-left:18px}
     <p class="status">Barras: calorías comidas por día. Línea: tu objetivo diario. Rojo = te pasaste.</p>
   </div>
   <div class="card"><h3>Peso del mes</h3><div id="m-w"></div></div>
+  </div>
+  <div class="ptab" data-ptab2="log" hidden>
   <div class="card"><h3>Rachas y logros</h3>
     <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kpi" style="border-color:var(--red)"><b id="ac-cur">0</b><small>días de racha actual</small></div><div class="kpi" style="border-color:var(--yel)"><b id="ac-best">0</b><small>mejor racha</small></div></div>
     <h4 class="cat">Últimos récords personales</h4><ul class="list" id="ac-pr"></ul>
     <h4 class="cat">Logros</h4><div class="badges" id="ac-b"></div></div>
+  </div>
+  <div class="ptab" data-ptab2="fza" hidden>
   <div class="card"><div class="row" style="align-items:center"><h3>Fuerza por ejercicio</h3><select id="st-ex" aria-label="Ejercicio" style="flex:0 1 260px"></select></div>
     <p class="best" id="st-sum"></p><div class="fig" style="min-height:240px"><svg id="st-chart" role="img" aria-label="1RM estimado por día"></svg></div>
     <p class="status">1RM estimado: el peso máximo que podrías levantar una vez, calculado con tu mejor serie de cada día.</p></div>
+  </div>
+  <div class="ptab" data-ptab2="cpo" hidden>
   <div class="card"><h3>Medidas del cuerpo</h3>
     <div class="row"><div><label for="md-d">Fecha</label><input id="md-d" type="date"></div>
       <div><label for="md-cintura">Cintura (cm)</label><input id="md-cintura" type="number" step="0.5" inputmode="decimal"></div>
@@ -579,10 +650,7 @@ ul.ing{margin:6px 0 0;padding-left:18px}
   <div class="card"><h3>Fotos de progreso</h3><p class="sub">Son privadas: solo las ves vos.</p>
     <div class="row"><div><label for="bp-d">Fecha</label><input id="bp-d" type="date"></div><label class="btn red" for="bp-in" style="flex:0 0 auto;display:inline-flex;align-items:center;margin:0">Subir foto</label><input id="bp-in" type="file" accept="image/*" hidden></div>
     <p class="status" id="bp-st"></p><div id="ph-cmp"></div><div class="gal" id="ph-gal"></div></div>
-  <div class="card noai-only" id="acct" hidden></div>
-  <div class="card noai-only" id="pu" hidden><h3>Avisos al celular</h3><p class="sub">Te llegan aunque la app esté cerrada. Elegí cuáles querés.</p><div id="pu-body"></div><p class="status" id="pu-st"></p></div>
-  <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
-    <div class="chips"><button class="btn red" id="bk-dl">Descargar copia</button><label class="btn ghost" for="bk-in" style="cursor:pointer">Restaurar copia</label><input id="bk-in" type="file" accept=".json,application/json" hidden></div><p class="status" id="bk-st"></p></div>
+  </div>
 </section>
 
 
@@ -694,7 +762,7 @@ function renderHoy(){
   $('arc').setAttribute('stroke-dasharray',(frac*C)+' '+C);$('arc').setAttribute('stroke',left<0?'#ffc062':'url(#g1)');$('arc').style.opacity=eat?1:0;
   {const sc=dayScore(S.sel);$('pl-num').textContent=fmt(sc);$('pl-lab').textContent='Puntaje del día';$('pl-sub').textContent='de 1.000';$('sc-lab').textContent=scoreLab(sc);$('k-left').textContent=left<0?fmt(-left)+' kcal de más':fmt(left)+' kcal restantes'}
   $('lvl-ask').innerHTML=S.prefs.nivel?'':`<div class="card lvlask"><h3>¿Cuál es tu nivel?</h3><p class="sub">Así adaptamos tu plan, las series, los descansos y los consejos del coach.</p><div class="chips">${Object.entries(NIV).map(([k,v])=>`<button class="btn ${k==='intermedio'?'red':'ghost'}" data-lv2="${k}">${v.n}</button>`).join('')}</div></div>`;
-  {const sl=d.sueno;$('k-sl').textContent=sl?String(sl.h).replace('.',',')+' h':'–';$('k-slq').textContent=sl?['','Muy mal','Mal','Normal','Bien','Excelente'][sl.q||3]+' · tocá para cambiar':'tocá para cargar cuánto dormiste';const ni=[nextInfo(),S.sel===TODAY?sleepTip():''].filter(Boolean).join(' ');$('nextb').textContent=ni;$('nextb').hidden=!ni}
+  {const sl=d.sueno;$('k-sl').textContent=sl?String(sl.h).replace('.',',')+' h':'–';$('k-slq').textContent=sl?['','Muy mal','Mal','Normal','Bien','Excelente'][sl.q||3]+'':'tocá para cargar';const ni=[nextInfo(),S.sel===TODAY?sleepTip():''].filter(Boolean).join(' ');$('nextb').textContent=ni;$('nextb').hidden=!ni}
   $('k-eat').textContent=fmt(eat);$('k-goal').textContent=fmt(goal);$('k-wo').textContent=fmt(d.sets.reduce((a,s)=>a+(+s.sets||1)*setKcal(s.ex,90),0)+cardioKcal(d));
   {const wg=waterGoal(),wa=d.agua||0,C2=2*Math.PI*64;$('arc2').setAttribute('stroke-dasharray',(Math.min(1,wa/wg)*C2)+' '+C2);$('arc2').style.opacity=wa?1:0;$('k-wa').textContent=wa;$('k-wag').textContent=wg;
    $('k-min').textContent=Math.round(d.sets.reduce((a,s)=>a+(+s.sets||1),0)*2.25);
@@ -1100,7 +1168,7 @@ function drawChart(){
 }
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
 function renderProgreso(){
-  $('m-title').textContent='Progreso de '+MES[mon.getMonth()]+' '+mon.getFullYear();
+  $('m-title').textContent=MES[mon.getMonth()][0].toUpperCase()+MES[mon.getMonth()].slice(1)+' '+mon.getFullYear();
   const rows=monthData(),log=rows.filter(r=>r.kcal),goal=target(),avg=log.length?log.reduce((a,r)=>a+r.kcal,0)/log.length:0,ok=log.filter(r=>Math.abs(r.kcal-goal)<=goal*.1).length,tr=rows.filter(r=>r.sets).length;
   $('m-kpis').innerHTML=[['Promedio diario',fmt(avg)+' kcal','var(--blue)'],['Días en objetivo (±10%)',ok+' de '+log.length,'var(--grn)'],['Días entrenados',tr,'var(--yel)']].map(([a,b,c])=>`<div class="kpi" style="border-color:${c}"><b>${b}</b><small>${a}</small></div>`).join('');
   const ws=rows.filter(r=>r.w);
@@ -1673,8 +1741,7 @@ function sumText(r){
 function renderSum(){
   const r=summary30(),t=sumText(r),el=$('sum30');if(!el)return;
   const k=(a,b,c)=>`<div class="kpi" style="border-color:${c}"><b>${a}</b><small>${b}</small></div>`;
-  el.innerHTML=`${DEMO?'':`<button class="btn red xl" id="demo-go" style="width:100%;margin-bottom:16px">Simular un mes de uso</button>`}<div class="row" style="align-items:center"><h3 style="margin:0">Tus últimos 30 días</h3><button class="btn red" id="sum-say" style="flex:0 0 auto">▶ Escuchar resumen</button></div>
-  <button class="btn ghost" id="shr-open" style="width:100%;margin-top:12px">📤 Compartir mi progreso</button><div class="kpis">${k(r.dw!=null?(r.dw>0?'+':'')+r.dw.toFixed(1)+' kg':'–','peso','var(--grn)')}${k(r.T.length+'/'+r.planned,'entrenos','var(--yel)')}${k(r.F.length+'/30','días con comidas','var(--blue)')}</div>
+  el.innerHTML=`<div class="row hrow"><h3>Tus últimos 30 días</h3><div class="chips" style="flex:0 0 auto"><button class="btn ghost ib" id="sum-say" aria-label="Escuchar resumen">▶</button><button class="btn ghost ib" id="shr-open" aria-label="Compartir mi progreso">📤</button></div></div><div class="kpis">${k(r.dw!=null?(r.dw>0?'+':'')+r.dw.toFixed(1)+' kg':'–','peso','var(--grn)')}${k(r.T.length+'/'+r.planned,'entrenos','var(--yel)')}${k(r.F.length+'/30','días con comidas','var(--blue)')}</div>
   <ul class="sumlist">${t.map(x=>{const i=x.indexOf(':');return `<li><b>${esc(x.slice(0,i))}</b>${esc(x.slice(i))}</li>`}).join('')}</ul>
 `;
   $('sum-say').onclick=async()=>{const tts=await getTTS();if(!tts){toast('La voz no está disponible en esta vista.');return}try{await tts.speak(('Resumen de tus últimos 30 días. '+t.join(' ')).slice(0,1990),{language:'es'})}catch(e){toast('No pude leer el resumen.')}};
@@ -2155,6 +2222,25 @@ $('mp-new').onclick=()=>{S.prefs.mpSeed=(S.prefs.mpSeed||1)+1;savePrefs();render
 $('mp-list').onclick=e=>{const b=e.target.closest('[data-mpa]');if(!b)return;const [di,m]=b.dataset.mpa.split('|'),x=mealPlan()[+di],y=x.ms.find(z=>z.m===m),f=x.f;addFoods([{n:y.r.n+(f!==1?' (×'+String(f).replace('.',',')+')':''),kcal:Math.round(y.r.k*f),p:Math.round(y.r.p*f),c:Math.round(y.r.c*f),g:Math.round(y.r.g*f)}]);toast(y.r.n+' sumada a hoy ✓')};
 CORE.mount();coreLabel();
 if(sbS&&!window.claude?.use){if(localStorage.getItem('fuerza-ai')==='1')setWebAI(true);sbPull().catch(()=>{});checkWebAI();sbFlush()}
+
+/* v19: perfil, pestañas de Progreso y resúmenes de secciones plegadas */
+function pfClose(){$('prof').hidden=true}
+function renderProf(){if(!$('prof'))return;$('pf-av').innerHTML=$('avatar').innerHTML;$('pf-name').textContent=S.profile?.nombre||'Tu perfil';
+  $('pf-sub').textContent=window.claude?.use?'Tus datos se guardan en tu cuenta de Claude':sbS?sbS.user.email:'Sin cuenta: tus datos están solo en este celular';
+  $('pf-lvlv').textContent=NIV[level()].n;$('pf-kc').textContent=$('k-goal').textContent+' kcal';$('pf-dt').textContent=DIETS[diet()].n}
+function pfOpen(){renderProf();$('prof').hidden=false}
+function pfFold(id){pfClose();location.hash='comida';setTimeout(()=>{const d=$(id)?.closest('details');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}},120)}
+$('avatar').onclick=pfOpen;$('avatar').setAttribute('aria-label','Abrir tu perfil');
+$('pf-av').onclick=$('pf-photo').onclick=()=>$('av-in').click();
+$('pf-lvl').onclick=()=>{pfClose();openLevel()};
+$('pf-cal').onclick=()=>pfFold('cal-cur');$('pf-diet').onclick=()=>pfFold('diet-cur');
+$('prof').onclick=e=>{if(e.target.id==='prof'||e.target.closest('[data-pfx]'))pfClose()};
+{const _ra=renderAvatar;renderAvatar=function(){_ra();renderProf()}}
+{const _rac=renderAcct;renderAcct=function(){_rac();const g=$('acb-go');if(g){g.removeAttribute('href');g.setAttribute('role','button');g.onclick=e=>{e.preventDefault();pfOpen()}}if(!$('prof').hidden)renderProf()}}
+$('pt-seg').onclick=e=>{const b=e.target.closest('[data-pt]');if(!b)return;document.querySelectorAll('#pt-seg button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-ptab2]').forEach(x=>x.hidden=x.dataset.ptab2!==b.dataset.pt);window.scrollTo({top:0})};
+function fastSum(){const el=$('fast-sum');if(!el)return;const f=syncFast(),g=f.goal||16;el.textContent=f.off?'Apagado':f.start?'En curso: '+Math.floor((Date.now()-f.start)/36e5)+' de '+g+' h':'Plan '+g+':'+(24-g)+' · tocá para empezar'}
+{const _rf=renderFast;renderFast=function(){_rf();fastSum()}}
+{const _rc=renderCardio;renderCardio=function(){_rc();const el=$('cd-sum');if(!el)return;const d=day(S.sel),k=Math.round(cardioKcal(d)),p=d.pasos||0;el.textContent=k||p?'Hoy: '+fmt(k)+' kcal · '+fmt(p)+' pasos':'Caminatas, bici, fútbol y pasos'}}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='fuerza-copia-'+TODAY+'.json';document.body.append(a);a.click();a.remove();$('bk-st').textContent='Copia descargada. Guardala en tu Drive o mandátela por WhatsApp.'};
