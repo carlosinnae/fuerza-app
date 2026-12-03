@@ -567,16 +567,131 @@ body.h-todo #todo,body.h-wo #today-wo,body.h-wo .sech,body.h-wa #wac,body.h-cd #
 .pvw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pvw b{display:block;font-size:20px}
 #rx.rxtop{margin:0 0 24px}
 #rx-tabs{margin-top:12px}
+html[data-th=claro] header{color:var(--ink)}
+html[data-th=claro] nav button{color:var(--ink)}
+html[data-th=claro] .btn.blue{color:var(--ink)}
+html[data-th=claro] .msg.u{color:var(--ink)}
+html[data-th=claro] .mchip{color:var(--ink)}
+html[data-th=claro] ol.steps li::before{color:var(--ink)}
+html[data-th=claro] .winb{background:#e8f6ec}
+html[data-th=claro] .winb:not(.ok){background:#fdf1e6}
+html[data-th=claro] .ftl li{background:#f3f3f6}
+html[data-th=claro] .ftl li.now{background:#fdeceb}
+html[data-th=claro] .hunger{background:#f3f3f6}
+html[data-th=claro] .chip{background:#eeeef2}
+html[data-th=claro] .dots i{background:#e9e9ee}
+html[data-th=claro] .ob.on{background:#fdeceb}
+html[data-th=claro] #demo-bar .btn{background:#ececf0;color:var(--ink)}
+html[data-th=claro] .btn.blue{color:var(--ink)}
+html[data-th=claro] .player{color:var(--ink)}
+html[data-th=claro] .mth{background:rgba(0,0,0,.04)}
+html[data-th=claro] .mth.on{background:rgba(0,0,0,.04)}
+html[data-th=claro] .prog{background:rgba(0,0,0,.06)}
+html[data-th=claro] .pctl button{border:1px solid rgba(0,0,0,.08);background:rgba(0,0,0,.04);color:var(--ink)}
+html[data-th=claro] .pviews .btn{background:rgba(0,0,0,.04);color:var(--ink)}
+html[data-th=claro] .coachc{color:var(--ink)}
+html[data-th=claro] .bot i{background:#f3f3f6}
+html[data-th=claro] .btn.ghost{background:#ffffff}
+html[data-th=claro] .btn.blue{background:#ececf0;color:var(--ink)}
+html[data-th=claro] .btn{background:#ececf0;color:var(--ink)}
+html[data-th=claro] input,html[data-th=claro] select,html[data-th=claro] textarea{background:#f3f3f6}
+html[data-th=claro] .stp button{background:#ececf0;color:var(--ink)}
+html[data-th=claro] .si{background:#eeeef2}
+html[data-th=claro] .woi{background:#eeeef2}
+html[data-th=claro] .sheetc{background:#f7f6f3}
+html[data-th=claro] .sheetc button{background:#eeeef2}
+html[data-th=claro] .ptabs{background:#f3f3f6}
+html[data-th=claro] .ptabs button[aria-selected=true]{background:#e4e4ea}
+html[data-th=claro] .v3t{background:rgba(255,255,255,.72);color:var(--ink)}
+html[data-th=claro] .tip{background:#ffffff}
+html[data-th=claro] .lvlb{background:#ffffff}
+html[data-th=claro] .avatar{background:#eeeef2;color:var(--ink)}
+html[data-th=claro] .streak{background:#fde8e8}
+html[data-th=claro] .nextb{background:#fdeceb}
+html[data-th=claro] .toast{color:var(--ink)}
+html[data-th=claro] .badge{background:#ffffff}
+html[data-th=claro] .mic{background:#ececf0;color:var(--ink)}
+html[data-th=claro] .dcard{background:#ffffff}
+html[data-th=claro] .bubble{background:#eeeef2}
+html[data-th=claro] .bcp{background:#ffffff}
+html[data-th=claro] .coremini{background:rgba(255,255,255,.72)}
+html[data-th=claro] .adbox{background:#ffffff}
+html[data-th=claro] .rcard{background:#ffffff}
+html[data-th=claro] .seg{background:#f7f6f3}
+html[data-th=claro] .profc{background:#f7f6f3}
+html[data-th=claro] .pfx{background:#eeeef2}
+html[data-th=claro] .pbtn{background:#eeeef2}
+html[data-th=claro] .profc .card{background:#ffffff}
+html[data-th=claro] nav{background:rgba(255,255,255,.72)!important;border:1px solid rgba(0,0,0,.08)!important;box-shadow:0 20px 50px -10px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6)!important}
+html[data-th=claro] .wk7 button{background:rgba(0,0,0,.06)}
+html[data-th=claro] .calg button{background:rgba(0,0,0,.04)}
+html[data-th=claro] .cald li{background:rgba(0,0,0,.04)}
+html[data-th=claro] .cald li .ck{background:rgba(0,0,0,.04)}
+html[data-th=claro] .tgl input{background:#dcdce3}
+html[data-th=claro] .rb{background:rgba(0,0,0,.04)}
+html[data-th=claro] .str .pl{background:rgba(0,0,0,.04)}
+html[data-th=claro] .str.cur .pl{background:rgba(0,0,0,.04)}
+html[data-th=claro] .str .ok{background:rgba(0,0,0,.04)}
+html[data-th=claro] .gnums span.on{background:rgba(0,0,0,.04)}
+html[data-th=claro] .gctl{background:rgba(0,0,0,.04)}
+html[data-th=claro] .gprog{background:rgba(0,0,0,.04)}
+html[data-th=claro] .lxs input{background:rgba(0,0,0,.04)}
+html[data-th=claro] .lxf{background:rgba(0,0,0,.04)}
+html[data-th=claro] .lxfo{background:linear-gradient(160deg,rgba(var(--acr),.10),rgba(0,0,0,.04) 60%),var(--card);box-shadow:0 18px 40px -20px rgba(0,0,0,.12)}
+html[data-th=claro] .lxc{box-shadow:0 18px 40px -20px rgba(0,0,0,.12)}
+html[data-th=claro] .lxt i{background:rgba(0,0,0,.04)}
+html[data-th=claro] .lxnv{background:rgba(0,0,0,.04)}
+html[data-th=claro] .exadd{background:rgba(0,0,0,.04)}
+html[data-th=claro] .rxc{background:rgba(0,0,0,.04)}
+html[data-th=claro] .rxi{background:radial-gradient(60% 55% at 50% 55%,rgba(0,0,0,.06) 0 58%,rgba(0,0,0,.04) 60%),radial-gradient(120% 120% at 30% 10%,color-mix(in srgb,var(--rb) 70%,#fff),var(--rb))}
+html[data-th=claro] .petp button{background:rgba(0,0,0,.04)}
+html[data-th=claro] .pvt{background:rgba(0,0,0,.06)}
+/* ===== v22: temas + barra izquierda ===== */
+html[data-th=grafito]{--bg:#1b1c21;--card:#25262c;--line:rgba(255,255,255,.09);--mute:#a2a3ad}
+html[data-th=grafito] body{background:radial-gradient(900px 520px at 85% -12%,rgba(var(--acr),.12) 0%,transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(255,255,255,.05) 0%,transparent 60%),var(--bg)}
+html[data-th=grafito] .card,html[data-th=grafito] .stat,html[data-th=grafito] .wo{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)),var(--card)}
+html[data-th=grafito] .profc,html[data-th=grafito] .sheetc{background:#202126}
+html[data-th=grafito] nav{background:rgba(40,41,48,.72)!important}
+html[data-th=claro]{color-scheme:light;--bg:#ecebe8;--card:rgba(255,255,255,.82);--ink:#16161a;--mute:#6b6b74;--line:rgba(0,0,0,.09);--blue:#e4e4ea;--rub:#f3f3f5}
+html[data-th=claro] body{background:#ecebe8 url(fondo-claro.webp) center/cover fixed}
+html[data-th=claro] .card,html[data-th=claro] .stat,html[data-th=claro] .wo{background:rgba(255,255,255,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 34px -18px rgba(0,0,0,.18),inset 0 1px 0 #fff;border-color:rgba(0,0,0,.06)}
+html[data-th=claro] .profc .card{background:#fff}
+html[data-th=claro] nav button{color:#6b6b74}
+html[data-th=claro] nav button[aria-selected=true]{color:var(--ac)}
+html[data-th=claro][data-ac=blanco]{--ac:#26262c;--a1:#3a3a42;--a2:#1a1a1f;--acr:30,30,36;--acink:#fff}
+html[data-th=claro] [stroke="#26262d"],html[data-th=claro] [stroke="#2a2a31"],html[data-th=claro] [stroke="#1b1b20"],html[data-th=claro] [stroke="#1a1a1f"],html[data-th=claro] .rg .bgc{stroke:rgba(0,0,0,.09)}
+/* barra a la izquierda */
+html[data-nav=left] nav{left:max(8px,env(safe-area-inset-left));right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:auto;flex-direction:column;justify-content:center;gap:4px;padding:8px 5px;border-radius:30px}
+html[data-nav=left] nav button,html[data-nav=left] nav button[aria-selected=true]{min-width:52px;min-height:52px;padding:4px 2px;font-size:9.5px}
+html[data-nav=left] nav .plus{width:50px;height:50px;min-width:50px;min-height:50px;margin:4px 0}
+html[data-nav=left] main,html[data-nav=left] header{padding-left:max(74px,calc(env(safe-area-inset-left) + 70px))}
+html[data-nav=left] .fab-bottom{bottom:16px}
+html[data-th=claro] #splash{background:#ecebe8 url(fondo-claro.webp) center/cover}
+html[data-th=claro] #splash b{color:#16161a}html[data-th=claro] #splash small{color:#6b6b74}
+.thp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thp button{border:2px solid transparent;border-radius:16px;padding:10px 6px 8px;display:grid;justify-items:center;gap:6px;font:600 13px Inter,sans-serif;color:var(--ink);background:rgba(127,127,127,.1);cursor:pointer}
+.thp button i{width:100%;height:46px;border-radius:10px;display:block;border:1px solid rgba(127,127,127,.25)}
+.thp button[aria-pressed=true]{border-color:var(--ac)}
+.navp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.navp button{border:2px solid transparent;border-radius:14px;padding:10px;font:600 13px Inter,sans-serif;color:var(--ink);background:rgba(127,127,127,.1);cursor:pointer}
+.navp button[aria-pressed=true]{border-color:var(--ac)}
+html[data-th=claro] .btn.red,html[data-th=claro] .btn.xl.red{background:var(--og);color:var(--acink)}
+html[data-th=claro] .rxtab.on,html[data-th=claro] .btn.on{background:var(--og);color:var(--acink)}
+html[data-th=claro] .tgl input:checked{background:var(--og)}
+html[data-th=claro] .mth.on,html[data-th=claro] .gnums span.on,html[data-th=claro] .str.cur .pl{background:rgba(0,0,0,.09)}
+.tgl input{min-height:0!important;height:28px!important;align-self:center}
+html[data-nav=left] main{padding-left:72px;padding-right:12px;padding-bottom:40px}html[data-nav=left] header{padding-left:72px;padding-right:12px}
+html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="spw"><canvas id="sp-c" width="440" height="320"></canvas><b>FUERZA</b><small>cargando</small></div></div>
-<script>(function(){try{var p=(JSON.parse(localStorage.getItem('fuerza')||'{}')||{}).prefs||{};if(p.ac&&p.ac!=='naranja')document.documentElement.dataset.ac=p.ac}catch(e){}
+<script>(function(){try{var p=(JSON.parse(localStorage.getItem('fuerza')||'{}')||{}).prefs||{};var D=document.documentElement;if(p.ac&&p.ac!=='naranja')D.dataset.ac=p.ac;D.dataset.th=p.th||'grafito';D.dataset.nav=p.nav||'left'}catch(e){}
 var sp=document.getElementById('splash'),c=document.getElementById('sp-c'),x=c.getContext('2d'),t0=performance.now(),N=46,run=true,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function draw(t){var s=(t-t0)/1000,tilt=.3+Math.sin(s*1.7)*.24,roll=Math.sin(s*1.15)*.32,spin=s*2.4,P=[];x.clearRect(0,0,440,320);
 for(var i=0;i<N;i++){var a=i/N*6.2832+spin,X=Math.cos(a)*150,Z=Math.sin(a)*150,y1=-Z*Math.sin(tilt),z1=Z*Math.cos(tilt),x2=X*Math.cos(roll)-y1*Math.sin(roll),y2=X*Math.sin(roll)+y1*Math.cos(roll),k=420/(420+z1);P.push([220+x2*k,160+y2*k,z1,k,i/N])}
-P.sort(function(a,b){return b[2]-a[2]});for(var j=0;j<P.length;j++){var p=P[j],near=(150-p[2])/300,r=(1.6+near*4.6)*p[3]*(.4+.6*p[4]);x.globalAlpha=.15+near*.85;x.fillStyle='#fff';x.beginPath();x.arc(p[0],p[1],r,0,6.2832);x.fill()}}
+P.sort(function(a,b){return b[2]-a[2]});for(var j=0;j<P.length;j++){var p=P[j],near=(150-p[2])/300,r=(1.6+near*4.6)*p[3]*(.4+.6*p[4]);x.globalAlpha=.15+near*.85;x.fillStyle=document.documentElement.dataset.th==='claro'?'#16161a':'#fff';x.beginPath();x.arc(p[0],p[1],r,0,6.2832);x.fill()}}
 function f(t){if(!run)return;draw(t);if(!rm)requestAnimationFrame(f)}requestAnimationFrame(f);
 window.fzSplashDone=function(){var w=Math.max(0,1400-(performance.now()-t0));setTimeout(function(){sp.classList.add('out');setTimeout(function(){run=false;sp.remove()},700)},w)};
 setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</script>
@@ -618,7 +733,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <div class="phead"><button class="avatar big" id="pf-av" type="button" aria-label="Cambiar foto de perfil"></button><div><h3 id="pf-name">Tu perfil</h3><small class="status" id="pf-sub"></small></div><button class="qx pfx" data-pfx="1" aria-label="Cerrar">✕</button></div>
   <div class="card noai-only" id="acct" hidden></div>
   <div class="pgrid"><button class="pbtn" id="pf-lvl" type="button"><small>Nivel</small><b id="pf-lvlv"></b></button><button class="pbtn" id="pf-cal" type="button"><small>Objetivo diario</small><b id="pf-kc"></b></button><button class="pbtn" id="pf-diet" type="button"><small>Alimentación</small><b id="pf-dt"></b></button><button class="pbtn" id="pf-photo" type="button"><small>Foto</small><b>Cambiar</b></button></div>
-  <div class="card" id="pf-pers"><h3>Personalizar</h3><p class="sub" style="margin:6px 0 10px">Color de la app</p><div class="sw" id="pf-sw"></div><h4 class="cat" style="margin:16px 0 4px">Qué ver en Hoy</h4><div id="pf-tg"></div></div>
+  <div class="card" id="pf-pers"><h3>Personalizar</h3><p class="sub" style="margin:6px 0 10px">Fondo</p><div class="thp" id="pf-th"></div><p class="sub" style="margin:16px 0 10px">Barra de menú</p><div class="navp" id="pf-nav"></div><p class="sub" style="margin:6px 0 10px">Color de la app</p><div class="sw" id="pf-sw"></div><h4 class="cat" style="margin:16px 0 4px">Qué ver en Hoy</h4><div id="pf-tg"></div></div>
   <div class="card"><label class="tgl" style="border:0;padding:0"><span><b style="font-size:17px">Notificación fija</b><br><small class="status">Tu resumen del día siempre a mano en el celular (Android). La sacás deslizándola.</small></span><input type="checkbox" id="pf-ntf"></label><p class="status" id="pf-ntst" style="margin:8px 0 0"></p></div>
   <div class="card noai-only" id="pu" hidden><h3>Avisos al celular</h3><p class="sub">Te llegan aunque la app esté cerrada. Elegí cuáles querés.</p><div id="pu-body"></div><p class="status" id="pu-st"></p></div>
   <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
@@ -2456,13 +2571,18 @@ function fastSum(){const el=$('fast-sum');if(!el)return;const f=syncFast(),g=f.g
 
 /* ===== v20: personalización, semana, calendario, notificación fija ===== */
 var ACS=[['naranja','#ff7a6e'],['lima','#c6f432'],['azul','#5b9bff'],['violeta','#b18cff'],['blanco','#f2f2f4']];
+var THS=[['negro','Negro','#060607'],['grafito','Grafito','linear-gradient(135deg,#2a2b31,#1b1c21)'],['claro','Claro','#ecebe8 url(fondo-claro.webp) center/cover']];
 var HSEC=[['wk','Semana'],['todo','Para hoy'],['wo','Entrenos de hoy'],['wa','Agua y peso'],['cd','Cardio y pasos'],['fa','Ayuno']];
-function applyPers(){const p=S.prefs||{};document.documentElement.dataset.ac=p.ac&&p.ac!=='naranja'?p.ac:'';if(!document.documentElement.dataset.ac)delete document.documentElement.dataset.ac;const h=p.hsec||{};HSEC.forEach(([k])=>document.body.classList.toggle('h-'+k,!!h[k]))}
+function applyPers(){const p=S.prefs||{};document.documentElement.dataset.th=p.th||'grafito';document.documentElement.dataset.nav=p.nav||'left';{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=p.th==='claro'?'#ecebe8':p.th==='negro'?'#060607':'#1b1c21'}document.documentElement.dataset.ac=p.ac&&p.ac!=='naranja'?p.ac:'';if(!document.documentElement.dataset.ac)delete document.documentElement.dataset.ac;const h=p.hsec||{};HSEC.forEach(([k])=>document.body.classList.toggle('h-'+k,!!h[k]))}
 function renderPers(){const sw=$('pf-sw');if(!sw)return;const cur=S.prefs.ac||'naranja',h=S.prefs.hsec||{};
   sw.innerHTML=ACS.map(([k,c])=>`<button type="button" data-ac="${k}" aria-pressed="${k===cur}" aria-label="Color ${k}" style="background:${c}"></button>`).join('');
+  $('pf-th').innerHTML=THS.map(([k,n,bg])=>`<button type="button" data-th="${k}" aria-pressed="${k===(S.prefs.th||'grafito')}"><i style="background:${bg}"></i>${n}</button>`).join('');
+  $('pf-nav').innerHTML=[['left','A la izquierda'],['bottom','Abajo']].map(([k,n])=>`<button type="button" data-nv="${k}" aria-pressed="${k===(S.prefs.nav||'left')}">${n}</button>`).join('');
   $('pf-tg').innerHTML=HSEC.map(([k,n])=>`<label class="tgl"><span>${n}</span><input type="checkbox" data-hs="${k}" ${h[k]?'':'checked'}></label>`).join('');
   const nt=$('pf-ntf');if(nt){nt.checked=!!S.prefs.ntf;$('pf-ntst').textContent=!('Notification' in window)?'Este celular no permite notificaciones desde la web. En iPhone, primero agregá la app a la pantalla de inicio.':Notification.permission==='denied'?'Las notificaciones están bloqueadas. Activalas en los ajustes del navegador.':S.prefs.ntf?'Activa. Se actualiza cada vez que anotás algo. Deslizala para sacarla.':''}}
 $('pf-sw').onclick=e=>{const b=e.target.closest('[data-ac]');if(!b)return;S.prefs.ac=b.dataset.ac;savePrefs();applyPers();renderPers()};
+$('pf-th').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.prefs.th=b.dataset.th;savePrefs();applyPers();renderPers()};
+$('pf-nav').onclick=e=>{const b=e.target.closest('[data-nv]');if(!b)return;S.prefs.nav=b.dataset.nv;savePrefs();applyPers();renderPers()};
 $('pf-tg').onchange=e=>{const k=e.target.dataset.hs;if(!k)return;S.prefs.hsec=S.prefs.hsec||{};if(e.target.checked)delete S.prefs.hsec[k];else S.prefs.hsec[k]=1;savePrefs();applyPers()};
 {const _rp=renderProf;renderProf=function(){_rp();renderPers()}}
 
