@@ -567,6 +567,8 @@ body.h-todo #todo,body.h-wo #today-wo,body.h-wo .sech,body.h-wa #wac,body.h-cd #
 .pvw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pvw b{display:block;font-size:20px}
 #rx.rxtop{margin:0 0 24px}
 #rx-tabs{margin-top:12px}
+.pfpers{width:100%;justify-content:center;margin:0 0 12px;min-height:50px;font-size:15px}
+#pers #pf-pers{margin-top:4px}
 .lxq{position:absolute;left:8px;top:8px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--og);color:var(--acink);font:700 20px Inter,sans-serif;box-shadow:0 6px 14px -4px rgba(0,0,0,.5)}
 .lxq.ok{background:#2fbf71;color:#fff}
 .lxtg .btn{flex:0 0 auto;min-height:40px;padding:6px 16px}
@@ -769,6 +771,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <button data-q="train"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v4M5 7v10M19 7v10M22 10v4M5 12h14"/></svg></span>Entrenar hoy</button>
   <button data-q="water"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span>Sumar un vaso de agua</button>
   <button data-q="rx"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0zM7 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M17 8c0-2 2-2 2-4"/></svg></span>Recetas</button>
+  <button data-q="pers"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1.1-1.9-.6-1.1.1-2.6 1.5-2.6H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span>Personalizar</button>
   <button data-q="acct"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Mi cuenta</button>
   <button data-q="coach" class="ai gone"><span class="qi"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ff7a6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>Hablar con el Coach IA</button>
   <button data-q="close" class="qx">Cerrar</button></div></div>
@@ -778,11 +781,15 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <button class="btn red xl" id="onb-next">Empezar</button><button class="btn ghost" id="onb-demo" style="width:100%;margin-top:10px">Primero quiero ver un mes de ejemplo</button>
 </div></div>
 <div class="sheet" id="shr" hidden><div class="sheetc" role="dialog" aria-label="Compartir progreso"><h3 style="margin:4px">Tu progreso</h3><img id="shr-img" alt="Imagen con tu progreso del mes" style="width:100%;border-radius:16px"><p class="status" style="margin:0">Mantené apretada la imagen para guardarla o mandarla.</p><button class="btn red" id="shr-go" style="justify-content:center">Compartir</button><button data-shx="1" class="qx">Cerrar</button></div></div>
+<div class="sheet" id="pers" hidden><div class="profc" role="dialog" aria-label="Personalizar">
+  <div class="phead"><div><h3>Personalizar</h3><small class="status">Fondo, barra, color y qué ver en Hoy</small></div><button class="qx pfx" data-persx="1" aria-label="Cerrar">✕</button></div>
+  <div class="card" id="pf-pers"><p class="sub" style="margin:6px 0 10px">Fondo</p><div class="thp" id="pf-th"></div><p class="sub" style="margin:16px 0 10px">Barra de menú</p><div class="navp" id="pf-nav"></div><p class="sub" style="margin:6px 0 10px">Color de la app</p><div class="sw" id="pf-sw"></div><h4 class="cat" style="margin:16px 0 4px">Qué ver en Hoy</h4><div id="pf-tg"></div></div>
+</div></div>
 <div class="sheet" id="prof" hidden><div class="profc" role="dialog" aria-label="Tu perfil">
   <div class="phead"><button class="avatar big" id="pf-av" type="button" aria-label="Cambiar foto de perfil"></button><div><h3 id="pf-name">Tu perfil</h3><small class="status" id="pf-sub"></small></div><button class="qx pfx" data-pfx="1" aria-label="Cerrar">✕</button></div>
   <div class="card noai-only" id="acct" hidden></div>
   <div class="pgrid"><button class="pbtn" id="pf-lvl" type="button"><small>Nivel</small><b id="pf-lvlv"></b></button><button class="pbtn" id="pf-cal" type="button"><small>Objetivo diario</small><b id="pf-kc"></b></button><button class="pbtn" id="pf-diet" type="button"><small>Alimentación</small><b id="pf-dt"></b></button><button class="pbtn" id="pf-photo" type="button"><small>Foto</small><b>Cambiar</b></button></div>
-  <div class="card" id="pf-pers"><h3>Personalizar</h3><p class="sub" style="margin:6px 0 10px">Fondo</p><div class="thp" id="pf-th"></div><p class="sub" style="margin:16px 0 10px">Barra de menú</p><div class="navp" id="pf-nav"></div><p class="sub" style="margin:6px 0 10px">Color de la app</p><div class="sw" id="pf-sw"></div><h4 class="cat" style="margin:16px 0 4px">Qué ver en Hoy</h4><div id="pf-tg"></div></div>
+  <button class="btn ghost pfpers" type="button" data-q2="pers">🎨 Personalizar la app</button>
   <div class="card"><label class="tgl" style="border:0;padding:0"><span><b style="font-size:17px">Notificación fija</b><br><small class="status">Tu resumen del día siempre a mano en el celular (Android). La sacás deslizándola.</small></span><input type="checkbox" id="pf-ntf"></label><p class="status" id="pf-ntst" style="margin:8px 0 0"></p></div>
   <div class="card noai-only" id="pu" hidden><h3>Avisos al celular</h3><p class="sub">Te llegan aunque la app esté cerrada. Elegí cuáles querés.</p><div id="pu-body"></div><p class="status" id="pu-st"></p></div>
   <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
@@ -1575,6 +1582,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id===
 $('sheet').onclick=e=>{const b=e.target.closest('[data-q]');if(e.target===$('sheet')||b)$('sheet').hidden=true;if(!b)return;const q=b.dataset.q;
   if(q==='food'){location.hash='hoy';setTimeout(()=>{const t=$('f-txt').offsetParent?$('f-txt'):$('fs-in');t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})},60)}
   else if(q==='acct'){pfOpen()}
+  else if(q==='pers'){persOpen()}
   else if(q==='rx'){location.hash='comida';setTimeout(()=>{window.scrollTo({top:0,behavior:'smooth'})},60)}
   else if(q==='photo'){location.hash='comida';setTimeout(()=>$('ph-in').click(),60)}
   else if(q==='train'){location.hash='entreno';setTimeout(()=>startGuide(),60)}
@@ -3000,6 +3008,11 @@ $('lib').addEventListener('click',e=>{const q=e.target.closest('[data-lxadd]');i
   persist('plan',S.plan);renderAll();renderLib();return}
   if(e.target.closest('[data-lxdone]')){e.stopPropagation();const dn=LIB.target;LIB.target=null;openDay=dn;renderAll();setTab('sem');setTimeout(()=>document.querySelector('#week .dayc.open')?.scrollIntoView({behavior:'smooth',block:'start'}),80)}},true);
 {const _rw2=renderWeek;renderWeek=function(){_rw2();document.querySelectorAll('#week .dayc.open .exr').forEach(r=>{r.querySelectorAll('.acts .btn').forEach(b=>{const t=b.textContent.trim();if(/video 3D/i.test(t))b.textContent='▶ Video';else if(/^Cómo se hace/.test(t))b.textContent='Técnica';else if(b.dataset.rmex){b.textContent='✕';b.title='Quitar'}})})}}
+
+/* v22d: Personalizar en su propia pantalla */
+function persOpen(){renderPers();$('pers').hidden=false}
+$('pers').addEventListener('click',e=>{if(e.target===$('pers')||e.target.closest('[data-persx]'))$('pers').hidden=true});
+$('prof').addEventListener('click',e=>{if(e.target.closest('[data-q2=pers]')){$('prof').hidden=true;persOpen()}});
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
