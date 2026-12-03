@@ -504,6 +504,38 @@ body.h-todo #todo,body.h-wo #today-wo,body.h-wo .sech,body.h-wa #wac,body.h-cd #
 .seg button{flex:1 1 auto;font-size:12.5px;padding:10px 6px}
 .calg .rg{width:100%;max-width:38px;height:auto}
 .wk7 .rg{width:34px;height:34px}
+/* v21 biblioteca */
+#et-seg{margin:10px 0 14px}
+.lxs input{width:100%;min-height:48px;border-radius:999px;padding:10px 18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.lxfs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 14px;padding-bottom:2px}
+.lxf{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--mute);font:600 13px Inter,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer}
+.lxf.on{background:var(--og);color:var(--acink);border-color:transparent}
+.lxg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lxfo{display:grid;justify-items:start;gap:4px;text-align:left;padding:16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(var(--acr),.10),rgba(255,255,255,.02) 60%),var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:118px;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.lxfo .mic{width:38px;height:38px;margin-bottom:6px}
+.lxfo b{font-size:16px;line-height:1.2}.lxfo small{color:var(--mute);font-size:12px;line-height:1.3}
+.lxh{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.lxh h3{margin:0;font-size:22px}
+.lxl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lxc{display:grid;align-content:start;gap:4px;text-align:left;padding:0 0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.lxi{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;height:96px;background:radial-gradient(90% 90% at 50% 20%,#f4f4f6,#cfcfd6);margin-bottom:6px}
+.lxi .mic{width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.lxi em{position:absolute;top:6px;right:8px;font-style:normal;color:#e0a000}
+.lxc b{padding:0 12px;font-size:14px;line-height:1.25}.lxc small{padding:0 12px;color:var(--mute);font-size:12px}
+.lxt{display:flex;flex-wrap:wrap;gap:4px;padding:2px 12px 0}
+.lxt i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)}
+.lxt .tr{background:rgba(var(--acr),.18);color:var(--ac)}
+.lxtg{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border-radius:16px;background:rgba(var(--acr),.12);border:1px solid rgba(var(--acr),.35);margin-bottom:10px;font-size:14px}
+#exs .profc{gap:14px}
+#exs .v3{border-radius:20px;min-height:300px}
+.lxnv{display:flex;gap:12px;align-items:center;padding:16px;border-radius:18px;background:rgba(255,255,255,.04)}.lxnv p{margin:0;color:var(--mute)}.lxnv .mic{width:40px;height:40px;flex:0 0 40px}
+.exadd{padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.exadd select,.exadd input{min-height:44px}
+.rmx{color:var(--mute)!important}
+.addx{width:100%;justify-content:center;margin-top:12px}
+.bico{width:auto;height:100%}
+.lxi{padding:8px 0}.lxi .bico{height:80px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.lxfo .bico{height:54px;margin-bottom:4px}
+.lxnv .bico{height:56px;flex:0 0 auto}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -559,6 +591,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
     <div class="chips"><button class="btn red" id="bk-dl">Descargar copia</button><label class="btn ghost" for="bk-in" style="cursor:pointer">Restaurar copia</label><input id="bk-in" type="file" accept=".json,application/json" hidden></div><p class="status" id="bk-st"></p></div>
 </div></div>
+<div class="sheet" id="exs" hidden><div class="profc" id="exs-b" role="dialog" aria-label="Ejercicio"></div></div>
 <main>
 <!-- HOY -->
 <section id="v-hoy">
@@ -633,6 +666,9 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
 <!-- ENTRENO -->
 <section id="v-entreno" hidden>
   <div class="row" style="align-items:center;margin-bottom:4px"><h2 id="pl-name">Mi semana</h2><div class="chips" style="flex:0 0 auto"><button class="btn red" id="g-start">▶ Entrenar hoy</button><button class="btn ghost" data-go="coach">Crear plan con el Coach IA</button></div></div>
+  <div class="seg" id="et-seg" role="tablist"><button data-et="sem" aria-selected="true">Mi semana</button><button data-et="lib">Biblioteca de ejercicios</button></div>
+  <div id="lib" hidden></div>
+  <div id="et-sem">
   <p class="sub" id="wk-sub"></p>
   <div class="card guide" id="guide" hidden></div>
   <div class="week" id="week"></div>
@@ -662,6 +698,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
     <div class="card"><h3>Registro del día</h3><p class="sub" id="e-day"></p><ul class="list" id="sets"></ul>
       <p class="sub ai" style="margin-top:14px">¿No sabés qué entrenar? Pedile una rutina al <a href="#coach" data-go="coach">Coach IA</a>.</p></div>
   </div>
+</div>
 </section>
 
 <!-- COMIDA -->
@@ -1198,6 +1235,7 @@ const V3=(()=>{
     const my=++tok;host=h;h.append(canvas);still=mode==='foto'?1:null;
     if(!T){ld=document.createElement('div');ld.className='ld';ld.textContent='Cargando el 3D…';h.append(ld);
       try{T=await loadT();build()}catch(e){T=null;ld.textContent='No se pudo cargar el 3D. Revisá tu conexión.';return}}
+    if(/cuello|encogimiento/.test(norm(name))){if(ld)ld.remove();ld=document.createElement('div');ld.className='ld';ld.textContent='Este ejercicio no tiene video 3D. Mirá "Cómo se hace".';h.append(ld);canvas.remove();return}
     const r=await resolve(name);if(my!==tok)return;
     const n=norm(name);if(r.p==='squat'&&/barra|trasera/.test(n))r.p='squatbar';pat=PAT[r.p];pat.key=r.p;setMuscles(MUS[r.p]||[]);eqp=/mancuerna|goblet|martillo/.test(n)?'db':/barra|banca|militar|peso muerto|rumano/.test(n)?'bar':(pat.eq||'none');
     bar.userData.pl.forEach(pl=>pl.scale.setScalar(/curl|french|row/.test(r.p)?.6:1));setProps();h.querySelector('.ld')?.remove();onInfo?.(r.exact?'':'Animación aproximada: se muestra un movimiento parecido ('+NAMES[r.p]+').',MUS[r.p]||[]);
@@ -2430,6 +2468,156 @@ $('pf-ntf').onchange=async e=>{if(e.target.checked){if(!('Notification' in windo
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')fzNotifyLater()});
 applyPers();
 {const _rpg=renderProgreso;renderProgreso=function(){_rpg();renderCal()}}
+
+/* ===== v21: biblioteca de ejercicios ===== */
+function bodyIco(gs){const on=g=>gs.includes(g)?'var(--ac)':'#9a9aa3',back=gs.some(g=>['espalda','gluteos','femorales','triceps','gemelos'].includes(g))&&!gs.some(g=>['pecho','abdomen','cuadriceps','biceps'].includes(g));
+  const P=(d,g)=>`<path d="${d}" fill="${g?on(g):'#b9b9c1'}"/>`;
+  return `<svg class="bico" viewBox="0 0 60 104" aria-hidden="true"><circle cx="30" cy="9" r="7" fill="#b9b9c1"/>${P('M26 16h8v5h-8z',gs.includes('cuello')?'cuello':null)}
+  ${P('M14 22q-6 1-7 8l2 3 7-4z','hombros')}${P('M46 22q6 1 7 8l-2 3-7-4z','hombros')}
+  ${back?P('M17 22h26l-2 26H19z','espalda'):P('M17 22h26l-1 11H18z','pecho')+P('M19 34h22l-1 14H20z','abdomen')}
+  ${P('M8 33l7-3 1 15-6 1z',back?'triceps':'biceps')}${P('M52 33l-7-3-1 15 6 1z',back?'triceps':'biceps')}
+  ${P('M9 47l6-1 0 14-4 0z','antebrazo')}${P('M51 47l-6-1 0 14 4 0z','antebrazo')}
+  ${P('M19 49h22l1 8H18z',back?'gluteos':null)}
+  ${P('M18 58h11l-1 22h-8z',back?'femorales':'cuadriceps')}${P('M31 58h11l-2 22h-8z',back?'femorales':'cuadriceps')}
+  ${P('M20 82h7l-1 18h-5z','gemelos')}${P('M33 82h7l-1 18h-5z','gemelos')}</svg>`}
+
+var LIBG=[['cuad','Piernas','Cuádriceps','cuadriceps'],['post','Femorales y glúteos','Cadena posterior','gluteos'],['pecho','Pecho','Pectorales','pecho'],['espalda','Espalda','Dorsales y remo','espalda'],['hombros','Hombros','Deltoides','hombros'],['biceps','Bíceps','Brazos: tirón','biceps'],['triceps','Tríceps','Brazos: empuje','triceps'],['abs','Abdomen y core','Zona media','abdomen'],['gemelos','Pantorrillas','Gemelos','gemelos'],['cuello','Cuello y trapecio','Sin video 3D, con explicación','espalda'],['cardio','Cardio y movilidad','Quemar y moverte mejor','cuadriceps']];
+var LIBX=`cuad|Sentadilla con barra|Barra|2|rp|4|6-8|2-3 min
+cuad|Sentadilla goblet|Mancuerna|1|r|3|10-12|90 s
+cuad|Prensa de piernas|Máquina|1|rp|3|10-12|90 s
+cuad|Sentadilla hack|Máquina|2||3|8-10|2 min
+cuad|Sentadilla búlgara|Mancuernas|2|p|3|8 por pierna|90 s
+cuad|Zancadas caminando|Mancuernas|1||3|10 por pierna|90 s
+cuad|Extensión de cuádriceps|Máquina|1|p|3|12-15|60 s
+cuad|Sentadilla frontal|Barra|3||4|5-6|2-3 min
+cuad|Subida al banco (zancada)|Mancuernas|1||3|10 por pierna|60 s
+cuad|Sentadilla sumo|Mancuerna|1||3|12|60 s
+post|Peso muerto rumano|Barra|2|rp|3|8-10|2 min
+post|Hip thrust con barra|Barra|2|rp|4|8-12|90 s
+post|Peso muerto convencional|Barra|3|p|4|4-6|3 min
+post|Curl femoral acostado|Máquina|1|r|3|10-12|60 s
+post|Curl femoral sentado|Máquina|1||3|10-12|60 s
+post|Puente de glúteos|Peso corporal|1|r|3|15|60 s
+post|Buenos días con barra|Barra|3||3|8-10|90 s
+post|Patada de glúteo en polea|Polea|1|p|3|12 por pierna|60 s
+post|Peso muerto sumo|Barra|3||4|5-6|3 min
+pecho|Press de banca|Barra|2|rp|4|6-8|2-3 min
+pecho|Press inclinado con mancuernas|Mancuernas|2|rp|3|8-10|90 s
+pecho|Press declinado|Barra|2||3|8-10|90 s
+pecho|Aperturas con mancuernas|Mancuernas|1||3|10-12|60 s
+pecho|Cruce de poleas|Polea|2|p|3|12-15|60 s
+pecho|Pec deck (contractor)|Máquina|1||3|12-15|60 s
+pecho|Flexiones de brazos|Peso corporal|1|r|3|al fallo|60 s
+pecho|Fondos para pecho|Paralelas|3||3|8-12|90 s
+pecho|Press de pecho en máquina (chest press)|Máquina|1|r|3|10-12|90 s
+espalda|Dominadas|Barra fija|3|rp|4|6-10|2 min
+espalda|Jalón al pecho|Polea|1|rp|3|10-12|90 s
+espalda|Remo con barra|Barra|2|p|4|8-10|2 min
+espalda|Remo con mancuerna a una mano|Mancuerna|1|r|3|10 por lado|90 s
+espalda|Remo sentado en polea|Polea|1||3|10-12|90 s
+espalda|Jalón con agarre cerrado|Polea|1||3|10-12|90 s
+espalda|Remo en máquina T|Máquina|2||3|8-10|2 min
+espalda|Jalón con brazos rectos (pullover)|Polea|2||3|12-15|60 s
+espalda|Dominadas asistidas|Máquina|1|r|3|8-10|90 s
+hombros|Press militar con barra|Barra|2|rp|4|6-8|2 min
+hombros|Press con mancuernas sentado|Mancuernas|1|r|3|8-10|90 s
+hombros|Press Arnold|Mancuernas|2||3|8-10|90 s
+hombros|Elevaciones laterales|Mancuernas|1|rp|4|12-15|60 s
+hombros|Elevaciones laterales en polea|Polea|2||3|12-15|60 s
+hombros|Face pull|Polea|1|r|3|12-15|60 s
+hombros|Pájaros (deltoide posterior)|Mancuernas|1||3|12-15|60 s
+hombros|Elevaciones frontales (vuelo frontal)|Mancuernas|1||3|10-12|60 s
+biceps|Curl de bíceps con barra|Barra|1|rp|3|8-12|60 s
+biceps|Curl martillo|Mancuernas|1|p|3|10-12|60 s
+biceps|Curl alternado con mancuernas|Mancuernas|1|r|3|10 por brazo|60 s
+biceps|Curl en banco Scott|Barra Z|2||3|10-12|60 s
+biceps|Curl concentrado|Mancuerna|1||3|12 por brazo|45 s
+biceps|Curl en polea|Polea|1||3|12-15|45 s
+biceps|Curl inclinado con mancuernas|Mancuernas|2||3|10-12|60 s
+triceps|Tríceps en polea con soga|Polea|1|rp|3|10-12|60 s
+triceps|Press francés|Barra Z|2|p|3|8-10|90 s
+triceps|Fondos en paralelas|Paralelas|2|r|3|8-12|90 s
+triceps|Extensión de tríceps sobre la cabeza|Mancuerna|1||3|10-12|60 s
+triceps|Patada de tríceps|Mancuerna|1||3|12 por brazo|45 s
+triceps|Fondos en banco|Banco|1|r|3|12-15|60 s
+triceps|Press de banca agarre cerrado|Barra|2||3|8-10|90 s
+abs|Plancha|Peso corporal|1|rp|3|40 s|45 s
+abs|Plancha lateral|Peso corporal|1||3|30 s por lado|45 s
+abs|Crunch abdominal|Peso corporal|1|p|3|15-20|45 s
+abs|Elevación de piernas colgado (abdominal)|Barra fija|3||3|10-12|60 s
+abs|Rueda abdominal|Rueda|3||3|8-10|60 s
+abs|Crunch en polea (abdominal)|Polea|2||3|12-15|60 s
+abs|Bicho muerto (core)|Peso corporal|1|r|3|10 por lado|45 s
+abs|Russian twist (core)|Disco|1||3|20|45 s
+gemelos|Pantorrillas de pie|Máquina|1|rp|4|12-15|60 s
+gemelos|Pantorrillas sentado|Máquina|1||3|15-20|45 s
+gemelos|Elevación de talones en prensa|Máquina|1||3|15|45 s
+gemelos|Pantorrillas a una pierna|Mancuerna|2||3|12 por pierna|45 s
+cuello|Encogimientos con barra (trapecio)|Barra|1|rp|3|12-15|60 s
+cuello|Encogimientos con mancuernas|Mancuernas|1||3|12-15|60 s
+cuello|Cuello hacia adelante con disco|Disco|2||2|15|60 s
+cuello|Cuello hacia atrás con disco|Disco|2||2|15|60 s
+cuello|Cuello isométrico (4 direcciones)|Mano|1|r|2|20 s por lado|30 s
+cuello|Cuello lateral con banda|Banda|1||2|15 por lado|45 s
+cardio|Caminata en cinta|Cinta|1|rp|1|30-40 min|-
+cardio|Bici fija|Bici|1|p|1|20-30 min|-
+cardio|Elíptico|Máquina|1||1|20-30 min|-
+cardio|Trote suave|Aire libre|2||1|20-30 min|-
+cardio|Movilidad de cadera y hombros|Peso corporal|1|r|1|10 min|-
+cardio|Estiramiento completo|Peso corporal|1||1|10 min|-`.split('\n').map(l=>{const [g,n,eq,lv,f,s,r,d]=l.split('|');return {g,n,eq,lv:+lv,rec:f.includes('r'),pop:f.includes('p'),s:+s,r,d}});
+TEC.neck=TT(['Cuello'],['Sentate derecho con la espalda apoyada.','Mové la cabeza despacio en la dirección del ejercicio, sin tirones.','Hacé todo el recorrido, controlado.','Volvé lento al centro.'],['Hacer movimientos bruscos.','Usar demasiado peso.','Encoger los hombros.'],'Respirá normal, sin aguantar el aire.','Empezá muy liviano: el cuello se fortalece rápido pero se lastima fácil.');
+TEC.shrug=TT(['Trapecio','Antebrazo'],['Parate derecho con la barra o las mancuernas a los costados.','Subí los hombros hacia las orejas, bien alto.','Aguantá 1 segundo arriba.','Bajá lento hasta estirar.'],['Girar los hombros en círculos.','Doblar los codos.','Llevar la cabeza hacia adelante.'],'Soltá el aire al subir y tomalo al bajar.','Si se te cansan las manos antes que el trapecio, usá straps.');
+TEC_KEYS.unshift([/encogimiento|trapecio/,'shrug'],[/cuello/,'neck']);
+var LIB={g:null,q:'',f:'all',target:null,cur:null};
+var LVN={amateur:1,intermedio:2,pro:3},LVT=['','Principiante','Intermedio','Avanzado'];
+var noVid=n=>/cuello|encogimiento/.test(norm(n));
+function libFav(){return S.prefs.exFav||[]}
+function libCard(x,i){const mus=V3.musOf(x.n),myl=LVN[level()]||2,fav=libFav().includes(x.n);
+  return `<button class="lxc" data-lx="${i}"><span class="lxi">${bodyIco(x.g==='cuello'?['cuello']:mus.length?mus:[LIBG.find(g=>g[0]===x.g)[3]])}${fav?'<em>★</em>':''}</span><b>${esc(x.n)}</b><small>${esc(x.eq)} · ${LVT[x.lv]}</small><span class="lxt">${x.rec&&x.lv<=myl?'<i class="tr">⭐ Recomendado</i>':''}${x.pop?'<i class="tp">🔥 Popular</i>':''}</span></button>`}
+function renderLib(){const el=$('lib');if(!el)return;const q=norm(LIB.q),myl=LVN[level()]||2;
+  const tgt=LIB.target?`<div class="lxtg"><span>Agregando al <b>${esc(LIB.target)}</b>: tocá un ejercicio y "Agregar".</span><button class="btn ghost ib" data-lxtx="1" aria-label="Cancelar">✕</button></div>`:'';
+  let list=LIBX.map((x,i)=>[x,i]);
+  if(q)list=list.filter(([x])=>norm(x.n+' '+x.eq+' '+LIBG.find(g=>g[0]===x.g)[1]).includes(q));
+  else if(LIB.g)list=list.filter(([x])=>x.g===LIB.g);
+  if(LIB.f==='rec')list=list.filter(([x])=>x.rec&&x.lv<=myl);if(LIB.f==='pop')list=list.filter(([x])=>x.pop);if(LIB.f==='fav')list=list.filter(([x])=>libFav().includes(x.n));
+  const chips=[['all','Todos'],['rec','⭐ Recomendados'],['pop','🔥 Populares'],['fav','★ Favoritos']].map(([k,t])=>`<button class="lxf${LIB.f===k?' on':''}" data-lxf="${k}">${t}</button>`).join('');
+  const head=`${tgt}<div class="lxs"><input id="lx-q" type="search" placeholder="Buscar ejercicio: banca, remo, cuello…" value="${esc(LIB.q)}" autocomplete="off"></div><div class="lxfs">${chips}</div>`;
+  if(!q&&!LIB.g&&LIB.f==='all'){el.innerHTML=head+`<div class="lxg">${LIBG.map(([k,t,sub,ic])=>{const n=LIBX.filter(x=>x.g===k).length;return `<button class="lxfo" data-lxg="${k}">${bodyIco(k==='cuello'?['cuello']:k==='post'?['gluteos','femorales']:k==='cardio'?['cuadriceps','gemelos','pecho']:[ic])}<b>${t}</b><small>${n} ejercicios · ${sub}</small></button>`}).join('')}</div>`;return}
+  const gt=LIB.g&&!q?LIBG.find(g=>g[0]===LIB.g):null;
+  el.innerHTML=head+`<div class="lxh">${gt||q||LIB.f!=='all'?`<button class="rb" data-lxback="1" aria-label="Volver a las carpetas">‹</button>`:''}<div><h3>${gt?gt[1]:q?'Resultados':LIB.f==='rec'?'Recomendados para vos':LIB.f==='pop'?'Los más populares':'Tus favoritos'}</h3><small class="status">${list.length} ejercicios</small></div></div>`+(list.length?`<div class="lxl">${list.sort((a,b)=>(b[0].rec&&b[0].lv<=myl)-(a[0].rec&&a[0].lv<=myl)||b[0].pop-a[0].pop).map(([x,i])=>libCard(x,i)).join('')}</div>`:'<p class="empty">No encontré ejercicios con eso.</p>')}
+function openEx(i){const x=LIBX[i];LIB.cur=i;const t=tecStatic(x.n),fav=libFav().includes(x.n),myl=LVN[level()]||2,dn=LIB.target||TODAYN;
+  $('exs-b').innerHTML=`<div class="phead"><div><h3>${esc(x.n)}</h3><small class="status">${esc(x.eq)} · ${LVT[x.lv]}${x.rec&&x.lv<=myl?' · ⭐ Recomendado':''}${x.pop?' · 🔥 Popular':''}</small></div><button class="pfx" data-exx="1" aria-label="Cerrar">✕</button></div>
+  ${noVid(x.n)?'<div class="lxnv">'+bodyIco(['cuello'])+'<p>Este ejercicio todavía no tiene video 3D. Abajo tenés la explicación paso a paso.</p></div>':`<div class="v3" id="lib3d"><span class="v3t">${esc(x.n)}</span></div>`}
+  <div class="exadd"><h4 class="cat" style="margin:0 0 8px">Agregar a mi semana</h4><div class="row" style="flex-wrap:nowrap"><select id="ex-day" aria-label="Día">${DIAS.map(d=>`<option ${d===dn?'selected':''}>${d}</option>`).join('')}</select><input id="ex-s" type="number" min="1" max="10" value="${x.s}" aria-label="Series" style="flex:0 0 64px"><input id="ex-r" value="${esc(x.r)}" aria-label="Repeticiones" style="flex:0 1 110px"></div><small class="status">Día · series · repeticiones</small>
+  <div class="chips" style="margin-top:10px"><button class="btn red" data-exadd="1">+ Agregar</button><button class="btn ghost" data-exfav="1">${fav?'★ En favoritos':'☆ Favorito'}</button></div></div>
+  ${t?techHTML(t):'<p class="status">Sin explicación todavía.</p>'}`;
+  $('exs').hidden=false;$('exs-b').scrollTop=0;if(!noVid(x.n))V3.mount($('lib3d'),x.n,'video')}
+function closeEx(){$('exs').hidden=true;try{V3.stop()}catch(e){}}
+function editPlan(){if(!S.plan||S.plan.ejemplo){S.plan=JSON.parse(JSON.stringify(plan()));delete S.plan.ejemplo;if(!S.plan.nombre||/ejemplo/i.test(S.plan.nombre))S.plan.nombre='Mi plan'}return S.plan}
+function planDay(dn){const p=editPlan();let d=p.dias.find(x=>norm(x.dia)===norm(dn));if(!d){d={dia:dn,tipo:'Mi rutina',ejercicios:[]};p.dias.push(d)}return d}
+$('lib').onclick=e=>{const t=e.target;let b;
+  if(b=t.closest('[data-lxg]')){LIB.g=b.dataset.lxg;LIB.f='all';renderLib();$('lib').scrollIntoView({block:'start'});return}
+  if(t.closest('[data-lxback]')){LIB.g=null;LIB.q='';LIB.f='all';renderLib();return}
+  if(b=t.closest('[data-lxf]')){LIB.f=b.dataset.lxf;renderLib();return}
+  if(t.closest('[data-lxtx]')){LIB.target=null;renderLib();return}
+  if(b=t.closest('[data-lx]')){openEx(+b.dataset.lx)}};
+$('lib').oninput=e=>{if(e.target.id==='lx-q'){LIB.q=e.target.value;const p=e.target.selectionStart;renderLib();const q=$('lx-q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}};
+$('exs').onclick=e=>{const t=e.target;if(t.id==='exs'||t.closest('[data-exx]')){closeEx();return}
+  const x=LIBX[LIB.cur];
+  if(t.closest('[data-exfav]')){const f=libFav().slice(),k=f.indexOf(x.n);if(k>=0)f.splice(k,1);else f.push(x.n);S.prefs.exFav=f;savePrefs();openEx(LIB.cur);renderLib();return}
+  if(t.closest('[data-exadd]')){const dn=$('ex-day').value,d=planDay(dn);if(/descanso/i.test(d.tipo))d.tipo='Mi rutina';
+    d.ejercicios.push({n:x.n,s:String(Math.max(1,+$('ex-s').value||x.s)),r:$('ex-r').value||x.r,d:x.d,nota:''});persist('plan',S.plan);
+    toast(x.n+' agregado al '+dn+' ✓');closeEx();LIB.target=null;openDay=dn;renderAll();setTab('sem')}};
+function setTab(k){document.querySelectorAll('#et-seg button').forEach(x=>x.setAttribute('aria-selected',x.dataset.et===k));$('et-sem').hidden=k!=='sem';$('lib').hidden=k!=='lib';if(k==='lib')renderLib()}
+$('et-seg').onclick=e=>{const b=e.target.closest('[data-et]');if(b)setTab(b.dataset.et)};
+/* quitar y agregar ejercicios en cada día */
+{const _rw=renderWeek;renderWeek=function(){_rw();const dc=document.querySelector('#week .dayc.open');if(!dc)return;const dn=dc.querySelector('[data-open]')?.dataset.open;if(!dn)return;
+  dc.querySelectorAll('.exr').forEach((r,i)=>{const a=r.querySelector('.acts');if(a&&!a.querySelector('[data-rmex]'))a.insertAdjacentHTML('beforeend',`<button class="btn ghost rmx" data-rmex="${dn}|${i}" aria-label="Quitar ${esc(pday(dn).ejercicios[i]?.n||'')}">Quitar</button>`)});
+  const body=dc.querySelector('.exr')?.parentElement||dc.querySelector('.empty')?.parentElement;if(body&&!dc.querySelector('[data-addex]')){const anchor=dc.querySelector('.hrow')||dc.querySelector('[data-ask]');const btn=`<button class="btn red addx" data-addex="${dn}">+ Agregar ejercicio</button>`;if(anchor)anchor.insertAdjacentHTML('beforebegin',btn);else body.insertAdjacentHTML('beforeend',btn)}}}
+$('week').addEventListener('click',e=>{const r=e.target.closest('[data-rmex]');if(r){e.stopPropagation();const [dn,i]=r.dataset.rmex.split('|'),d=planDay(dn),x=d.ejercicios.splice(+i,1)[0];if(!d.ejercicios.length)d.tipo='Descanso';panel=null;persist('plan',S.plan);toast((x?.n||'Ejercicio')+' quitado del '+dn);renderAll();return}
+  const a=e.target.closest('[data-addex]');if(a){e.stopPropagation();LIB.target=a.dataset.addex;LIB.g=null;LIB.q='';LIB.f='rec';setTab('lib');window.scrollTo({top:0,behavior:'smooth'})}},true);
+
+$('g-start').addEventListener('click',()=>setTab('sem'),true);
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
