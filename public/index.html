@@ -866,6 +866,12 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 #nue-q{width:100%;margin:4px 0 6px}
 #nus .profc,#nue .profc{max-height:100vh;height:100%;border-radius:22px 22px 0 0;align-content:start}
 .fnu{margin-top:10px}.fnu summary{cursor:pointer;color:var(--mute);font-weight:600;padding:6px 0}
+.mqg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;align-items:stretch}.mqg>.mq{margin:0!important}
+.mq{aspect-ratio:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);margin:0;position:relative}
+.mq .mqe{position:absolute;top:14px;left:16px;font-size:30px}
+.mq b{font-size:18px}.mq .mqk{font-weight:700;color:var(--mute)}.mq.on .mqk{color:var(--ac)}.mq small{color:var(--mute);font-size:12px}
+#mls .profc{max-height:88vh}
+.mlin{background:none;border:0;padding:0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3624,6 +3630,17 @@ $('f-add').addEventListener('click',()=>{const o={};document.querySelectorAll('#
 addFoods=(o=>function(list){if(NUPEND&&list.length===1){list[0].nu=NUPEND;NUPEND=null;document.querySelectorAll('#f-nu-g [data-fnu]').forEach(i=>i.value='');$('f-nu').open=false}o(list)})(addFoods);
 /* ejemplo: el mes de demo trae valores estimados */
 demoMonth=(o=>function(){const D=o();for(const d of Object.values(D.days||{}))for(const f of d.foods||[]){const c=+f.c||(+f.kcal||0)*.5/4,g=+f.g||(+f.kcal||0)*.25/9;f.nu={azu:Math.round(c*.22),fib:Math.round(c*.09*10)/10,sod:Math.round((+f.kcal||0)*1.1),sat:Math.round(g*.33*10)/10,azad:Math.round(c*.08),ca:Math.round((+f.kcal||0)*.4),fe:Math.round((+f.kcal||0)*.006*10)/10}}return D})(demoMonth);
+}
+{/* v30: comidas en cuadrados 2x2, se abren al tocar */
+let MLO=null;
+hvCard=(o=>function(k,d,plan){const m=ML.find(x=>'m-'+x[0]===k);if(!m)return o(k,d,plan);const it=d.foods.filter(f=>f.m===m[0]),s=mSum(it);
+ return `<button class="card mq${it.length?' on':''}" data-mq="${m[0]}"><span class="mqe">${m[1]}</span><b>${m[2]}</b><span class="mqk">${it.length?fmt(s.k)+' kcal':'Vacío'}</span><small>${it.length?fmt(s.p)+'P · '+fmt(s.c)+'C · '+fmt(s.g)+'G':'Tocá para cargar'}</small></button>`})(hvCard);
+renderHV=(o=>function(){o();const el=$('hv');if(!el)return;let g=null;
+ [...el.children].forEach(c=>{if(c.classList.contains('mq')){if(!g){g=document.createElement('div');g.className='mqg';c.before(g)}g.append(c)}else g=null});
+ if(MLO){const m=ML.find(x=>x[0]===MLO);if(m){let plan=null;try{plan=mpDay(new Date(S.sel+'T12:00'))}catch(e){}
+  el.insertAdjacentHTML('beforeend',`<div class="sheet" id="mls"><div class="profc"><div class="phead"><div><h3>${m[1]} ${m[2]}</h3></div><button class="pfx" data-mlx aria-label="Cerrar">✕</button></div>${mealCard(m[0],m[1],m[2],day(S.sel),plan).replace(/^<div class="card ml"><div class="mlh"><div><h3>[^<]*<\/h3>/,'<div class="ml mlin"><div class="mlh"><div>')}</div></div>`);document.body.style.overflow='hidden'}}})(renderHV);
+$('hv').addEventListener('click',e=>{const q=e.target.closest('[data-mq]');if(q){e.stopPropagation();MLO=q.dataset.mq;renderHV();return}
+ if(e.target.id==='mls'||e.target.closest('[data-mlx]')){e.stopPropagation();MLO=null;renderHV();if([...document.querySelectorAll('.sheet')].every(x=>x.hidden||x.id==='mls'))document.body.style.overflow=''}},true);
 }
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
