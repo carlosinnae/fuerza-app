@@ -396,10 +396,10 @@ details.fold.card{margin-top:16px}
 #ph-gal>p,#ph-gal>.empty{grid-column:1/-1}
 .gone{display:none!important}
 /* ===== v20: futurista, flotante, temas de color ===== */
-html[data-ac=lima]{--ac:#c6f432;--a1:#b2e61c;--a2:#dcff6a;--acr:198,244,50;--acink:#0b0b0d}
-html[data-ac=azul]{--ac:#5b9bff;--a1:#3d7bff;--a2:#7cc0ff;--acr:77,140,255;--acink:#fff}
-html[data-ac=violeta]{--ac:#b18cff;--a1:#8b5cf6;--a2:#c9a6ff;--acr:150,110,250;--acink:#fff}
-html[data-ac=blanco]{--ac:#f2f2f4;--a1:#d9d9de;--a2:#ffffff;--acr:230,230,236;--acink:#0b0b0d}
+html[data-ac=lima],html[data-ac=lima][data-theme]{--ac:#c6f432;--a1:#b2e61c;--a2:#dcff6a;--acr:198,244,50;--acink:#0b0b0d}
+html[data-ac=azul],html[data-ac=azul][data-theme]{--ac:#5b9bff;--a1:#3d7bff;--a2:#7cc0ff;--acr:77,140,255;--acink:#fff}
+html[data-ac=violeta],html[data-ac=violeta][data-theme]{--ac:#b18cff;--a1:#8b5cf6;--a2:#c9a6ff;--acr:150,110,250;--acink:#fff}
+html[data-ac=blanco],html[data-ac=blanco][data-theme]{--ac:#f2f2f4;--a1:#d9d9de;--a2:#ffffff;--acr:230,230,236;--acink:#0b0b0d}
 [stroke="#ff7a6e"]{stroke:var(--ac)}[fill="#ff7a6e"]{fill:var(--ac)}
 stop[stop-color="#ff5f6d"],stop[stop-color="#ff7a7f"]{stop-color:var(--a1)}stop[stop-color="#ff9a5a"],stop[stop-color="#ffb36b"],stop[stop-color="#ffc371"]{stop-color:var(--a2)}
 :root,:root[data-theme=light],:root[data-theme=dark]{--bg:#060607;--card:#111113;--line:rgba(255,255,255,.07);--mute:#8e8e97}
@@ -683,12 +683,12 @@ html[data-th=claro] .rxi{background:radial-gradient(60% 55% at 50% 55%,rgba(0,0,
 html[data-th=claro] .petp button{background:rgba(0,0,0,.04)}
 html[data-th=claro] .pvt{background:rgba(0,0,0,.06)}
 /* ===== v22: temas + barra izquierda ===== */
-html[data-th=grafito]{--bg:#1b1c21;--card:#25262c;--line:rgba(255,255,255,.09);--mute:#a2a3ad}
+html[data-th=grafito],html[data-th=grafito][data-theme]{--bg:#1b1c21;--card:#25262c;--line:rgba(255,255,255,.09);--mute:#a2a3ad}
 html[data-th=grafito] body{background:radial-gradient(900px 520px at 85% -12%,rgba(var(--acr),.12) 0%,transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(255,255,255,.05) 0%,transparent 60%),var(--bg)}
 html[data-th=grafito] .card,html[data-th=grafito] .stat,html[data-th=grafito] .wo{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02)),var(--card)}
 html[data-th=grafito] .profc,html[data-th=grafito] .sheetc{background:#202126}
 html[data-th=grafito] nav{background:rgba(40,41,48,.72)!important}
-html[data-th=claro]{color-scheme:light;--bg:#ecebe8;--card:rgba(255,255,255,.82);--ink:#16161a;--mute:#6b6b74;--line:rgba(0,0,0,.09);--blue:#e4e4ea;--rub:#f3f3f5}
+html[data-th=claro],html[data-th=claro][data-theme]{color-scheme:light;--bg:#ecebe8;--card:rgba(255,255,255,.82);--ink:#16161a;--mute:#6b6b74;--line:rgba(0,0,0,.09);--blue:#e4e4ea;--rub:#f3f3f5}
 html[data-th=claro] body{background:#ecebe8 url(fondo-claro.webp) center/cover fixed}
 html[data-th=claro] .card,html[data-th=claro] .stat,html[data-th=claro] .wo{background:rgba(255,255,255,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 14px 34px -18px rgba(0,0,0,.18),inset 0 1px 0 #fff;border-color:rgba(0,0,0,.06)}
 html[data-th=claro] .profc .card{background:#fff}
@@ -802,6 +802,10 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .rxtg{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0;text-align:left}
 .rxch{font-size:26px;color:var(--mute);transition:transform .2s}#rx.on .rxch{transform:rotate(90deg)}
 #rx:not(.on) #rx-tabs,#rx:not(.on) #rx-list{display:none}
+.pfh{cursor:pointer;position:relative;padding-right:30px!important}.pfh::after{content:'›';position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(90deg);font-size:24px;color:var(--mute);transition:transform .2s}
+.pf.shut>.pfh::after{transform:translateY(-50%)}.pf.shut>:not(.pfh){display:none!important}.pf.shut .pfh{margin:0!important}
+.pf.shut .pfh .chips{display:none!important}
+.mhead.pfh.shut::after{transform:translateY(-50%)}.mhead.pfh{padding-right:34px!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3294,6 +3298,15 @@ $('v-progreso').addEventListener('click',e=>{const g=s=>e.target.closest(s);let 
   if(g('[data-pusave]')){const v=+$('pu-v').value;if(!(v>25&&v<400)){toast('Poné un peso válido.');return}day(TODAY).w=v;saveDay(TODAY);if(S.profile){S.profile.w=v;persist('profile',S.profile);loadCalc();renderCalc()}renderAll();renderProgreso();toast('Progreso actualizado ✓');return}
   if(b=g('[data-gopt]')){const t=b.dataset.gopt;if(t==='cpo'){document.querySelector('#pt-seg [data-pt=cpo]').click();return}const x=t==='res-w'?$('m-w'):$('chart');x?.scrollIntoView({behavior:'smooth',block:'center'})}});
 $('rx-tg').onclick=()=>{const on=$('rx').classList.toggle('on');$('rx-tg').setAttribute('aria-expanded',on)};
+/* v25: Progreso plegable */
+const PFO={};
+function pfold(card,key,head){if(!card||!head)return;card.classList.add('pf');head.classList.add('pfh');card.dataset.pfk=key;card.classList.toggle('shut',!PFO[key])}
+function progFolds(){const pv=$('pv');if(pv)pv.querySelectorAll(':scope>.card').forEach(c=>{const h=c.querySelector(':scope>.hrow')||c.querySelector(':scope>h3');const t=h?.textContent||'';if(/Semana/.test(t))pfold(c,'sem',h);else if(/Más entrenado/.test(t))pfold(c,'mus',h)});
+  const sm=$('sum30');if(sm)pfold(sm,'s30',sm.querySelector(':scope>.hrow'));
+  const mh=document.querySelector('#v-progreso .mhead'),mc=mh?.nextElementSibling;if(mh&&mc){mh.classList.add('pfh');mh.dataset.pfk='mes';mh.classList.toggle('shut',!PFO.mes);mc.hidden=!PFO.mes;mh.querySelector('.chips').hidden=!PFO.mes}
+  const wc=$('m-w')?.closest('.card');if(wc)pfold(wc,'pes',wc.querySelector(':scope>h3'))}
+{const _rpg3=renderProgreso;renderProgreso=function(){_rpg3();progFolds()}}
+$('v-progreso').addEventListener('click',e=>{const h=e.target.closest('.pfh');if(!h||e.target.closest('button:not(.pfh),a,input,select'))return;const k=(h.dataset.pfk||h.closest('[data-pfk]')?.dataset.pfk);if(!k)return;PFO[k]=!PFO[k];progFolds();if(k==='mes'&&PFO.mes)setTimeout(()=>{try{drawChart()}catch(x){}},30)});
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
