@@ -806,6 +806,16 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .pf.shut>.pfh::after{transform:translateY(-50%)}.pf.shut>:not(.pfh){display:none!important}.pf.shut .pfh{margin:0!important}
 .pf.shut .pfh .chips{display:none!important}
 .mhead.pfh.shut::after{transform:translateY(-50%)}.mhead.pfh{padding-right:34px!important}
+#dys .profc{max-height:100vh;height:100%;border-radius:22px 22px 0 0;align-content:start}
+#dys .phead h3 .tag{font-size:12px;vertical-align:middle}
+.dyg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dyc{display:grid;align-content:start;gap:4px;text-align:left;padding:0 0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.dyc>b{padding:4px 12px 0;font-size:15px;line-height:1.25}.dyc>small{padding:0 12px;color:var(--mute);font-weight:700}
+.dyc .lxi{position:relative;height:110px}.dyp{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--og,var(--ac));color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px}
+.dyadd .lxi{background:transparent;border-bottom:1px dashed var(--line)}.dyadd .lxi b{font-size:34px;color:var(--ac)}
+.dyh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.dyh input{width:auto}
+.exk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.exk div{background:rgba(127,127,127,.08);border-radius:14px;padding:10px 4px}.exk b{display:block;font-size:17px}.exk small{color:var(--mute);font-size:11px}
+.exn{margin:0}.exsm{zoom:.8}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -872,6 +882,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <div class="card noai-only"><h3>Copia de seguridad</h3><p class="sub">Tus datos se guardan en este celular. Descargá una copia de vez en cuando: si cambiás de celular o borrás el navegador, la restaurás y no perdés nada.</p>
     <div class="chips"><button class="btn red" id="bk-dl">Descargar copia</button><label class="btn ghost" for="bk-in" style="cursor:pointer">Restaurar copia</label><input id="bk-in" type="file" accept=".json,application/json" hidden></div><p class="status" id="bk-st"></p></div>
 </div></div>
+<div class="sheet" id="dys" hidden><div class="profc" id="dys-b" role="dialog" aria-label="Día de entreno"></div></div>
 <div class="sheet" id="exs" hidden><div class="profc" id="exs-b" role="dialog" aria-label="Ejercicio"></div></div>
 <div class="sheet" id="rxs" hidden><div class="profc" id="rxs-b" role="dialog" aria-label="Receta"></div></div>
 <main>
@@ -3307,6 +3318,35 @@ function progFolds(){const pv=$('pv');if(pv)pv.querySelectorAll(':scope>.card').
   const wc=$('m-w')?.closest('.card');if(wc)pfold(wc,'pes',wc.querySelector(':scope>h3'))}
 {const _rpg3=renderProgreso;renderProgreso=function(){_rpg3();progFolds()}}
 $('v-progreso').addEventListener('click',e=>{const h=e.target.closest('.pfh');if(!h||e.target.closest('button:not(.pfh),a,input,select'))return;const k=(h.dataset.pfk||h.closest('[data-pfk]')?.dataset.pfk);if(!k)return;PFO[k]=!PFO[k];progFolds();if(k==='mes'&&PFO.mes)setTimeout(()=>{try{drawChart()}catch(x){}},30)});
+/* v26: día de entreno en pantalla propia, ejercicios en cuadros y video arriba */
+let DYS=null;
+function exIco(n){const m=V3.musOf(n);return bodyIco(m.length?m:['abdomen'])}
+function openDayPage(dn){DYS=dn;renderDayPage();$('dys').hidden=false;document.body.style.overflow='hidden';$('dys-b').scrollTop=0}
+function closeDayPage(){$('dys').hidden=true;DYS=null;document.body.style.overflow=''}
+function renderDayPage(){const dn=DYS;if(!dn)return;const d=pday(dn),rest=isRest(d),c=dayCost(d);
+  $('dys-b').innerHTML=`<div class="phead"><div><h3>${esc(dn)}${dn===TODAYN?' <span class="tag">Hoy</span>':''}</h3><small class="status">${esc(d.tipo)}${d.ejercicios.length?' · '+d.ejercicios.length+' ej. · '+Math.round(c.min)+' min · '+fmt(c.kcal)+' kcal':''}</small></div><button class="pfx" data-dyx="1" aria-label="Cerrar">✕</button></div>
+  ${d.ejercicios.length&&!rest?`<button class="btn red xl" data-dygo="1">▶ Entrenar ${dn===TODAYN?'ahora':'este día'}</button>`:''}
+  <div class="dyg">${d.ejercicios.map((e,i)=>`<button class="dyc" data-dye="${i}"><span class="lxi">${exIco(e.n)}<i class="dyp">▶</i></span><b>${esc(e.n)}</b><small>${esc(e.s)}×${esc(String(e.r).replace(/ por (pierna|brazo|lado)/,''))}</small></button>`).join('')}<button class="dyc dyadd" data-dyadd="1"><span class="lxi"><b>＋</b></span><b>Agregar ejercicio</b><small>De la biblioteca</small></button></div>
+  ${rest?'':`<div class="dyh"><label for="dy-h">⏰ Hora de entreno</label><input type="time" id="dy-h" value="${hora(dn)}"></div>`}`;
+  const h=$('dy-h');if(h)h.onchange=()=>{S.prefs.horas={...(S.prefs.horas||{}),[dn]:h.value};savePrefs();renderAll()}}
+function openPlanEx(dn,i){const e=pday(dn).ejercicios[i];if(!e)return;const t=tecStatic(e.n),c=exCost(e),k=dn+'|'+i;
+  $('exs-b').innerHTML=`<div class="phead"><div><h3>${esc(e.n)}</h3><small class="status">${esc(dn)}</small></div><button class="pfx" data-exx="1" aria-label="Cerrar">✕</button></div>
+  ${noVid(e.n)?'<div class="lxnv">'+bodyIco(['cuello'])+'<p>Todavía sin video 3D.</p></div>':`<div class="v3" id="lib3d"><span class="v3t">${esc(e.n)}</span></div>`}
+  <div class="exk"><div><b>${esc(e.s)}</b><small>series</small></div><div><b>${esc(String(e.r).replace(/ por (pierna|brazo|lado)/,''))}</b><small>reps</small></div><div><b>${e.d&&e.d!=='-'?esc(e.d):'–'}</b><small>descanso</small></div><div><b>${c.kcal}</b><small>kcal</small></div></div>
+  ${e.nota?`<p class="status exn">💡 ${esc(e.nota)}</p>`:''}
+  <div class="exsm">${t?techHTML(t):'<p class="status">Sin explicación todavía.</p>'}</div>
+  <button class="btn ghost" data-pxrm="${k}" style="width:100%;margin-top:6px">Quitar del ${esc(dn.toLowerCase())}</button>`;
+  $('exs').hidden=false;$('exs-b').scrollTop=0;if(!noVid(e.n))V3.mount($('lib3d'),e.n,'video')}
+$('exs').addEventListener('click',e=>{const b=e.target.closest('[data-pxrm]');if(!b)return;e.stopPropagation();const [dn,i]=b.dataset.pxrm.split('|'),d=planDay(dn),x=d.ejercicios.splice(+i,1)[0];if(!d.ejercicios.length)d.tipo='Descanso';persist('plan',S.plan);closeEx();toast((x?.n||'Ejercicio')+' quitado');renderAll();renderDayPage()},true);
+$('dys').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
+  if(e.target===$('dys')||g('[data-dyx]')){closeDayPage();return}
+  if(b=g('[data-dye]')){openPlanEx(DYS,+b.dataset.dye);return}
+  if(g('[data-dyadd]')){const dn=DYS;closeDayPage();LIB.target=dn;LIB.added=0;LIB.g=null;LIB.q='';LIB.f='rec';setTab('lib');window.scrollTo({top:0,behavior:'smooth'});return}
+  if(g('[data-dygo]')){const dn=DYS;closeDayPage();setTab('sem');startGuide(dn);return}});
+$('week').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(!o)return;e.stopPropagation();e.preventDefault();openDayPage(o.dataset.open)},true);
+$('today-wo').onclick=e=>{const b=e.target.closest('[data-tw]');if(!b)return;const [dn,i]=b.dataset.tw.split('|');openPlanEx(dn,+i)};
+openDay=null;
+{const _rw5=renderWeek;renderWeek=function(){if(openDay){const d=openDay;openDay=null;if(location.hash==='#entreno')setTimeout(()=>openDayPage(d),150)}_rw5()}}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
