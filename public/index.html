@@ -872,6 +872,14 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 #v-comida .cms{display:none}#v-comida[data-cm=rx] #rx,#v-comida[data-cm=mp] #mp,#v-comida[data-cm=diet] .cms[data-cms=diet],#v-comida[data-cm=cal] .cms[data-cms=cal]{display:block}
 #v-comida:not([data-cm=""]) .cmq,#v-comida:not([data-cm=""]) .cmt{display:none}
 #v-comida .cmb{display:none;margin:0 0 12px}#v-comida:not([data-cm=""]) .cmb{display:inline-flex}
+.cmsq{padding:0!important;justify-content:flex-start;gap:0;aspect-ratio:auto!important;min-height:170px}
+.cmim{position:relative;display:block;width:100%;height:86px;flex:none;background:radial-gradient(48% 52% at 50% 58%,rgba(255,255,255,.92) 0 60%,rgba(255,255,255,0) 62%),radial-gradient(130% 120% at 25% 0%,color-mix(in srgb,var(--cb) 55%,#fff),var(--cb));overflow:hidden}
+.cmim::after{content:'';position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(0deg,rgba(0,0,0,.16),transparent)}
+.cmim i{position:absolute;font-style:normal;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.cmim .c1{font-size:52px;left:50%;top:56%;transform:translate(-50%,-50%)}
+.cmim .c2{font-size:28px;left:12%;top:14%;transform:rotate(-14deg)}
+.cmim .c3{font-size:28px;right:10%;bottom:10%;transform:rotate(12deg)}
+.cmtx{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;min-width:0;width:100%;box-sizing:border-box}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3637,7 +3645,8 @@ demoMonth=(o=>function(){const D=o();for(const d of Object.values(D.days||{}))fo
  V.insertAdjacentHTML('afterbegin','<h2 class="vt cmt">Comida</h2><div class="cmq" id="cmq"></div><button class="btn ghost cmb" id="cm-back" type="button">← Comida</button>');
  let CM=null;
  const sub=(k,id)=>{if(k==='rx')return (typeof RX!=='undefined'?Object.values(RX).reduce((a,x)=>a+x.length,0):'')+' recetas';const t=$(id)?.textContent.trim()||'',m=t.match(/([\d.]+) kcal/);if(m&&(k==='mp'||k==='cal'))return m[1]+' kcal/día';return t.length>34?t.slice(0,32)+'…':t};
- window.cmRender=function(){V.dataset.cm=CM||'';$('cmq').innerHTML=S4.map(([k,e,n,,id])=>`<button class="card cmsq" data-cmo="${k}"><span class="mqe">${e}</span><b>${n}</b><small>${esc(sub(k,id))}</small></button>`).join('');
+ window.cmRender=function(){V.dataset.cm=CM||'';const ART={rx:['#3f9d5a','🥗','🍝','🥑'],mp:['#e8833a','🍳','🍗','🥛'],diet:['#7a9e2e','🥑','🥦','🍎'],cal:['#e5484d','🔥','🍔','⚖️']};
+  $('cmq').innerHTML=S4.map(([k,e,n,,id])=>{const [c,a1,a2,a3]=ART[k];return `<button class="card cmsq" data-cmo="${k}"><span class="cmim" style="--cb:${c}"><i class="c1">${a1}</i><i class="c2">${a2}</i><i class="c3">${a3}</i></span><span class="cmtx"><b>${n}</b><small>${esc(sub(k,id))}</small></span></button>`}).join('');
   S4.forEach(([k,,,el])=>{if(k===CM){if(el.tagName==='DETAILS')el.open=true;else{el.classList.add('on');$('rx-tg')?.setAttribute('aria-expanded','true')}}})};
  window.cmOpen=k=>{CM=k;cmRender();scrollTo(0,0)};
  V.addEventListener('click',e=>{const b=e.target.closest('[data-cmo]');if(b){cmOpen(b.dataset.cmo);return}if(e.target.closest('#cm-back')){CM=null;cmRender();scrollTo(0,0)}});
