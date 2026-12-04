@@ -2163,7 +2163,7 @@ const KEYS_S=['profile','plan','prefs','days','favs','sup','med','fotos'];
 async function startDemo(){
   if(DEMO)return;try{await storeP}catch(e){}
   DEMO={};for(const k of KEYS_S)DEMO[k]=S[k];const D=demoMonth();for(const k of KEYS_S)S[k]=D[k];
-  document.body.classList.add('demo');if(new Date().getDate()<15)mon.setMonth(mon.getMonth()-1);$('demo-bar').hidden=false;loadCalc();renderCalc();renderAll();location.hash='progreso';setTimeout(()=>$('sum30').scrollIntoView({behavior:'smooth'}),80);
+  document.body.classList.add('demo');if(new Date().getDate()<15)mon.setMonth(mon.getMonth()-1);$('demo-bar').hidden=false;loadCalc();renderCalc();renderAll();location.hash='hoy';setTimeout(()=>window.scrollTo({top:0}),80);
   toast('Modo demo: un mes simulado. No se guarda nada.');
 }
 function endDemo(){if(!DEMO)return;for(const k of KEYS_S)S[k]=DEMO[k];DEMO=null;$('demo-bar').hidden=true;{const n=new Date();mon.setFullYear(n.getFullYear(),n.getMonth(),1)}document.body.classList.remove('demo');loadCalc();renderCalc();renderAll();toast('Volviste a tus datos reales.')}
