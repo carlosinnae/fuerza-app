@@ -880,6 +880,14 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .cmim .c2{font-size:28px;left:12%;top:14%;transform:rotate(-14deg)}
 .cmim .c3{font-size:28px;right:10%;bottom:10%;transform:rotate(12deg)}
 .cmtx{display:flex;flex-direction:column;gap:2px;padding:10px 14px 12px;min-width:0;width:100%;box-sizing:border-box}
+/* calendario de Progreso: lo que comiste de verdad */
+.calg button small.ck2{font:600 10px/1 Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.calf{margin:4px 0 12px}.calf h4{margin:12px 0 6px;font-size:15px}
+.calf .mac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.calf .mac div{border-radius:12px;padding:8px;background:rgba(255,255,255,.04);text-align:center}.calf .mac b{display:block;font-size:16px;white-space:nowrap}.calf .mac small{color:var(--mute);font-size:12px}
+.calf .ml{border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03);margin-top:6px}
+.calf .ml .hd{display:flex;justify-content:space-between;gap:8px;font-weight:600}.calf .ml ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.calf .ml li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:0;background:none}.calf .ml li span{color:var(--mute);white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3654,6 +3662,20 @@ demoMonth=(o=>function(){const D=o();for(const d of Object.values(D.days||{}))fo
  renderAll=(o=>function(){o();cmRender()})(renderAll);
  addEventListener('hashchange',()=>{if(location.hash==='#comida'&&!window.__cmKeep){CM=null;cmRender()}});
  cmRender()}
+
+/* calendario de Progreso: muestra lo que anotaste que comiste (no el plan) */
+{const _rc=renderCal;renderCal=function(){_rc();
+  document.querySelectorAll('#cal-g [data-cal]').forEach(b=>{const d=S.days[b.dataset.cal],k=d?(d.foods||[]).reduce((a,f)=>a+(+f.kcal||0),0):0;if(k&&!b.querySelector('.ck2'))b.insertAdjacentHTML('beforeend',`<small class="ck2">${fmt(k)}</small>`)});
+  const box=$('cal-d');if(!box||!CAL.sel||!box.innerHTML)return;
+  const L=(S.days[CAL.sel]?.foods)||[],s=mSum(L),goal=target();
+  let h='<div class="calf"><h4>🍽️ Lo que comiste</h4>';
+  if(!L.length)h+='<p class="status" style="margin:0">No anotaste comidas este día.</p>';
+  else{h+=`<div class="mac"><div><b>${fmt(s.k)}</b><small>kcal</small></div><div><b>${fmt(s.p)} g</b><small>proteína</small></div><div><b>${fmt(s.c)} g</b><small>carbos</small></div><div><b>${fmt(s.g)} g</b><small>grasas</small></div></div>`;
+    const groups=[...ML.map(([k,e,n])=>[e+' '+n,L.filter(f=>f.m===k)]),['🥄 Otras comidas',L.filter(f=>!f.m||!ML.some(x=>x[0]===f.m))]].filter(g=>g[1].length);
+    h+=groups.map(([n,fs])=>`<div class="ml"><div class="hd"><span>${n}</span><span>${fmt(mSum(fs).k)} kcal</span></div><ul>${fs.map(f=>{const [nm,por]=splitPor(f.n);return `<li><b style="font-weight:500">${esc(nm)}${por?` <small class="status">${esc(por)}</small>`:''}</b><span>${fmt(f.kcal)} kcal${+f.p?' · '+fmt(f.p)+' g prot':''}</span></li>`}).join('')}</ul></div>`).join('')}
+  h+='</div>';
+  const st=[...box.querySelectorAll('p.status')].find(p=>/^Comida:/.test(p.textContent));if(st)st.insertAdjacentHTML('afterend',h);else box.insertAdjacentHTML('beforeend',h);
+}}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
