@@ -823,6 +823,27 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .pxr input{min-height:40px;padding:6px 8px;text-align:center;font-weight:700}.pxr b{text-align:center}
 .pxhd{font-size:11px;color:var(--mute);font-weight:700;padding:0}.pxhd span{text-align:center}
 .pxr.ok{background:rgba(79,212,138,.1);border-radius:12px}.pxr .ck{width:38px;height:38px}
+/* ===== herramientas nuevas (tl): discos, gasto real, armame el de hoy ===== */
+.tlbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.tlbar .btn{flex:1 1 180px;font-size:15px}
+.tlm{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.tlc{background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;padding:20px 16px max(20px,env(safe-area-inset-bottom));width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:10px}
+.tlc h3{margin:0;font-size:20px}.tlc .sub{margin:0}.tlc .tlclose{width:100%;margin-top:6px}
+.tlres{font:700 clamp(24px,6vw,32px)/1.15 Inter,system-ui,sans-serif;margin:4px 0}
+.tlbb{display:flex;align-items:center;height:120px;padding:8px 0;overflow:hidden}
+.tlbb .sl{flex:0 0 auto;width:34px;height:12px;background:#9a9aa3;border-radius:3px}
+.tlbb .cl{flex:0 0 auto;width:10px;height:30px;background:#c9c9cf;border-radius:3px}
+.tlbb .pl{flex:0 0 auto;width:16px;margin-right:3px;border-radius:4px;display:flex;align-items:center;justify-content:center;font:700 10px Inter,sans-serif;color:#111;writing-mode:vertical-rl}
+.tlbb .rod{flex:1 1 auto;height:10px;background:#7d7d86;border-radius:3px}
+.tlbig{font:700 clamp(30px,8vw,44px)/1.05 Inter,system-ui,sans-serif;margin:6px 0 2px;white-space:nowrap}
+.tlck{border:1px solid var(--ac,var(--red));border-radius:14px;padding:14px;margin-top:14px;display:grid;gap:8px}.tlck p{margin:0}
+.tlck .chips .btn{flex:1 1 140px}
+.tleq{display:flex;flex-wrap:wrap;gap:8px}.tleq button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.tleq button[aria-pressed=true]{background:var(--ac,var(--red));border-color:transparent;color:#fff}
+.tlex{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tlex li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tlex li .n{flex:1 1 auto;min-width:0}.tlex li .n b{display:block}.tlex li small{color:var(--mute)}
+.tlex li .btn{flex:0 0 auto;min-height:40px;padding:8px 12px;font-size:14px}
+.tlmus{display:flex;flex-wrap:wrap;gap:6px}.tlmus span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(79,212,138,.15)}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -853,6 +874,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   </nav>
 </header>
 <button id="navh" type="button" aria-label="Mostrar menú">›</button>
+<div class="tlm" id="tlm" hidden><div class="tlc" id="tlc" role="dialog" aria-modal="true" aria-label="Herramienta"></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="sheet" id="slp" hidden><div class="sheetc" role="dialog" aria-label="Sueño"><h3 style="margin:4px">¿Cuánto dormiste?</h3><label for="sl-h">Horas</label><input id="sl-h" type="number" step="0.5" min="0" max="16" inputmode="decimal" placeholder="7.5"><label for="sl-q">¿Cómo dormiste?</label><select id="sl-q"><option value="1">Muy mal</option><option value="2">Mal</option><option value="3" selected>Normal</option><option value="4">Bien</option><option value="5">Excelente</option></select><button id="sl-ok" class="btn red">Guardar</button><button data-slx="1" class="qx">Cancelar</button></div></div>
 <div class="sheet" id="petn" hidden><div class="sheetc" role="dialog" aria-label="Nombre de tu mascota"><h3 style="margin:4px">¿Cómo se llama tu compañero?</h3><input id="pet-name" maxlength="16" placeholder="Tito"><button id="petn-ok" class="btn red">Guardar</button><button data-pnx="1" class="qx">Cancelar</button></div></div>
@@ -979,6 +1001,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <p class="sub" id="wk-sub"></p>
   <div class="card guide" id="guide" hidden></div>
   <div class="week" id="week"></div>
+  <div class="tlbar"><button type="button" class="btn ghost" id="tl-arm">⚡ Armame el de hoy</button><button type="button" class="btn ghost" id="tl-disc">🏋️ Calculadora de discos</button></div>
   <details class="card fold" id="recf"><summary><span><h3>💪 Recuperación</h3><small class="status" id="rec-sum"></small></span></summary><div class="recm" id="rec"></div></details>
   <div class="grid" style="margin-top:28px" id="log-area" hidden>
     <div>
@@ -1082,7 +1105,8 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
   <div class="seg" id="pt-seg" role="tablist"><button data-pt="res" aria-selected="true">Resumen</button><button data-pt="cal">Calendario</button><button data-pt="fza">Fuerza</button><button data-pt="cpo">Cuerpo</button><button data-pt="log">Logros</button></div>
   <div class="ptab" data-ptab2="res">
   <div id="pv"></div>
-  <div class="card" id="sum30"></div>
+  <div class="card" id="tl-gasto"></div>
+   <div class="card" id="sum30"></div>
   <div class="row mhead">
     <h3 id="m-title">Progreso</h3><button type="button" class="why-b" data-why2 aria-label="¿Qué muestra el gráfico?">ⓘ</button>
     <div class="chips" style="flex:0 0 auto"><button class="btn ghost" id="m-prev" aria-label="Mes anterior">‹</button><button class="btn ghost" id="m-next" aria-label="Mes siguiente">›</button></div>
@@ -3376,6 +3400,112 @@ $('exs').addEventListener('click',e=>{const ok=e.target.closest('[data-pxok]'),m
   day(TODAY).sets.push({ex:ex.n,kg,reps,sets:1});saveDay(TODAY);navigator.vibrate?.(40);
   if(kg>0&&best>0&&kg>best)toast('🏆 ¡Récord! '+String(kg).replace('.',',')+' kg en '+ex.n);else toast('Serie guardada ✓');
   PXT=Date.now()+restSec(ex.d)*1000;if(PXX)PXX=Math.max(0,PXX-1);rePX();renderAll()},true);
+/* ===== herramientas nuevas (tl): discos, gasto real, armame el de hoy ===== */
+let tlPrevOv='';
+function tlOpen(html,label){$('tlc').innerHTML=html+'<button type="button" class="btn ghost tlclose" data-tlx="1">Cerrar</button>';$('tlc').setAttribute('aria-label',label||'Herramienta');if($('tlm').hidden)tlPrevOv=document.body.style.overflow;$('tlm').hidden=false;document.body.style.overflow='hidden';$('tlc').scrollTop=0}
+function tlClose(){$('tlm').hidden=true;document.body.style.overflow=tlPrevOv}
+$('tlm').addEventListener('click',e=>{if(e.target.id==='tlm'||e.target.closest('[data-tlx]'))tlClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tlm').hidden)tlClose()});
+const tlN=n=>(Math.round(n*100)/100).toLocaleString('es-AR');
+
+/* 1. calculadora de discos: tlPlates(kg) abre su propia hoja */
+const TLP=[25,20,15,10,5,2.5,1.25],TLPC={25:'#e5484d',20:'#3e7bfa',15:'#f5c542',10:'#3fb950',5:'#f2f2f4',2.5:'#8a8a94',1.25:'#c4c4cc'};
+function tlPlateCalc(kg,bar){let side=(kg-bar)/2;const out=[];if(side<0)return {out,left:side};for(const p of TLP)while(side>=p-1e-9){out.push(p);side=Math.round((side-p)*1000)/1000}return {out,left:side}}
+function tlPlates(kg){
+  const bar=+S.prefs.tlBar||20;kg=+kg||+S.prefs.tlKg||60;
+  tlOpen(`<h3>Calculadora de discos</h3><p class="sub">Escribí el peso total y te digo qué discos poner de cada lado.</p>
+  <div class="row"><div><label for="tl-kg">Peso total (kg)</label><input id="tl-kg" type="number" inputmode="decimal" step="0.5" min="0" value="${kg}"></div><div><label for="tl-bar">Barra</label><select id="tl-bar">${[20,15,10].map(b=>`<option value="${b}" ${b===bar?'selected':''}>${b} kg</option>`).join('')}</select></div></div>
+  <div id="tl-pr" aria-live="polite"></div>`,'Calculadora de discos');
+  const draw=()=>{const k=+$('tl-kg').value||0,b=+$('tl-bar').value,r=tlPlateCalc(k,b),el=$('tl-pr');
+    if(k<b){el.innerHTML=`<p class="tlres">Solo la barra pesa ${b} kg</p><p class="sub">Poné un peso mayor a ${b} kg.</p>`;return}
+    const per=r.out.reduce((a,p)=>a+p,0),real=b+per*2;
+    el.innerHTML=`<p class="tlres">${r.out.length?'Por lado: '+r.out.map(tlN).join(' + '):'Solo la barra'}</p>`+
+      (r.left>0.001?`<p class="sub">No sale justo con discos comunes. Lo más cercano es ${tlN(real)} kg.</p>`:`<p class="sub">Total: ${tlN(real)} kg (barra de ${b} kg${r.out.length?' + '+tlN(per)+' kg de cada lado':''}).</p>`)+
+      `<div class="tlbb" aria-hidden="true"><span class="sl"></span><span class="cl"></span>${r.out.map(p=>`<span class="pl" style="height:${Math.round(40+60*p/25)}%;background:${TLPC[p]}">${tlN(p)}</span>`).join('')}<span class="rod"></span></div>`};
+  $('tl-kg').oninput=draw;$('tl-kg').onchange=()=>{S.prefs.tlKg=+$('tl-kg').value||60;savePrefs()};
+  $('tl-bar').onchange=()=>{S.prefs.tlBar=+$('tl-bar').value;savePrefs();draw()};draw();
+}
+window.tlPlates=tlPlates;
+
+/* 2. gasto calórico real + resumen de los lunes (en Progreso) */
+function tlWeekAvg(from){const v=[];for(let i=from;i<from+7;i++){const d=new Date();d.setDate(d.getDate()-i);const w=+(S.days[ymd(d)]?.w);if(w)v.push(w)}return {avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:0,n:v.length}}
+function tlMonday(){const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)}
+function renderTlGasto(){
+  const el=$('tl-gasto');if(!el)return;
+  const a=adaptive(),cur=target(),on=S.prefs.adapt!==false,now=tlWeekAvg(0),prev=tlWeekAvg(7),dw=now.n&&prev.n?now.avg-prev.avg:null;
+  let h='<h3>🔥 Tu gasto real</h3>',sug=null;
+  if(!S.profile)h+='<p class="sub">Completá tu perfil (peso, altura y objetivo) para calcularlo.</p>';
+  else if(!a.ok)h+=`<p class="sub">Lo calculo con tu peso y lo que comés de verdad. Me faltan datos de las últimas 4 semanas: llevás ${Math.min(a.w,6)} de 6 pesadas y ${Math.min(a.f,10)} de 10 días con comidas anotadas.</p>`;
+  else{const f=calc(S.profile).tdee,t=Math.min(f*1.25,Math.max(f*.75,a.tdee));sug=Math.round(t*(1+S.profile.goal)/10)*10;
+    h+=`<div class="tlbig">${fmt(a.tdee)} kcal</div><p class="sub">Es lo que gastás por día según tu peso y lo que comiste en las últimas 4 semanas. La fórmula decía ${fmt(f)}.</p>`}
+  if(now.n)h+=`<div class="kpis"><div class="kpi"><b>${tlN(now.avg.toFixed(1))} kg</b><small>promedio semanal</small></div><div class="kpi"><b>${dw==null?'–':(dw>0?'+':'')+tlN(dw.toFixed(1))+' kg'}</b><small>vs. semana pasada</small></div><div class="kpi"><b>${fmt(cur)}</b><small>objetivo hoy</small></div></div>`;
+  if(now.n<3)h+=`<p class="sub" style="margin-top:12px">Pesate al menos 3 veces por semana para que el número sea confiable (esta semana: ${now.n}).</p><div class="row" style="align-items:center"><input id="tl-w" type="number" step="0.1" inputmode="decimal" placeholder="Tu peso de hoy (kg)" value="${S.days[TODAY]?.w||''}" aria-label="Tu peso de hoy en kg"><button type="button" class="btn red" id="tl-wok" style="flex:0 0 auto">Anotar</button></div>`;
+  const wk=tlMonday();
+  if(sug&&S.prefs.tlWk!==wk){
+    const txt=dw==null?'':`Esta semana ${Math.abs(dw)<0.05?'mantuviste el peso':(dw<0?'bajaste ':'subiste ')+tlN(Math.abs(dw).toFixed(1))+' kg'}. `;
+    h+=`<div class="tlck"><b>Resumen de la semana</b><p>${txt}Con tu gasto real, tu objetivo sería <b>${fmt(sug)} kcal</b> por día.${on?' Ya lo estás usando, porque tenés activado el ajuste automático.':' Hoy usás '+fmt(cur)+' kcal.'}</p><div class="chips">${on?'<button type="button" class="btn red" data-tlwk="ok">Entendido</button>':'<button type="button" class="btn red" data-tlwk="on">Usar mi gasto real</button><button type="button" class="btn ghost" data-tlwk="ok">Ahora no</button>'}</div></div>`}
+  el.innerHTML=h;
+  if($('tl-wok'))$('tl-wok').onclick=()=>{const v=+String($('tl-w').value).replace(',','.');if(!(v>25&&v<350)){toast('Escribí tu peso en kg, por ejemplo 72,5.');return}day(TODAY).w=v;saveDay(TODAY);toast('Peso anotado ✓');renderAll();renderTlGasto()};
+  el.querySelectorAll('[data-tlwk]').forEach(b=>b.onclick=()=>{if(b.dataset.tlwk==='on'){S.prefs.adapt=true;toast('Listo: tu objetivo ahora sigue tu gasto real ✓')}S.prefs.tlWk=wk;savePrefs();renderAll();renderTlGasto()});
+}
+window.addEventListener('hashchange',()=>setTimeout(renderTlGasto,0));
+document.addEventListener('click',()=>{if(!$('v-progreso').hidden)setTimeout(renderTlGasto,0)});
+
+/* 3. armame el de hoy: según músculos recuperados y tu equipo */
+const TLEQ=[['barra','Barra y discos'],['manc','Mancuernas'],['maq','Máquinas'],['polea','Poleas'],['fija','Barra de dominadas y paralelas'],['banda','Bandas']];
+const TLPRE={gym:['barra','manc','maq','polea','fija','banda'],casa:['manc','banda'],cuerpo:[]};
+const tlEqOf=eq=>{const e=norm(eq);return /^barra( z)?$|disco/.test(e)?'barra':/mancuerna/.test(e)?'manc':/maquina/.test(e)?'maq':/polea/.test(e)?'polea':/barra fija|paralela/.test(e)?'fija':/banda/.test(e)?'banda':/cinta|bici/.test(e)?'maq':''};
+const TLMUS={cuad:['cuadriceps'],post:['gluteos','femorales'],pecho:['pecho'],espalda:['espalda'],hombros:['hombros'],biceps:['biceps'],triceps:['triceps'],abs:['abdomen'],gemelos:['gemelos']};
+const TLBIG=['cuad','post','pecho','espalda','hombros'],TLPAIR={pecho:['triceps','abs'],espalda:['biceps','abs'],hombros:['triceps','abs'],cuad:['gemelos','abs'],post:['gemelos','abs']};
+let TLA=null;
+function tlEq(){return Array.isArray(S.prefs.tlEq)?S.prefs.tlEq:TLPRE.gym}
+function tlCands(g){const eq=tlEq(),myl=LVN[level()]||2,fav=S.prefs.exFav||[];
+  return LIBX.filter(x=>x.g===g&&x.lv<=myl&&(!tlEqOf(x.eq)||eq.includes(tlEqOf(x.eq)))).sort((a,b)=>(fav.includes(b.n)-fav.includes(a.n))||(b.rec-a.rec)||(b.pop-a.pop))}
+function tlBuild(min){
+  const rec=recovery(),last={};
+  for(const k of Object.keys(S.days).sort())for(const s of S.days[k].sets||[])for(const m of V3.musOf(s.ex))last[m]=k;
+  const score=g=>Math.min(...TLMUS[g].map(m=>rec[m]??100)),ago=g=>TLMUS[g].map(m=>last[m]||'').sort()[0]||'';
+  const order=gs=>gs.filter(g=>tlCands(g).length).sort((a,b)=>(score(b)-score(a))||(ago(a)<ago(b)?-1:ago(a)>ago(b)?1:0));
+  const big=order(TLBIG),n=min<=30?4:min<=45?5:6,plan=[],used=new Set();
+  const take=(g,k)=>{for(const x of tlCands(g)){if(plan.filter(p=>p.g===g).length>=k)break;if(!used.has(x.n)){used.add(x.n);plan.push({g,x,alt:0})}}};
+  const p1=big[0],p2=big[1];if(p1)take(p1,2);if(p2)take(p2,n>=5?2:1);
+  const acc=order([...new Set([...(TLPAIR[p1]||[]),...(TLPAIR[p2]||[]),'abs'])]).filter(g=>score(g)>=60);
+  for(const g of acc){if(plan.length>=n)break;take(g,1)}
+  for(const g of big.slice(2)){if(plan.length>=n)break;take(g,1)}
+  return {min,plan,tired:p1&&score(p1)<50,groups:[...new Set(plan.map(p=>p.g))]};
+}
+function tlArmar(){if(!TLA)TLA=tlBuild(+S.prefs.tlMin||45);renderTlArm()}
+function renderTlArm(){
+  const eq=tlEq(),A=TLA,gname=g=>LIBG.find(x=>x[0]===g)?.[1]||g,bak=S.prefs.tlBak;
+  const rows=A.plan.map((p,i)=>{const sg=suggest(p.x.n,p.x.r);return `<li><span class="n"><b>${esc(p.x.n)}</b><small>${p.x.s} series × ${esc(p.x.r)} reps · descanso ${esc(p.x.d)}${sg?' · '+tlN(sg.kg)+' kg':''}</small></span><button type="button" class="btn ghost" data-tlsw="${i}" aria-label="Cambiar ${esc(p.x.n)}">Cambiar</button></li>`}).join('');
+  tlOpen(`<h3>⚡ Armame el de hoy</h3><p class="sub">Elijo los músculos más descansados y ejercicios que puedas hacer con tu equipo.</p>
+  <label>¿Cuánto tiempo tenés?</label><div class="tleq">${[30,45,60].map(m=>`<button type="button" data-tlmin="${m}" aria-pressed="${A.min===m}">${m} min</button>`).join('')}</div>
+  <label>Tu equipo</label><div class="tleq">${[['gym','Gimnasio completo'],['casa','Casa con mancuernas'],['cuerpo','Solo peso corporal']].map(([k,t])=>`<button type="button" data-tlpre="${k}" aria-pressed="${TLPRE[k].length===eq.length&&TLPRE[k].every(x=>eq.includes(x))}">${t}</button>`).join('')}</div>
+  <details${S.prefs.tlEqOpen?' open':''} id="tl-eqd"><summary class="status">Elegir uno por uno</summary><div class="tleq" style="margin-top:8px">${TLEQ.map(([k,t])=>`<button type="button" data-tleq="${k}" aria-pressed="${eq.includes(k)}">${t}</button>`).join('')}</div></details>
+  ${A.tired?'<p class="sub" style="color:var(--yel)">Tus músculos grandes todavía están cansados. Si podés, hoy descansá o hacelo más liviano.</p>':''}
+  ${A.plan.length?`<div class="tlmus">${A.groups.map(g=>`<span>${esc(gname(g))}</span>`).join('')}</div><ul class="tlex">${rows}</ul>
+  <button type="button" class="btn red" id="tl-use">Entrenar esto hoy</button><p class="sub">Reemplaza el ${esc(TODAYN.toLowerCase())} de tu plan. Lo podés deshacer.</p>`:'<p class="sub">Con ese equipo no encontré ejercicios. Marcá algo más de equipo.</p>'}
+  ${bak?`<button type="button" class="btn ghost" id="tl-undo">Volver al ${esc(bak.dn.toLowerCase())} de mi plan original</button>`:''}`,'Armame el de hoy');
+  const c=$('tlc'),re=()=>{TLA=tlBuild(TLA.min);renderTlArm()};
+  c.querySelectorAll('[data-tlmin]').forEach(b=>b.onclick=()=>{S.prefs.tlMin=+b.dataset.tlmin;savePrefs();TLA=tlBuild(+b.dataset.tlmin);renderTlArm()});
+  c.querySelectorAll('[data-tlpre]').forEach(b=>b.onclick=()=>{S.prefs.tlEq=[...TLPRE[b.dataset.tlpre]];savePrefs();re()});
+  $('tl-eqd').ontoggle=()=>{S.prefs.tlEqOpen=$('tl-eqd').open};
+  c.querySelectorAll('[data-tleq]').forEach(b=>b.onclick=()=>{const k=b.dataset.tleq,e=new Set(tlEq());e.has(k)?e.delete(k):e.add(k);S.prefs.tlEq=[...e];savePrefs();re()});
+  c.querySelectorAll('[data-tlsw]').forEach(b=>b.onclick=()=>{const p=TLA.plan[+b.dataset.tlsw],used=new Set(TLA.plan.map(q=>q.x.n)),alts=tlCands(p.g).filter(x=>x.n===p.x.n||!used.has(x.n));if(alts.length<2){toast('No hay otro ejercicio de ese músculo con tu equipo.');return}p.x=alts[(alts.findIndex(x=>x.n===p.x.n)+1)%alts.length];renderTlArm()});
+  if($('tl-use'))$('tl-use').onclick=()=>{
+    const base=JSON.parse(JSON.stringify(plan()));delete base.ejemplo;const k=base.dias.findIndex(x=>norm(x.dia)===norm(TODAYN));
+    if(!S.prefs.tlBak)S.prefs.tlBak={dn:TODAYN,d:k>=0?base.dias[k]:null,hadPlan:!!S.plan};
+    const d={dia:TODAYN,tipo:A.groups.map(gname).join(' y '),ejercicios:A.plan.map(p=>({n:p.x.n,s:p.x.s,r:p.x.r,d:p.x.d,nota:''}))};
+    if(k>=0)base.dias[k]=d;else base.dias.push(d);S.plan=base;persist('plan',S.plan);savePrefs();openDay=TODAYN;renderAll();tlClose();toast('Listo: el entreno de hoy quedó en tu plan ✓');
+    try{openDayPage(TODAYN)}catch(e){}
+  };
+  if($('tl-undo'))$('tl-undo').onclick=()=>{const b=S.prefs.tlBak;if(!b)return;
+    const base=JSON.parse(JSON.stringify(plan())),k=base.dias.findIndex(x=>norm(x.dia)===norm(b.dn));if(b.d){if(k>=0)base.dias[k]=b.d;else base.dias.push(b.d)}else if(k>=0)base.dias.splice(k,1);S.plan=base;persist('plan',S.plan);
+    delete S.prefs.tlBak;savePrefs();renderAll();TLA=tlBuild(TLA.min);renderTlArm();toast('Volviste a tu plan original ✓')};
+}
+$('tl-arm').onclick=()=>{TLA=null;tlArmar()};$('tl-disc').onclick=()=>tlPlates();
+renderTlGasto();
+
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
