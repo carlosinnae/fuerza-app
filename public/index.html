@@ -798,6 +798,10 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .stt{display:grid;align-content:start;gap:6px;text-align:left;min-height:150px;margin:0!important;font:inherit;color:var(--ink);cursor:pointer}.stt small{color:var(--mute);font-weight:600}.stt b{font-size:26px}.stt b em{font-style:normal;font-size:13px;color:var(--mute);font-weight:500}.stt .stx{color:var(--mute);font-size:13px}
 .stt .mb{display:flex;align-items:flex-end;gap:4px;height:56px}.stt .mb i{flex:1;background:var(--ac);border-radius:3px;opacity:.55}
 .stt .ml2{width:100%;height:56px}
+#adds .fs,#adds #fav,#adds .addf>h4.cat,#adds .ai,#adds #f-ai-out,#adds #f-mic-tip{display:none!important}
+.rxtg{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0;text-align:left}
+.rxch{font-size:26px;color:var(--mute);transition:transform .2s}#rx.on .rxch{transform:rotate(90deg)}
+#rx:not(.on) #rx-tabs,#rx:not(.on) #rx-list{display:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -922,7 +926,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
           <div><label for="f-g">🧈 Grasa (g)</label><input id="f-g" type="number" inputmode="decimal" min="0" placeholder="0"></div>
         </div>
         <p class="status" id="f-st" style="margin:6px 0 0"></p>
-        <button class="btn" id="f-add" style="margin-top:10px;width:100%">Agregar</button>
+        <button class="btn red" id="f-add" style="margin-top:10px;width:100%">Agregar</button>
         <div id="fav"></div>
       </details>
     </div>
@@ -984,7 +988,7 @@ setTimeout(function(){window.fzSplashDone&&window.fzSplashDone()},7000)})()</scr
 
 <!-- COMIDA -->
 <section id="v-comida" hidden>
-  <div class="card rxtop" id="rx"><div class="hrow"><h2 style="margin:0">🥗 Recetas</h2></div>
+  <div class="card rxtop" id="rx"><button type="button" class="hrow rxtg" id="rx-tg" aria-expanded="false"><h2 style="margin:0">🥗 Recetas</h2><span class="rxch" aria-hidden="true">›</span></button>
     <div class="chips" id="rx-tabs"></div><div id="rx-list"></div></div>
     <details class="card fold" id="mp"><summary><span><h2>📅 Plan de comidas</h2><small class="status" id="mp-sub"></small></span></summary><div class="mph"><button class="btn ghost" id="mp-new" type="button">Mezclar</button></div>
     <div class="mpv"><div class="mpseg" id="mp-seg"><button type="button" data-mpv="sem" aria-pressed="true">Semana</button><button type="button" data-mpv="mes" aria-pressed="false">Mes</button></div><div class="mpnav"><button type="button" data-mpn="-1" aria-label="Anterior">‹</button><b id="mp-rng"></b><button type="button" data-mpn="1" aria-label="Siguiente">›</button></div></div><div id="mp-days"></div><div id="mp-list"></div></details>
@@ -3166,7 +3170,7 @@ function mealCard(k,e,n,d,plan){
   const pm=plan&&plan.ms.find(x=>x.m===k),pk=pm?Math.round(pm.r.k*plan.f):0,done=pm&&d.foods.some(f=>f.m===k);
   if(k==='otros'&&!items.length)return '';
   const li=items.map(([f,i])=>{const [nm,por]=splitPor(f.n),op=FO===S.sel+'|'+i;return `<li class="mi" data-fo="${i}"><span class="n">${f.warn?'⚠️ ':''}${esc(nm)}${por?`<small>${esc(por)}</small>`:''}</span><span class="k">${fmt(f.kcal)}<small>kcal</small></span><span class="ck on" aria-hidden="true">✓</span></li>`+(op?foodEdit(f,i):'')}).join('');
-  const pl=pm&&!done&&k!=='otros'?`<li class="mi pl"><span class="n">${esc(pm.r.n)}<small>Tu plan${plan.f!==1?' · porción ×'+String(plan.f).replace('.',','):''}</small></span><span class="k">${fmt(pk)}<small>kcal</small></span><button class="ck" data-mpok="${k}" aria-label="Lo comí">○</button></li>`:'';
+  const pl=false?`<li class="mi pl"><span class="n">${esc(pm.r.n)}<small>Tu plan${plan.f!==1?' · porción ×'+String(plan.f).replace('.',','):''}</small></span><span class="k">${fmt(pk)}<small>kcal</small></span><button class="ck" data-mpok="${k}" aria-label="Lo comí">○</button></li>`:'';
   return `<div class="card ml"><div class="mlh"><div><h3>${e} ${n}</h3><small>${fmt(s.k)} kcal · ${fmt(s.p)} P | ${fmt(s.c)} C | ${fmt(s.g)} G</small></div></div>${li||pl?`<ul class="mll">${li}${pl}</ul>`:''}${k!=='otros'?`<button class="btn addm" data-addm="${k}" aria-label="Agregar a ${n}">＋</button>`:''}</div>`}
 function kcCard(d){const goal=target(),s=mSum(d.foods),r=S.profile?calc(S.profile):{prot:Math.round(goal*.25/4),carb:Math.round(goal*.5/4),fat:Math.round(goal*.25/9)},lo=Math.round(goal*.9),hi=Math.round(goal*1.1),mx=goal*2;
   const A=(v)=>{const t=Math.min(1,v/mx),a=Math.PI*(1-t);return [150+120*Math.cos(a),140-120*Math.sin(a)]};const [ex,ey]=A(s.k),[lx,ly]=A(lo),[hx,hy]=A(hi);
@@ -3223,8 +3227,8 @@ $('hv').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sup-n'
 /* hoja para agregar comida a una comida del día */
 function openAdd(m){CURM=m||mealNow();const n=(ML.find(x=>x[0]===CURM)||[])[2]||'hoy';$('adds-t').textContent='Agregar a '+n;
   if($('addf').parentElement!==$('adds-b'))$('adds-b').append($('addf'));$('addf').open=true;
-  const rx=RX[CURM]||[];$('adds-rx').innerHTML=rx.length?`<h4 class="cat">🥗 Recetas</h4><div class="arx">${rx.map((r,i)=>`<button class="btn ghost" data-arx="${i}">${esc(r.n)} · ${fmt(r.k)}</button>`).join('')}</div>`:'';
-  $('adds').hidden=false;document.body.style.overflow='hidden'}
+  $('adds-rx').innerHTML='';
+  $('adds').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('f-n').focus(),60)}
 function closeAdd(){$('adds').hidden=true;CURM=null;document.body.style.overflow=''}
 $('adds').addEventListener('click',e=>{if(e.target===$('adds')||e.target.closest('[data-addsx]')){closeAdd();return}const b=e.target.closest('[data-arx]');if(b){const r=RX[CURM][+b.dataset.arx];addFoods([{n:r.n,kcal:r.k,p:r.p,c:r.c,g:r.g}]);toast('✓ '+r.n)}});
 /* editar vista */
@@ -3289,6 +3293,7 @@ $('v-progreso').addEventListener('click',e=>{const g=s=>e.target.closest(s);let 
   if(g('[data-pgsave]')){const v=+$('pg-v').value;if(!(v>30&&v<300)){toast('Poné un peso válido.');return}S.prefs.wgoal=v;savePrefs();renderPV();toast('Meta guardada ✓');return}
   if(g('[data-pusave]')){const v=+$('pu-v').value;if(!(v>25&&v<400)){toast('Poné un peso válido.');return}day(TODAY).w=v;saveDay(TODAY);if(S.profile){S.profile.w=v;persist('profile',S.profile);loadCalc();renderCalc()}renderAll();renderProgreso();toast('Progreso actualizado ✓');return}
   if(b=g('[data-gopt]')){const t=b.dataset.gopt;if(t==='cpo'){document.querySelector('#pt-seg [data-pt=cpo]').click();return}const x=t==='res-w'?$('m-w'):$('chart');x?.scrollIntoView({behavior:'smooth',block:'center'})}});
+$('rx-tg').onclick=()=>{const on=$('rx').classList.toggle('on');$('rx-tg').setAttribute('aria-expanded',on)};
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
