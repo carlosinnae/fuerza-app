@@ -36,9 +36,16 @@ export default async () => {
     if (s.on.train && tr && due(L.min, toMin(tr.hora) - 60))
       msgs.push({ id: "train-" + L.day, title: "Hoy toca " + (tr.tipo || "entrenar") + " 💪", body: "Tu entreno es a las " + tr.hora + ". Tocá para ver los ejercicios.", tag: "train" });
 
-    // 2) Agua: 11, 15 y 18 h
-    if (s.on.agua) for (const h of [11, 15, 18]) if (due(L.min, h * 60))
-      msgs.push({ id: "agua-" + h + "-" + L.day, title: "Hora de tomar agua 💧", body: "Un vaso ahora te ayuda a llegar a tu meta del día.", tag: "agua" });
+    // 2) Agua: cada X horas entre "ini" y "fin" (antes: 11, 15 y 18 h)
+    if (s.on.agua) {
+      const A = s.agua || { cada: 3, ini: "11:00", fin: "18:00" };
+      for (let t = toMin(A.ini); t <= toMin(A.fin); t += A.cada * 60) if (due(L.min, t))
+        msgs.push({ id: "agua-" + t + "-" + L.day, title: "Hora de tomar agua 💧", body: "Un vaso ahora te ayuda a llegar a tu meta del día.", tag: "agua" });
+    }
+
+    // 2b) Peso: los días elegidos (0 = domingo) a la hora elegida
+    if (s.on.peso && s.peso?.dias?.includes(L.wd) && due(L.min, toMin(s.peso.hora)))
+      msgs.push({ id: "peso-" + L.day, title: "Hora de pesarte ⚖️", body: "En ayunas y después del baño. Anotalo en Fuerza.", tag: "peso" });
 
     // 3) Ayuno: fin de un ayuno manual, o apertura/cierre del horario para comer
     if (s.on.ayuno) {
@@ -51,8 +58,13 @@ export default async () => {
       }
     }
 
-    // 4) Comidas: 21 h si hoy no anotó nada
-    if (s.on.comida && s.foodDay !== L.day && due(L.min, 21 * 60))
+    // 4) Comidas: a la hora de cada comida si todavía no la anotó
+    const MN: Record<string, string> = { desayuno: "el desayuno 🍳", almuerzo: "el almuerzo 🍗", merienda: "la merienda 🧉", cena: "la cena 🍽️" };
+    const done: string[] = s.mealsDone?.day === L.day ? s.mealsDone.ms || [] : [];
+    if (s.on.comida && s.meals) for (const m of Object.keys(s.meals)) if (!done.includes(m) && due(L.min, toMin(s.meals[m])))
+      msgs.push({ id: "meal-" + m + "-" + L.day, title: "Hora de " + (MN[m] || m), body: "Cuando comas, anotalo con un toque.", tag: "comida-" + m });
+    // 4b) Si no hay horarios de comidas (versión vieja): 21 h si hoy no anotó nada
+    if (s.on.comida && !(s.meals && Object.keys(s.meals).length) && s.foodDay !== L.day && due(L.min, 21 * 60))
       msgs.push({ id: "food-" + L.day, title: "¿Anotaste lo que comiste hoy? 📝", body: "Tomate un minuto para cargar tus comidas.", tag: "comida" });
 
     const fresh = msgs.filter((m) => !rec.sent?.[m.id]);

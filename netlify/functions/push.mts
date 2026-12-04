@@ -24,11 +24,15 @@ function cleanSchedule(s: any) {
   }
   return {
     tz: str(s?.tz, 64) || "America/Argentina/Buenos_Aires",
-    on: { train: !!s?.on?.train, agua: !!s?.on?.agua, ayuno: !!s?.on?.ayuno, comida: !!s?.on?.comida },
+    on: { train: !!s?.on?.train, agua: !!s?.on?.agua, ayuno: !!s?.on?.ayuno, comida: !!s?.on?.comida, peso: !!s?.on?.peso },
     train,
     fastEnd: Number.isFinite(s?.fastEnd) ? Number(s.fastEnd) : 0,
     win: s?.win && hhmm(s.win.ini) && hhmm(s.win.fin) ? { ini: hhmm(s.win.ini), fin: hhmm(s.win.fin) } : null,
     foodDay: str(s?.foodDay, 10),
+    meals: Object.fromEntries(["desayuno", "almuerzo", "merienda", "cena"].filter((m) => hhmm(s?.meals?.[m])).map((m) => [m, hhmm(s.meals[m])])),
+    mealsDone: { day: str(s?.mealsDone?.day, 10), ms: Array.isArray(s?.mealsDone?.ms) ? s.mealsDone.ms.filter((m: unknown) => typeof m === "string").slice(0, 6).map((m: string) => m.slice(0, 12)) : [] },
+    agua: { cada: [1, 2, 3, 4].includes(Number(s?.agua?.cada)) ? Number(s.agua.cada) : 3, ini: hhmm(s?.agua?.ini) || "10:00", fin: hhmm(s?.agua?.fin) || "20:00" },
+    peso: { dias: Array.isArray(s?.peso?.dias) ? [...new Set(s.peso.dias.map(Number).filter((d: number) => d >= 0 && d <= 6))] : [1, 3, 5], hora: hhmm(s?.peso?.hora) || "08:00" },
   };
 }
 
