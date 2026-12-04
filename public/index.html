@@ -844,6 +844,7 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .tlex li .n{flex:1 1 auto;min-width:0}.tlex li .n b{display:block}.tlex li small{color:var(--mute)}
 .tlex li .btn{flex:0 0 auto;min-height:40px;padding:8px 12px;font-size:14px}
 .tlmus{display:flex;flex-wrap:wrap;gap:6px}.tlmus span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(79,212,138,.15)}
+#et-seg{display:none!important}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3506,6 +3507,11 @@ function renderTlArm(){
 $('tl-arm').onclick=()=>{TLA=null;tlArmar()};$('tl-disc').onclick=()=>tlPlates();
 renderTlGasto();
 
+/* v28: biblioteca escondida, solo al agregar */
+{setTab('sem');
+$('lib').addEventListener('click',e=>{if(e.target.closest('[data-lxtx]')){e.stopPropagation();const dn=LIB.target;LIB.target=null;if(dn)openDay=dn;renderAll();setTab('sem')}},true);
+const _st=setTab;setTab=function(k){if(k==='lib'&&!LIB.target)k='sem';_st(k)};
+const _rl2=renderLib;renderLib=function(){_rl2();const t=document.querySelector('#lib .lxtg');if(t&&!t.querySelector('[data-lxtx]'))t.insertAdjacentHTML('afterbegin','<button class="btn ghost ib" data-lxtx="1" aria-label="Volver" type="button">←</button>')}}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
