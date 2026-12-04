@@ -845,6 +845,27 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .tlex li .btn{flex:0 0 auto;min-height:40px;padding:8px 12px;font-size:14px}
 .tlmus{display:flex;flex-wrap:wrap;gap:6px}.tlmus span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(79,212,138,.15)}
 #et-seg{display:none!important}
+.kcw{padding-left:0;padding-right:0;overflow:hidden}
+.kcsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kcsl::-webkit-scrollbar{display:none}
+.kcp{flex:0 0 100%;scroll-snap-align:start;padding:0 18px;box-sizing:border-box;min-width:0}
+.kcd{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.kcd i{width:7px;height:7px;border-radius:50%;background:var(--line)}.kcd i.on{background:var(--ink)}
+.nur{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.nur:last-child{border-bottom:0}
+.nui{font-size:20px;width:26px;text-align:center}.nun{flex:1;font-weight:600}
+.nuv{display:flex;flex-direction:column;align-items:flex-end}.nuv b{font-size:15px}.nuv small{color:var(--mute);font-size:12px}
+.nur>i{color:var(--mute);font-style:normal;font-size:18px}
+.nbad{color:var(--yel)}.ngood{color:var(--grn)}
+.nunav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px}.nunav b{font-size:15px}
+.nubig{text-align:center;margin:8px 0 6px;display:flex;flex-direction:column;gap:2px}.nubig b{font-size:40px;line-height:1.1}.nubig em{font-size:18px;font-style:normal;color:var(--mute)}.nubig small{color:var(--mute)}
+.nuch{display:block;width:100%;height:190px;min-height:190px;margin:6px 0 10px}.nusr .bar i{background:var(--ac)}.nuct{font:11px Inter,system-ui,sans-serif;fill:var(--mute)}
+.nusrc h4{margin:0 0 8px}.nusr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:8px 0}.nusr .bar{grid-column:1/-1}
+.nueg{padding:4px 14px}.nuer{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.nuer:last-child{border-bottom:0}.nuer span{flex:1}
+.nuet{width:28px;height:28px;border-radius:50%;border:0;background:var(--grn);color:#fff;font:700 18px/1 Inter,system-ui,sans-serif;cursor:pointer}.nuet.on{background:#e5484d}
+#nue-q{width:100%;margin:4px 0 6px}
+#nus .profc,#nue .profc{max-height:100vh;height:100%;border-radius:22px 22px 0 0;align-content:start}
+.fnu{margin-top:10px}.fnu summary{cursor:pointer;color:var(--mute);font-weight:600;padding:6px 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3514,6 +3535,96 @@ const _st=setTab;setTab=function(k){if(k==='lib'&&!LIB.target)k='sem';_st(k)};
 const _rl2=renderLib;renderLib=function(){_rl2();const t=document.querySelector('#lib .lxtg');if(t&&!t.querySelector('[data-lxtx]'))t.insertAdjacentHTML('afterbegin','<button class="btn ghost ib" data-lxtx="1" aria-label="Volver" type="button">←</button>')}}
 /* v28b: discos desde la planilla */
 $('exs').addEventListener('click',e=>{if(!e.target.closest('[data-pxdisc]'))return;e.stopPropagation();const r=[...document.querySelectorAll('#pxs .pxr:not(.ok) [data-pxkg]')][0]||[...document.querySelectorAll('#pxs [data-pxkg]')].pop();const kg=parseFloat(r?.value)||0;if(typeof tlPlates==='function')tlPlates(kg)},true);
+{/* v29: otros nutrientes (tarjeta deslizable, editor, pantalla por nutriente) */
+const NUTS=[
+ ['azu','Azúcares','🍬','g','act','max',g=>Math.round(g*.1/4)],
+ ['fib','Fibra','🌾','g','act','min',g=>Math.round(g/1000*14)],
+ ['sod','Sodio','🧂','mg','act','max',()=>2000],
+ ['sat','Grasas saturadas','🧈','g','act','max',g=>Math.round(g*.1/9)],
+ ['cnet','Carbs netos','🥔','g','nut','',null],
+ ['trans','Grasas trans','🍟','g','lim','max',g=>Math.round(g*.01/9*10)/10],
+ ['azad','Azúcares añadidos','🍭','g','lim','max',g=>Math.round(g*.05/4)],
+ ['vA','Vitamina A','🍊','µg','vit','min',()=>900],['vB1','Vitamina B1','🍊','mg','vit','min',()=>1.2],['vB2','Vitamina B2','🍊','mg','vit','min',()=>1.3],
+ ['vB3','Vitamina B3','🍊','mg','vit','min',()=>16],['vB5','Vitamina B5','🍊','mg','vit','min',()=>5],['vB6','Vitamina B6','🍊','mg','vit','min',()=>1.3],
+ ['vB12','Vitamina B12','🍊','µg','vit','min',()=>2.4],['vC','Vitamina C','🍊','mg','vit','min',()=>90],['vD','Vitamina D','🍊','µg','vit','min',()=>15],
+ ['vE','Vitamina E','🍊','mg','vit','min',()=>15],['vK','Vitamina K','🍊','µg','vit','min',()=>120],['fol','Folato','🍊','µg','vit','min',()=>400],
+ ['ca','Calcio','🔹','mg','min','min',()=>1000],['fe','Hierro','🔹','mg','min','min',()=>S.profile?.sex==='f'?18:8],['mg','Magnesio','🔹','mg','min','min',()=>400],
+ ['p','Fósforo','🔹','mg','min','min',()=>700],['k','Potasio','🔹','mg','min','min',()=>3400],['zn','Zinc','🔹','mg','min','min',()=>11],
+ ['se','Selenio','🔹','µg','min','min',()=>55],['cu','Cobre','🔹','µg','min','min',()=>900],['mn','Manganeso','🔹','mg','min','min',()=>2.3],
+ ['alc','Alcohol','🍷','g','otr','max',()=>20]];
+const NUG=[['nut','Nutrientes'],['lim','Nutrientes a limitar'],['vit','Vitaminas'],['min','Minerales'],['otr','Otros']];
+const nuOf=k=>NUTS.find(x=>x[0]===k);
+const nuAct=()=>(S.prefs.nuts||['azu','fib','sod','sat']).filter(nuOf);
+const nuRef=k=>{const x=nuOf(k);return x&&x[6]?x[6](target()):null};
+const nuDay=(dk,k)=>{const d=S.days[dk];if(!d||!d.foods)return 0;if(k==='cnet'){let c=0,f=0;for(const x of d.foods){c+=+x.c||0;f+=+(x.nu||{}).fib||0}return Math.max(0,c-f)}return d.foods.reduce((a,x)=>a+(+(x.nu||{})[k]||0),0)};
+const nuF=(v,u)=>u==='g'&&v<10?pas(Math.round(v*10)/10):fmt(Math.round(v));
+function nutCard(d){const L=nuAct();return `<div class="kch"><small style="flex:1;text-align:left;font-weight:700;color:var(--ink)">Otros nutrientes</small><button class="ib0" data-nued aria-label="Elegir nutrientes">✏️</button></div>
+ ${L.length?L.map(k=>{const x=nuOf(k),v=nuDay(S.sel,k),r=nuRef(k),bad=x[5]==='max'&&r&&v>r,good=x[5]==='min'&&r&&v>=r;
+  return `<button class="nur" data-nu="${k}"><span class="nui">${x[2]}</span><span class="nun">${esc(x[1])}</span><span class="nuv"><b class="${bad?'nbad':good?'ngood':''}">${x[5]==='min'&&r?nuF(v,x[3])+' / '+nuF(r,x[3])+' '+x[3]:nuF(v,x[3])+' '+x[3]}</b>${x[5]==='max'&&r?`<small>Máx ${nuF(r,x[3])} ${x[3]}</small>`:''}</span><i>›</i></button>`}).join(''):'<p class="status">Tocá ✏️ para elegir qué nutrientes ver.</p>'}`}
+/* tarjeta deslizable */
+let KCP=0;
+hvCard=(o=>function(k,d,plan){if(k!=='kc')return o(k,d,plan);return `<div class="card kcc kcw" id="kc"><div class="kcsl" id="kcsl"><div class="kcp">${kcCard(d)}</div><div class="kcp">${nutCard(d)}</div></div><div class="kcd"><i class="${KCP?'':'on'}"></i><i class="${KCP?'on':''}"></i></div></div>`})(hvCard);
+renderHV=(o=>function(){o();const sl=$('kcsl');if(!sl)return;if(KCP)sl.scrollLeft=sl.clientWidth;sl.onscroll=()=>{const p=Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));if(p!==KCP){KCP=p;sl.parentNode.querySelectorAll('.kcd i').forEach((x,i)=>x.classList.toggle('on',i===p))}}})(renderHV);
+document.body.insertAdjacentHTML('beforeend','<div class="sheet" id="nus" hidden><div class="profc" id="nus-b" role="dialog" aria-label="Nutriente"></div></div><div class="sheet" id="nue" hidden><div class="profc" id="nue-b" role="dialog" aria-label="Editar nutrientes"></div></div>');
+/* pantalla del nutriente */
+let NUS={k:null,r:'d',off:0};
+const sheetOpen=id=>{$(id).hidden=false;document.body.style.overflow='hidden'},sheetClose=id=>{$(id).hidden=true;if([...document.querySelectorAll('.sheet')].every(x=>x.hidden))document.body.style.overflow=''};
+const kOfD=dt=>{const y=dt.getFullYear(),m=String(dt.getMonth()+1).padStart(2,'0'),d=String(dt.getDate()).padStart(2,'0');return y+'-'+m+'-'+d};
+function nuRange(){const t=new Date(S.sel+'T12:00'),r=NUS.r,o=NUS.off,MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+ if(r==='d'){const x=new Date(t);x.setDate(x.getDate()+o);const k=kOfD(x);return {lab:k===TODAY?'Hoy':x.getDate()+' '+MES[x.getMonth()],keys:[k],bars:null}}
+ if(r==='w'){const x=new Date(t);x.setDate(x.getDate()-((x.getDay()+6)%7)+o*7);const keys=[...Array(7)].map((_,i)=>{const y=new Date(x);y.setDate(x.getDate()+i);return kOfD(y)});const e=new Date(x);e.setDate(x.getDate()+6);
+  return {lab:o===0?'Esta semana':x.getDate()+' '+MES[x.getMonth()]+' – '+e.getDate()+' '+MES[e.getMonth()],keys,bars:keys.map((k,i)=>[['L','M','M','J','V','S','D'][i],[k]])}}
+ if(r==='m'){const x=new Date(t.getFullYear(),t.getMonth()+o,1,12),n=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();const keys=[...Array(n)].map((_,i)=>kOfD(new Date(x.getFullYear(),x.getMonth(),i+1,12)));
+  return {lab:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][x.getMonth()]+' '+x.getFullYear(),keys,bars:keys.map((k,i)=>[(i+1)%5===1?String(i+1):'',[k]])}}
+ const y=t.getFullYear()+o,keys=[],bars=[];for(let m=0;m<12;m++){const n=new Date(y,m+1,0).getDate(),ks=[...Array(n)].map((_,i)=>kOfD(new Date(y,m,i+1,12)));keys.push(...ks);bars.push([MES[m][0].toUpperCase(),ks])}return {lab:String(y),keys,bars}}
+const nuLogged=k=>{const d=S.days[k];return !!(d&&d.foods&&d.foods.length)};
+function nuChart(R,k,x,ref){const vals=R.bars.map(([l,ks])=>{const lg=ks.filter(nuLogged);return lg.length?lg.reduce((a,q)=>a+nuDay(q,k),0)/lg.length:null});
+ const mx=Math.max(ref||0,...vals.map(v=>v||0))*1.15||1,W=320,H=150,n=vals.length,bw=W/n;
+ const bars=vals.map((v,i)=>{if(v==null)return '';const h=v/mx*(H-20),bad=x[5]==='max'&&ref&&v>ref,c=bad?'var(--yel)':x[5]==='min'&&ref&&v>=ref?'var(--grn)':'var(--ac)';return `<rect x="${(i*bw+bw*.18).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4,bw*.25).toFixed(1)}" fill="${c}"/>`}).join('');
+ const pts=vals.map((v,i)=>v==null?null:[(i*bw+bw/2).toFixed(1),(H-v/mx*(H-20)).toFixed(1)]).filter(Boolean);
+ const line=pts.length>1?`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".55"/>`:'';
+ const ry=ref?(H-ref/mx*(H-20)).toFixed(1):null;
+ return `<svg class="nuch" viewBox="0 0 ${W} ${H+18}"><line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="var(--line)"/>${bars}${line}${ry?`<line x1="0" x2="${W}" y1="${ry}" y2="${ry}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-2}" y="${ry-4}" text-anchor="end" class="nuct">${x[5]==='max'?'Máx':'Meta'} ${nuF(ref,x[3])}</text>`:''}${R.bars.map(([l],i)=>`<text x="${(i*bw+bw/2).toFixed(1)}" y="${H+14}" text-anchor="middle" class="nuct">${l}</text>`).join('')}</svg>`}
+function renderNus(){const k=NUS.k,x=nuOf(k),R=nuRange(),ref=nuRef(k),lg=R.keys.filter(nuLogged),tot=lg.reduce((a,q)=>a+nuDay(q,k),0),avg=lg.length?tot/lg.length:0,canNext=NUS.off<0;
+ const src={};if(k!=='cnet')for(const q of R.keys){const d=S.days[q];if(d&&d.foods)for(const f of d.foods){const v=+(f.nu||{})[k]||0;if(v>0){const n=String(f.n).replace(/\s*\(.*\)$/,'');src[n]=(src[n]||0)+v}}}
+ const top=Object.entries(src).sort((a,b)=>b[1]-a[1]).slice(0,5),tm=top.length?top[0][1]:1;
+ $('nus-b').innerHTML=`<div class="phead"><div><h3>${x[2]} ${esc(x[1])}</h3></div><button class="pfx" data-nusx aria-label="Cerrar">✕</button></div>
+ <div class="seg">${[['d','Día'],['w','Semana'],['m','Mes'],['y','Año']].map(([r,t])=>`<button data-nur="${r}" aria-selected="${NUS.r===r}">${t}</button>`).join('')}</div>
+ <div class="nunav"><button class="ib0" data-nuo="-1" aria-label="Anterior">‹</button><b>${R.lab}</b><button class="ib0" data-nuo="1" aria-label="Siguiente" ${canNext?'':'disabled'}>›</button></div>
+ <div class="nubig"><small>${NUS.r==='d'?'Consumido':'Promedio por día'}</small><b>${lg.length?nuF(NUS.r==='d'?tot:avg,x[3]):'–'}<em> ${x[3]}</em></b>${ref?`<small>${x[5]==='max'?'Máximo':'Meta'}: ${nuF(ref,x[3])} ${x[3]} por día</small>`:''}</div>
+ ${R.bars?nuChart(R,k,x,ref):ref?`<div class="bar" style="margin:6px 0 4px"><i style="width:${Math.min(100,tot/ref*100)}%;background:${x[5]==='max'&&tot>ref?'var(--yel)':'var(--ac)'}"></i></div>`:''}
+ <div class="card nusrc"><h4>Tus principales fuentes</h4>${top.length?top.map(([n,v])=>`<div class="nusr"><span>${esc(n)}</span><b>${nuF(v,x[3])} ${x[3]}</b><div class="bar"><i style="width:${v/tm*100}%"></i></div></div>`).join(''):`<p class="status">${k==='cnet'?'Se calcula con carbos menos fibra.':'Todavía no hay datos. Cuando cargues una comida, abrí "Más nutrientes" y poné cuánto tiene.'}</p>`}</div>`}
+function openNus(k){NUS={k,r:'d',off:0};renderNus();sheetOpen('nus');$('nus-b').scrollTop=0}
+$('nus').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
+ if(e.target===$('nus')||g('[data-nusx]')){sheetClose('nus');return}
+ if(b=g('[data-nur]')){NUS.r=b.dataset.nur;NUS.off=0;renderNus();return}
+ if(b=g('[data-nuo]')){if(b.disabled)return;NUS.off+=+b.dataset.nuo;renderNus()}});
+/* editor */
+let NUE=null;
+function renderNue(){const q=norm($('nue-q')?.value||''),hit=x=>!q||norm(x[1]).includes(q);
+ const act=NUE.filter(k=>hit(nuOf(k)));
+ const rows=(k,i,on)=>{const x=nuOf(k);return `<div class="nuer"><button class="nuet ${on?'on':''}" data-nut="${k}" aria-label="${on?'Sacar':'Agregar'} ${esc(x[1])}">${on?'−':'+'}</button><span>${x[2]} ${esc(x[1])}</span>${on?`<button class="ib0" data-nuu="${i}" aria-label="Subir" ${i?'':'disabled'}>↑</button><button class="ib0" data-nud="${i}" aria-label="Bajar" ${i<NUE.length-1?'':'disabled'}>↓</button>`:''}</div>`};
+ $('nue-l').innerHTML=`<h4 class="cat">Activos</h4><div class="card nueg">${act.length?act.map(k=>rows(k,NUE.indexOf(k),true)).join(''):'<p class="status">Ninguno.</p>'}</div>`+
+ NUG.map(([g,t])=>{const L=NUTS.filter(x=>x[4]===g||(g==='nut'&&x[4]==='act')).filter(x=>!NUE.includes(x[0])&&hit(x));return L.length?`<h4 class="cat">${t}</h4><div class="card nueg">${L.map(x=>rows(x[0],0,false)).join('')}</div>`:''}).join('')}
+function openNue(){NUE=nuAct().slice();$('nue-b').innerHTML=`<div class="phead"><div><h3>Elegir nutrientes</h3></div><button class="pfx" data-nuex aria-label="Cerrar">✕</button></div><input id="nue-q" type="search" placeholder="Buscar" autocomplete="off"><div id="nue-l"></div><button class="btn red xl" data-nues style="position:sticky;bottom:0;width:100%">Guardar</button>`;renderNue();sheetOpen('nue');$('nue-b').scrollTop=0}
+$('nue').addEventListener('click',e=>{const g=s=>e.target.closest(s);let b;
+ if(e.target===$('nue')||g('[data-nuex]')){sheetClose('nue');return}
+ if(b=g('[data-nut]')){const k=b.dataset.nut,i=NUE.indexOf(k);if(i>=0)NUE.splice(i,1);else NUE.push(k);renderNue();return}
+ if(b=g('[data-nuu]')){const i=+b.dataset.nuu;[NUE[i-1],NUE[i]]=[NUE[i],NUE[i-1]];renderNue();return}
+ if(b=g('[data-nud]')){const i=+b.dataset.nud;[NUE[i+1],NUE[i]]=[NUE[i],NUE[i+1]];renderNue();return}
+ if(g('[data-nues]')){S.prefs.nuts=NUE.slice();if(!DEMO)savePrefs();sheetClose('nue');KCP=1;renderHV();nuForm();toast('Nutrientes guardados ✓')}});
+$('nue').addEventListener('input',e=>{if(e.target.id==='nue-q')renderNue()});
+$('hv').addEventListener('click',e=>{const b=e.target.closest('[data-nu]');if(b){e.stopPropagation();openNus(b.dataset.nu);return}if(e.target.closest('[data-nued]')){e.stopPropagation();openNue()}},true);
+/* cargar nutrientes al agregar comida */
+$('f-g').closest('.nutf').insertAdjacentHTML('afterend','<details class="fnu" id="f-nu"><summary>➕ Más nutrientes</summary><div class="nutf" id="f-nu-g"></div></details>');
+function nuForm(){const L=nuAct().filter(k=>k!=='cnet');$('f-nu-g').innerHTML=L.length?L.map(k=>{const x=nuOf(k);return `<div><label for="fnu-${k}">${x[2]} ${esc(x[1])} (${x[3]})</label><input id="fnu-${k}" data-fnu="${k}" type="number" inputmode="decimal" min="0" placeholder="0"></div>`}).join(''):'<p class="status">Elegí nutrientes con ✏️ en la tarjeta de Hoy.</p>'}
+nuForm();
+let NUPEND=null;
+$('f-add').addEventListener('click',()=>{const o={};document.querySelectorAll('#f-nu-g [data-fnu]').forEach(i=>{if(i.value!=='')o[i.dataset.fnu]=Math.max(0,+i.value)});NUPEND=Object.keys(o).length?o:null;setTimeout(()=>{NUPEND=null},0)},true);
+addFoods=(o=>function(list){if(NUPEND&&list.length===1){list[0].nu=NUPEND;NUPEND=null;document.querySelectorAll('#f-nu-g [data-fnu]').forEach(i=>i.value='');$('f-nu').open=false}o(list)})(addFoods);
+/* ejemplo: el mes de demo trae valores estimados */
+demoMonth=(o=>function(){const D=o();for(const d of Object.values(D.days||{}))for(const f of d.foods||[]){const c=+f.c||(+f.kcal||0)*.5/4,g=+f.g||(+f.kcal||0)*.25/9;f.nu={azu:Math.round(c*.22),fib:Math.round(c*.09*10)/10,sod:Math.round((+f.kcal||0)*1.1),sat:Math.round(g*.33*10)/10,azad:Math.round(c*.08),ca:Math.round((+f.kcal||0)*.4),fe:Math.round((+f.kcal||0)*.006*10)/10}}return D})(demoMonth);
+}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
