@@ -816,6 +816,13 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 .dyh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.dyh input{width:auto}
 .exk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}.exk div{background:rgba(127,127,127,.08);border-radius:14px;padding:10px 4px}.exk b{display:block;font-size:17px}.exk small{color:var(--mute);font-size:11px}
 .exn{margin:0}.exsm{zoom:.8}
+.pxs{background:rgba(127,127,127,.06);border-radius:18px;padding:12px}
+.pxs .hch h3{font-size:17px}#px-t.pxon{color:var(--ac);font-weight:800}
+.pxr{display:grid;grid-template-columns:22px 1fr 1fr 1fr 40px;gap:8px;align-items:center;padding:5px 0}
+.pxr>span:first-child{color:var(--mute);font-weight:800;text-align:center}.pxa{color:var(--mute);font-size:13px;white-space:nowrap}
+.pxr input{min-height:40px;padding:6px 8px;text-align:center;font-weight:700}.pxr b{text-align:center}
+.pxhd{font-size:11px;color:var(--mute);font-weight:700;padding:0}.pxhd span{text-align:center}
+.pxr.ok{background:rgba(79,212,138,.1);border-radius:12px}.pxr .ck{width:38px;height:38px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3347,6 +3354,28 @@ $('week').addEventListener('click',e=>{const o=e.target.closest('[data-open]');i
 $('today-wo').onclick=e=>{const b=e.target.closest('[data-tw]');if(!b)return;const [dn,i]=b.dataset.tw.split('|');openPlanEx(dn,+i)};
 openDay=null;
 {const _rw5=renderWeek;renderWeek=function(){if(openDay){const d=openDay;openDay=null;if(location.hash==='#entreno')setTimeout(()=>openDayPage(d),150)}_rw5()}}
+/* v27: planilla de series para anotar pesos rápido */
+let PXT=0,PXI=null;
+const restSec=d=>{const m=String(d||'').match(/(\d+(?:[.,]\d+)?)\s*(min|s)?/);if(!m)return 90;const v=+m[1].replace(',','.');return /min/.test(d)?Math.round(v*60):v>10?v:Math.round(v*60)};
+function prevSets(n){const k=Object.keys(S.days).filter(x=>x<TODAY&&(S.days[x].sets||[]).some(s=>norm(s.ex)===norm(n))).sort().pop();if(!k)return [];const L=[];for(const s of S.days[k].sets)if(norm(s.ex)===norm(n))for(let j=0;j<(+s.sets||1);j++)L.push(s);return L}
+function setTable(dn,i){const e=pday(dn).ejercicios[i];if(!e)return '';const today=(S.days[TODAY]?.sets||[]).filter(s=>norm(s.ex)===norm(e.n)),done=[];for(const s of today)for(let j=0;j<(+s.sets||1);j++)done.push(s);
+  const prev=prevSets(e.n),n=Math.max(+e.s||1,done.length+(done.length>=(+e.s||1)?0:0)),rp=(String(e.r).match(/\d+/)||[''])[0];
+  const rows=[];for(let j=0;j<n;j++){const d=done[j],p=prev[j]||prev.at(-1);rows.push(d?`<div class="pxr ok"><span>${j+1}</span><span class="pxa">${p?fmt(p.kg)+'×'+p.reps:'–'}</span><b>${String(d.kg).replace('.',',')}</b><b>${d.reps}</b><span class="ck on">✓</span></div>`
+    :`<div class="pxr"><span>${j+1}</span><span class="pxa">${p?String(p.kg).replace('.',',')+'×'+p.reps:'–'}</span><input type="number" inputmode="decimal" step="0.5" data-pxkg="${j}" value="${p?p.kg:(done.at(-1)?.kg??'')}" placeholder="kg"><input type="number" inputmode="numeric" data-pxr="${j}" value="${p?p.reps:(done.at(-1)?.reps??rp)}" placeholder="reps"><button class="ck" data-pxok="${j}" aria-label="Serie ${j+1} hecha">✓</button></div>`)}
+  return `<div class="pxs" id="pxs"><div class="hch"><h3>📝 Anotar series</h3><small id="px-t">${PXT>Date.now()?'':done.length+'/'+n}</small></div><div class="pxr pxhd"><span>#</span><span>Anterior</span><span>kg</span><span>reps</span><span></span></div>${rows.join('')}<button class="btn ghost sm" data-pxmore="1" style="margin-top:8px">＋ Serie</button></div>`}
+let PXE=null,PXX=0;
+{const _ope=openPlanEx;openPlanEx=function(dn,i){PXE=[dn,i];PXX=0;_ope(dn,i);const k=$('exs-b').querySelector('.exk');if(k)k.insertAdjacentHTML('afterend',setTable(dn,i))}}
+function rePX(){const o=$('pxs');if(!o||!PXE)return;o.outerHTML=setTable(PXE[0],PXE[1]);if(PXX){for(let j=0;j<PXX;j++)addPXRow()}tickPX()}
+function addPXRow(){const o=$('pxs');if(!o)return;const rs=o.querySelectorAll('.pxr:not(.pxhd)'),j=rs.length,last=rs[j-1],kg=last?.querySelector('[data-pxkg]')?.value??last?.querySelectorAll('b')[0]?.textContent.replace(',','.')??'',rp=last?.querySelector('[data-pxr]')?.value??last?.querySelectorAll('b')[1]?.textContent??'';
+  o.querySelector('[data-pxmore]').insertAdjacentHTML('beforebegin',`<div class="pxr"><span>${j+1}</span><span class="pxa">–</span><input type="number" inputmode="decimal" step="0.5" data-pxkg="${j}" value="${kg}" placeholder="kg"><input type="number" inputmode="numeric" data-pxr="${j}" value="${rp}" placeholder="reps"><button class="ck" data-pxok="${j}" aria-label="Serie ${j+1} hecha">✓</button></div>`)}
+function tickPX(){clearInterval(PXI);const el=$('px-t');if(!el)return;const f=()=>{const r=Math.max(0,Math.round((PXT-Date.now())/1000)),e2=$('px-t');if(!e2){clearInterval(PXI);return}if(r>0){e2.textContent='⏱️ Descanso '+Math.floor(r/60)+':'+pad(r%60);e2.className='pxon'}else{e2.className='';if(PXT){e2.textContent='¡Dale, otra serie!';try{navigator.vibrate?.(300)}catch(x){}PXT=0}clearInterval(PXI)}};f();if(PXT>Date.now())PXI=setInterval(f,1000)}
+$('exs').addEventListener('click',e=>{const ok=e.target.closest('[data-pxok]'),mo=e.target.closest('[data-pxmore]');if(!ok&&!mo)return;e.stopPropagation();
+  if(mo){PXX++;addPXRow();return}
+  const row=ok.closest('.pxr'),kg=+row.querySelector('[data-pxkg]').value||0,reps=+row.querySelector('[data-pxr]').value;if(!reps){toast('Poné las repeticiones.');return}
+  const ex=pday(PXE[0]).ejercicios[PXE[1]],best=allSets().filter(s=>norm(s.ex)===norm(ex.n)).reduce((a,s)=>Math.max(a,+s.kg||0),0);
+  day(TODAY).sets.push({ex:ex.n,kg,reps,sets:1});saveDay(TODAY);navigator.vibrate?.(40);
+  if(kg>0&&best>0&&kg>best)toast('🏆 ¡Récord! '+String(kg).replace('.',',')+' kg en '+ex.n);else toast('Serie guardada ✓');
+  PXT=Date.now()+restSec(ex.d)*1000;if(PXX)PXX=Math.max(0,PXX-1);rePX();renderAll()},true);
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
