@@ -866,6 +866,12 @@ html[data-nav=left] .seg button{padding-left:6px;padding-right:6px}
 #nue-q{width:100%;margin:4px 0 6px}
 #nus .profc,#nue .profc{max-height:100vh;height:100%;border-radius:22px 22px 0 0;align-content:start}
 .fnu{margin-top:10px}.fnu summary{cursor:pointer;color:var(--mute);font-weight:600;padding:6px 0}
+.cmq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.cmsq{aspect-ratio:1;margin:0!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);position:relative;line-height:1.2}
+.cmsq .mqe{font-size:32px;margin-bottom:auto}.cmsq b{font-size:16px}.cmsq small{color:var(--mute);font-size:12px;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmsq{min-width:0;overflow:hidden}
+#v-comida .cms{display:none}#v-comida[data-cm=rx] #rx,#v-comida[data-cm=mp] #mp,#v-comida[data-cm=diet] .cms[data-cms=diet],#v-comida[data-cm=cal] .cms[data-cms=cal]{display:block}
+#v-comida:not([data-cm=""]) .cmq,#v-comida:not([data-cm=""]) .cmt{display:none}
+#v-comida .cmb{display:none;margin:0 0 12px}#v-comida:not([data-cm=""]) .cmb{display:inline-flex}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0e0e12">
 </head>
@@ -3625,6 +3631,20 @@ addFoods=(o=>function(list){if(NUPEND&&list.length===1){list[0].nu=NUPEND;NUPEND
 /* ejemplo: el mes de demo trae valores estimados */
 demoMonth=(o=>function(){const D=o();for(const d of Object.values(D.days||{}))for(const f of d.foods||[]){const c=+f.c||(+f.kcal||0)*.5/4,g=+f.g||(+f.kcal||0)*.25/9;f.nu={azu:Math.round(c*.22),fib:Math.round(c*.09*10)/10,sod:Math.round((+f.kcal||0)*1.1),sat:Math.round(g*.33*10)/10,azad:Math.round(c*.08),ca:Math.round((+f.kcal||0)*.4),fe:Math.round((+f.kcal||0)*.006*10)/10}}return D})(demoMonth);
 }
+/* v31: Comida en 4 cuadrados, se abre la sección al tocar */
+{const V=$('v-comida'),S4=[['rx','🥗','Recetas',$('rx'),null],['mp','📅','Plan de comidas',$('mp'),'mp-sub'],['diet','🥑','¿Qué comés?',$('diet-cur').closest('details'),'diet-cur'],['cal','🔥','Mis calorías',$('cal-cur').closest('details'),'cal-cur']];
+ S4.forEach(([k,,,el])=>{el.classList.add('cms');el.dataset.cms=k});
+ V.insertAdjacentHTML('afterbegin','<h2 class="vt cmt">Comida</h2><div class="cmq" id="cmq"></div><button class="btn ghost cmb" id="cm-back" type="button">← Comida</button>');
+ let CM=null;
+ const sub=(k,id)=>{if(k==='rx')return (typeof RX!=='undefined'?Object.values(RX).reduce((a,x)=>a+x.length,0):'')+' recetas';const t=$(id)?.textContent.trim()||'',m=t.match(/([\d.]+) kcal/);if(m&&(k==='mp'||k==='cal'))return m[1]+' kcal/día';return t.length>34?t.slice(0,32)+'…':t};
+ window.cmRender=function(){V.dataset.cm=CM||'';$('cmq').innerHTML=S4.map(([k,e,n,,id])=>`<button class="card cmsq" data-cmo="${k}"><span class="mqe">${e}</span><b>${n}</b><small>${esc(sub(k,id))}</small></button>`).join('');
+  S4.forEach(([k,,,el])=>{if(k===CM){if(el.tagName==='DETAILS')el.open=true;else{el.classList.add('on');$('rx-tg')?.setAttribute('aria-expanded','true')}}})};
+ window.cmOpen=k=>{CM=k;cmRender();scrollTo(0,0)};
+ V.addEventListener('click',e=>{const b=e.target.closest('[data-cmo]');if(b){cmOpen(b.dataset.cmo);return}if(e.target.closest('#cm-back')){CM=null;cmRender();scrollTo(0,0)}});
+ pfFold=(o=>function(id){const s=$(id)?.closest('.cms');if(s){CM=s.dataset.cms;window.__cmKeep=1;setTimeout(()=>{window.__cmKeep=0},300);cmRender()}o(id)})(pfFold);
+ renderAll=(o=>function(){o();cmRender()})(renderAll);
+ addEventListener('hashchange',()=>{if(location.hash==='#comida'&&!window.__cmKeep){CM=null;cmRender()}});
+ cmRender()}
 loadCalc();renderCalc();renderAll();show(location.hash.slice(1));
 try{window.fzSplashDone&&window.fzSplashDone()}catch(e){}
 $('bk-dl').onclick=()=>{if(DEMO){toast('Salí del modo demo para descargar tus datos.');return}const data={app:'fuerza',v:1,fecha:TODAY,profile:S.profile,plan:S.plan,prefs:S.prefs,days:S.days,favs:S.favs,sup:S.sup,med:S.med,fotos:S.fotos};
